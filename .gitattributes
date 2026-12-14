@@ -1,0 +1,30 @@
+* text=auto
+*.js text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.glsl text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.vtt text eol=lf
+*.mei text eol=lf
+*.lock text eol=lf
+requirements.txt text eol=lf
+*.mp4 binary
+*.m4a binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.flac binary
+*.mid binary
+*.pdf binary
+*.exr binary
+*.blend binary
+"Fathoms High.html" -diff linguist-generated=true
+journal/*.html -diff linguist-generated=true
+# The screening-room manifest signs the delivered bytes, including line ends.
+cinema/** -text linguist-generated=true
+cinema/Extras/*.html -diff
+cinema/*.html -diff

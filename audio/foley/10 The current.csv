@@ -1,0 +1,653 @@
+frame,duration_frames,event,spot_dbfs
+3457.118,66.814,two stars,-34.65
+3457.383,35.808,contact,-31.42
+3457.67,18.663,the end of the journey,-31.04
+3458.7954,6.013,bubble,-46.6
+3459.1831,7.309,bubble,-45.69
+3459.5567,15.885,shard,-39.81
+3460.4381,6.356,bubble,-46.3
+3461.3668,40.054,shard,-40.5
+3461.6613,23.604,shard,-41.57
+3462.5508,17.314,shard,-40.48
+3464.2378,7.415,bubble,-50.26
+3465.0156,7.377,bubble,-49.41
+3465.1763,6.496,bubble,-49.66
+3465.5037,5.902,bubble,-48.2
+3465.6064,12.095,bubble,-48.61
+3465.6328,46.124,shard,-42.33
+3466.7623,26.483,shard,-39.73
+3467.1691,14.825,shard,-42.36
+3468.6003,32.134,shard,-39.84
+3469.9203,6.711,bubble,-52.08
+3471.2465,37.733,shard,-43.37
+3473.6448,15.857,shard,-41.97
+3473.7202,9.797,bubble,-52.22
+3474.2251,45.021,shard,-43.44
+3474.9779,22.986,shard,-41.34
+3475.317,7.066,bubble,-50.56
+3480.578,34.517,shard,-42.44
+3496.17,11.277,nudge,-39.47
+3506.0539,22.76,purl tail,-32.91
+3511.0,64.32,over the brow,-37.17
+3511.0,64.32,over the brow,-37.17
+3518.1474,39.657,shard,-42.65
+3519.5405,21.99,shard,-42.85
+3525.0342,23.265,shard,-42.54
+3525.5912,12.868,shard,-41.15
+3526.4537,29.128,shard,-42.72
+3527.0626,43.059,shard,-43.33
+3527.8327,16.812,shard,-41.52
+3536.0116,41.817,shard,-43.0
+3537.2072,37.053,shard,-43.73
+3537.8499,21.945,shard,-44.97
+3539.5886,19.349,shard,-43.72
+3540.0137,21.811,shard,-44.82
+3543.0453,23.152,shard,-46.25
+3543.1113,25.025,shard,-43.68
+3543.1161,18.041,purl port,-34.57
+3549.17,67.0,slipstream,-32.77
+3559.6365,44.31,atlas port,-34.8
+3562.0,89.0,air on the lens,-35.81
+3580.9991,39.424,goldfin • pass,-44.66
+3583.4049,10.344,goldfin • wing,-57.91
+3583.7806,10.344,goldfin • wing,-57.79
+3583.8741,31.018,goldfin • pass,-43.86
+3584.1925,10.344,goldfin • wing,-57.7
+3584.5377,7.488,goldfin • glass,-60.7
+3584.6114,7.488,goldfin • glass,-55.06
+3584.6324,39.471,goldfin • pass,-43.62
+3584.7203,7.488,goldfin • glass,-60.09
+3584.9895,7.488,goldfin • glass,-60.05
+3585.4662,28.105,goldfin • pass,-44.74
+3586.0683,10.344,goldfin • wing,-57.01
+3586.215,7.488,goldfin • glass,-55.78
+3586.2916,7.488,goldfin • glass,-54.44
+3586.3612,7.488,goldfin • glass,-59.85
+3586.7338,7.488,goldfin • glass,-59.74
+3586.9579,7.488,goldfin • glass,-54.17
+3587.3668,10.344,goldfin • wing,-54.97
+3588.3004,10.344,goldfin • wing,-57.02
+3588.3385,17.532,purl tail,-40.19
+3588.6707,36.638,goldfin • pass,-42.4
+3588.7692,7.488,goldfin • glass,-54.83
+3588.8595,7.488,goldfin • glass,-57.8
+3589.0169,7.488,goldfin • glass,-52.58
+3589.5759,6.144,goldfin • vane,-57.0
+3589.8477,6.144,goldfin • tail,-58.89
+3589.9214,6.144,goldfin • tail,-53.25
+3589.9516,6.144,goldfin • vane,-56.88
+3590.0303,6.144,goldfin • tail,-58.28
+3590.118,10.344,goldfin • wing,-54.05
+3590.2181,10.344,goldfin • wing,-55.67
+3590.2255,10.344,goldfin • wing,-58.11
+3590.2995,6.144,goldfin • tail,-58.24
+3590.3635,6.144,goldfin • vane,-56.79
+3590.5579,7.488,goldfin • glass,-52.38
+3590.639,7.488,goldfin • glass,-58.41
+3590.6565,7.488,goldfin • glass,-58.5
+3590.7124,7.488,goldfin • glass,-57.82
+3590.7427,7.488,goldfin • glass,-60.7
+3590.8639,7.488,goldfin • glass,-47.05
+3591.3578,39.263,goldfin • pass,-43.9
+3591.3708,10.344,goldfin • wing,-53.44
+3591.525,6.144,goldfin • tail,-53.97
+3591.6016,6.144,goldfin • tail,-52.63
+3591.6109,10.344,goldfin • wing,-53.37
+3591.6712,6.144,goldfin • tail,-58.04
+3591.8813,10.344,goldfin • wing,-53.65
+3592.0438,6.144,goldfin • tail,-57.93
+3592.1725,10.344,goldfin • wing,-52.71
+3592.2393,6.144,goldfin • vane,-56.1
+3592.2679,6.144,goldfin • tail,-52.36
+3592.288,7.488,goldfin • glass,-58.81
+3592.3492,7.488,goldfin • glass,-57.9
+3592.5767,7.488,goldfin • glass,-51.0
+3593.0126,7.488,goldfin • glass,-52.7
+3593.4864,10.344,goldfin • wing,-52.84
+3593.5378,6.144,goldfin • vane,-54.06
+3593.7696,27.137,goldfin • pass,-44.29
+3593.7754,10.344,goldfin • wing,-54.53
+3593.965,10.344,goldfin • wing,-51.41
+3594.0,17.896,a glint in the school,-47.91
+3594.0,54.0,silver cloud,-40.84
+3594.0792,6.144,goldfin • tail,-53.02
+3594.1695,6.144,goldfin • tail,-55.99
+3594.1842,10.344,goldfin • wing,-52.12
+3594.2757,7.488,goldfin • glass,-52.9
+3594.2783,7.488,goldfin • glass,-53.37
+3594.3269,6.144,goldfin • tail,-50.77
+3594.3479,7.488,goldfin • glass,-57.18
+3594.4714,6.144,goldfin • vane,-56.11
+3594.4755,7.488,goldfin • glass,-54.92
+3594.48,7.488,goldfin • glass,-49.99
+3594.7527,7.488,goldfin • glass,-48.92
+3594.8221,7.488,goldfin • glass,-50.19
+3594.8619,7.488,goldfin • glass,-53.13
+3594.9321,7.488,goldfin • glass,-53.75
+3594.9525,7.488,goldfin • glass,-49.06
+3595.3813,10.344,goldfin • wing,-53.09
+3595.7271,10.344,goldfin • wing,-51.56
+3595.8679,6.144,goldfin • tail,-50.57
+3595.949,6.144,goldfin • tail,-56.6
+3595.9665,6.144,goldfin • tail,-56.69
+3596.0224,6.144,goldfin • tail,-56.01
+3596.0474,10.344,goldfin • wing,-54.31
+3596.0527,6.144,goldfin • tail,-58.89
+3596.1739,6.144,goldfin • tail,-45.24
+3596.2854,7.488,goldfin • glass,-49.36
+3596.289,6.144,goldfin • vane,-53.14
+3596.3891,6.144,goldfin • vane,-54.76
+3596.3965,6.144,goldfin • vane,-57.2
+3596.4497,21.09,a glint in the school,-49.99
+3596.6037,7.488,goldfin • glass,-47.89
+3596.7398,7.488,goldfin • glass,-57.5
+3596.8977,7.488,goldfin • glass,-54.41
+3597.0218,7.488,goldfin • glass,-55.3
+3597.123,19.658,a glint in the school,-48.99
+3597.3065,20.267,a glint in the school,-46.81
+3597.3327,10.344,goldfin • wing,-51.7
+3597.348,10.344,goldfin • wing,-52.14
+3597.3733,20.218,a glint in the school,-47.16
+3597.3993,10.344,goldfin • wing,-53.33
+3597.4192,10.344,goldfin • wing,-43.72
+3597.5418,6.144,goldfin • vane,-52.53
+3597.598,6.144,goldfin • tail,-57.0
+3597.6592,6.144,goldfin • tail,-56.09
+3597.7819,6.144,goldfin • vane,-52.46
+3597.8502,10.344,goldfin • wing,-52.5
+3597.8867,6.144,goldfin • tail,-49.19
+3598.0523,6.144,goldfin • vane,-52.74
+3598.0698,10.344,goldfin • wing,-51.0
+3598.3132,7.488,goldfin • glass,-49.82
+3598.3226,6.144,goldfin • tail,-50.89
+3598.3435,6.144,goldfin • vane,-51.8
+3598.5047,7.488,goldfin • glass,-50.43
+3598.8166,7.488,goldfin • glass,-55.01
+3599.3662,10.344,goldfin • wing,-51.75
+3599.4344,10.344,goldfin • wing,-52.72
+3599.5857,6.144,goldfin • tail,-51.09
+3599.5883,6.144,goldfin • tail,-51.56
+3599.6574,6.144,goldfin • vane,-51.93
+3599.6579,6.144,goldfin • tail,-55.37
+3599.7139,35.965,a glint in the school,-48.65
+3599.7855,6.144,goldfin • tail,-53.11
+3599.79,6.144,goldfin • tail,-48.18
+3599.9464,6.144,goldfin • vane,-53.62
+3600.0627,6.144,goldfin • tail,-47.11
+3600.1321,6.144,goldfin • tail,-48.38
+3600.136,6.144,goldfin • vane,-50.5
+3600.1719,6.144,goldfin • tail,-51.32
+3600.2421,6.144,goldfin • tail,-51.94
+3600.2625,6.144,goldfin • tail,-47.25
+3600.3552,6.144,goldfin • vane,-51.21
+3600.6192,7.488,goldfin • glass,-55.53
+3600.7489,7.488,goldfin • glass,-50.64
+3600.8335,7.488,goldfin • glass,-50.45
+3600.8357,7.488,goldfin • glass,-54.52
+3600.9762,7.488,goldfin • glass,-43.85
+3601.5523,6.144,goldfin • vane,-52.18
+3601.5954,6.144,goldfin • tail,-47.55
+3601.837,10.344,goldfin • wing,-53.14
+3601.8981,6.144,goldfin • vane,-50.65
+3601.9137,6.144,goldfin • tail,-46.08
+3602.0498,6.144,goldfin • tail,-55.69
+3602.2077,6.144,goldfin • tail,-52.6
+3602.2184,6.144,goldfin • vane,-53.4
+3602.2704,7.488,goldfin • glass,-51.63
+3602.3318,6.144,goldfin • tail,-53.49
+3602.4863,7.488,goldfin • glass,-56.71
+3602.5019,7.488,goldfin • glass,-50.65
+3602.5701,7.488,goldfin • glass,-55.35
+3602.7751,7.488,goldfin • glass,-55.09
+3602.8548,7.488,goldfin • glass,-50.87
+3602.9137,7.488,goldfin • glass,-52.52
+3602.9304,7.488,goldfin • glass,-52.58
+3602.9472,7.488,goldfin • glass,-58.13
+3603.5037,6.144,goldfin • vane,-50.79
+3603.519,6.144,goldfin • vane,-51.23
+3603.5703,6.144,goldfin • vane,-52.42
+3603.5902,6.144,goldfin • vane,-42.81
+3603.6232,6.144,goldfin • tail,-48.01
+3603.8147,6.144,goldfin • tail,-48.62
+3604.0212,6.144,goldfin • vane,-51.59
+3604.1266,6.144,goldfin • tail,-53.2
+3604.2408,6.144,goldfin • vane,-50.09
+3604.3165,10.344,goldfin • wing,-53.35
+3604.3435,7.488,goldfin • glass,-57.78
+3604.4015,7.488,goldfin • glass,-52.91
+3604.4477,7.488,goldfin • glass,-50.75
+3604.9404,7.488,goldfin • glass,-57.7
+3605.0167,7.488,goldfin • glass,-52.79
+3605.3879,10.344,goldfin • wing,-57.33
+3605.5372,6.144,goldfin • vane,-50.84
+3605.5884,10.344,goldfin • wing,-57.17
+3605.6054,6.144,goldfin • vane,-51.81
+3605.6954,10.344,goldfin • wing,-57.02
+3605.9041,10.344,goldfin • wing,-56.91
+3605.9292,6.144,goldfin • tail,-53.72
+3606.0589,6.144,goldfin • tail,-48.83
+3606.0771,27.906,a glint in the school,-46.85
+3606.1435,6.144,goldfin • tail,-48.64
+3606.1457,6.144,goldfin • tail,-52.71
+3606.1991,7.488,goldfin • glass,-59.51
+3606.2036,7.488,goldfin • glass,-59.82
+3606.2862,6.144,goldfin • tail,-42.04
+3606.2971,7.488,goldfin • glass,-54.19
+3606.3673,7.488,goldfin • glass,-59.41
+3606.8441,7.488,goldfin • glass,-59.75
+3607.3517,10.344,goldfin • wing,-58.44
+3607.5804,6.144,goldfin • tail,-49.82
+3607.7963,6.144,goldfin • tail,-54.9
+3607.8119,6.144,goldfin • tail,-48.84
+3607.8801,6.144,goldfin • tail,-53.54
+3607.9127,10.344,goldfin • wing,-57.51
+3608.008,6.144,goldfin • vane,-52.23
+3608.0851,6.144,goldfin • tail,-53.28
+3608.1648,6.144,goldfin • tail,-49.06
+3608.2237,6.144,goldfin • tail,-50.71
+3608.2404,6.144,goldfin • tail,-50.77
+3608.2572,6.144,goldfin • tail,-56.32
+3608.3539,32.334,a glint in the school,-49.99
+3608.5994,7.488,goldfin • glass,-55.47
+3609.6535,6.144,goldfin • tail,-55.97
+3609.7115,6.144,goldfin • tail,-51.1
+3609.7577,6.144,goldfin • tail,-48.94
+3610.1511,10.344,goldfin • wing,-57.91
+3610.2289,7.488,goldfin • glass,-60.45
+3610.2504,6.144,goldfin • tail,-55.89
+3610.266,7.488,goldfin • glass,-55.15
+3610.3267,6.144,goldfin • tail,-50.98
+3610.4875,6.144,goldfin • vane,-52.44
+3611.1229,7.488,goldfin • glass,-59.74
+3611.5091,6.144,goldfin • tail,-57.7
+3611.5136,6.144,goldfin • tail,-58.01
+3611.5589,6.144,goldfin • vane,-56.42
+3611.6071,6.144,goldfin • tail,-52.38
+3611.6773,6.144,goldfin • tail,-57.6
+3611.7594,6.144,goldfin • vane,-56.26
+3611.8664,6.144,goldfin • vane,-56.11
+3612.0751,6.144,goldfin • vane,-56.0
+3612.1541,6.144,goldfin • tail,-57.94
+3613.5227,6.144,goldfin • vane,-57.53
+3613.8776,30.838,a glint in the school,-44.58
+3613.9094,6.144,goldfin • tail,-53.66
+3614.0837,6.144,goldfin • vane,-56.6
+3615.5389,6.144,goldfin • tail,-58.64
+3615.576,6.144,goldfin • tail,-53.34
+3616.3221,6.144,goldfin • vane,-57.0
+3616.4329,6.144,goldfin • tail,-57.93
+3617.5956,33.52,a glint in the school,-46.27
+3619.4814,37.8,atlas port,-36.94
+3621.0569,20.784,a glint in the school,-46.16
+3623.6243,37.355,a glint in the school,-43.92
+3625.6969,17.351,a glint in the school,-43.1
+3627.1588,37.664,a glint in the school,-45.28
+3630.4512,40.327,goldfin • pass,-39.43
+3631.9101,26.064,a glint in the school,-44.26
+3633.4021,35.432,goldfin • pass,-36.63
+3633.9742,33.6,a glint in the school,-42.53
+3639.231,36.68,a glint in the school,-46.41
+3639.6636,30.612,goldfin • pass,-37.01
+3640.0,130.0,air on the lens,-33.74
+3640.2085,34.339,goldfin • pass,-39.58
+3641.1108,32.487,goldfin • pass,-36.98
+3642.8039,7.488,goldfin • glass,-47.66
+3642.8792,7.488,goldfin • glass,-47.19
+3643.9778,10.344,goldfin • wing,-50.08
+3644.1207,10.344,goldfin • wing,-45.02
+3644.654,26.137,a glint in the school,-44.57
+3644.8639,7.488,goldfin • glass,-50.49
+3645.0,28.772,a glint in the school,-45.51
+3645.0,31.881,a glint in the school,-40.58
+3645.0,43.096,a glint in the school,-44.25
+3645.0,84.0,silver cloud,-39.04
+3645.3732,10.344,goldfin • wing,-44.91
+3645.4055,10.344,goldfin • wing,-47.01
+3646.2284,10.344,goldfin • wing,-50.26
+3646.3009,7.488,goldfin • glass,-52.78
+3646.817,7.488,goldfin • glass,-46.92
+3646.8188,7.488,goldfin • glass,-42.74
+3647.1568,7.488,goldfin • glass,-49.97
+3648.0,21.02,a glint in the school,-48.07
+3648.1139,6.144,goldfin • tail,-45.85
+3648.1892,6.144,goldfin • tail,-45.38
+3648.2025,7.488,goldfin • glass,-44.81
+3648.3479,7.488,goldfin • glass,-43.59
+3648.5931,7.488,goldfin • glass,-52.4
+3648.619,7.488,goldfin • glass,-48.18
+3648.7276,7.488,goldfin • glass,-47.68
+3648.8678,7.488,goldfin • glass,-50.72
+3650.1488,6.144,goldfin • vane,-49.17
+3650.1739,6.144,goldfin • tail,-48.68
+3650.193,7.488,goldfin • glass,-42.4
+3650.2591,7.488,goldfin • glass,-45.62
+3650.2917,6.144,goldfin • vane,-44.11
+3650.7793,7.488,goldfin • glass,-42.53
+3650.9013,7.488,goldfin • glass,-51.15
+3651.2461,37.156,goldfin • pass,-36.27
+3651.4331,10.344,goldfin • wing,-45.82
+3651.5442,6.144,goldfin • vane,-44.0
+3651.5765,6.144,goldfin • vane,-46.1
+3651.6109,6.144,goldfin • tail,-50.97
+3651.6273,10.344,goldfin • wing,-49.44
+3651.8282,10.344,goldfin • wing,-46.21
+3652.127,6.144,goldfin • tail,-45.11
+3652.1288,6.144,goldfin • tail,-40.93
+3652.3994,6.144,goldfin • vane,-49.35
+3652.4668,6.144,goldfin • tail,-48.16
+3652.5499,7.488,goldfin • glass,-39.02
+3652.9896,7.488,goldfin • glass,-51.93
+3653.5125,6.144,goldfin • tail,-43.0
+3653.6579,6.144,goldfin • tail,-41.78
+3653.7149,10.344,goldfin • wing,-49.15
+3653.9031,6.144,goldfin • tail,-50.59
+3653.929,6.144,goldfin • tail,-46.37
+3654.0376,6.144,goldfin • tail,-45.87
+3654.1071,10.344,goldfin • wing,-47.97
+3654.1778,6.144,goldfin • tail,-48.91
+3654.204,10.344,goldfin • wing,-47.16
+3654.2321,7.488,goldfin • glass,-47.82
+3654.2768,7.488,goldfin • glass,-43.64
+3654.3842,7.488,goldfin • glass,-47.34
+3654.5069,7.488,goldfin • glass,-52.49
+3654.7864,7.488,goldfin • glass,-44.98
+3654.9193,7.488,goldfin • glass,-50.26
+3655.503,6.144,goldfin • tail,-40.59
+3655.5691,6.144,goldfin • tail,-43.81
+3655.5825,10.344,goldfin • wing,-49.68
+3655.7382,22.969,a glint in the school,-44.88
+3655.9704,10.344,goldfin • wing,-38.2
+3656.0721,10.344,goldfin • wing,-44.73
+3656.0893,6.144,goldfin • tail,-40.72
+3656.2113,6.144,goldfin • tail,-49.34
+3656.2178,7.488,goldfin • glass,-52.15
+3656.4711,7.488,goldfin • glass,-42.34
+3656.623,7.488,goldfin • glass,-49.53
+3656.7528,25.352,goldfin • pass,-37.83
+3656.8142,7.488,goldfin • glass,-50.26
+3656.8428,7.488,goldfin • glass,-46.99
+3656.9085,7.488,goldfin • glass,-47.29
+3657.1718,7.488,goldfin • glass,-46.75
+3657.6041,6.144,goldfin • vane,-44.91
+3657.6274,32.35,a glint in the school,-45.99
+3657.7983,6.144,goldfin • vane,-48.53
+3657.8599,6.144,goldfin • tail,-37.21
+3657.9992,6.144,goldfin • vane,-45.3
+3658.2817,10.344,goldfin • wing,-46.42
+3658.2996,6.144,goldfin • tail,-50.12
+3658.4145,7.488,goldfin • glass,-45.47
+3658.4538,7.488,goldfin • glass,-51.81
+3658.7541,7.488,goldfin • glass,-49.15
+3658.911,7.488,goldfin • glass,-43.96
+3658.9209,7.488,goldfin • glass,-45.06
+3658.9288,29.143,a glint in the school,-41.9
+3659.5421,6.144,goldfin • tail,-46.01
+3659.5727,10.344,goldfin • wing,-49.22
+3659.5868,6.144,goldfin • tail,-41.83
+3659.6942,6.144,goldfin • tail,-45.53
+3659.7526,10.344,goldfin • wing,-45.56
+3659.8169,6.144,goldfin • tail,-50.68
+3659.8331,10.344,goldfin • wing,-49.47
+3659.8859,6.144,goldfin • vane,-48.24
+3660.0241,10.344,goldfin • wing,-47.8
+3660.0964,6.144,goldfin • tail,-43.17
+3660.1782,10.344,goldfin • wing,-49.28
+3660.2293,6.144,goldfin • tail,-48.45
+3660.2781,6.144,goldfin • vane,-47.06
+3660.375,6.144,goldfin • vane,-46.25
+3660.4052,7.488,goldfin • glass,-51.97
+3660.74,74.0,slipstream,-34.3
+3661.1735,7.488,goldfin • glass,-53.06
+3661.5278,6.144,goldfin • tail,-50.34
+3661.5664,10.344,goldfin • wing,-49.95
+3661.6863,10.344,goldfin • wing,-52.45
+3661.7535,6.144,goldfin • vane,-48.77
+3661.7811,6.144,goldfin • tail,-40.53
+3661.7898,10.344,goldfin • wing,-50.97
+3661.933,6.144,goldfin • tail,-47.72
+3661.9559,10.344,goldfin • wing,-48.55
+3662.1242,6.144,goldfin • tail,-48.45
+3662.1414,6.144,goldfin • vane,-37.29
+3662.152,10.344,goldfin • wing,-50.04
+3662.1528,6.144,goldfin • tail,-45.18
+3662.2185,6.144,goldfin • tail,-45.48
+3662.2431,6.144,goldfin • vane,-43.82
+3662.4818,6.144,goldfin • tail,-44.94
+3662.661,7.488,goldfin • glass,-39.87
+3662.9084,7.488,goldfin • glass,-48.51
+3663.644,16.833,purl tail,-35.76
+3663.7245,6.144,goldfin • tail,-43.66
+3663.7638,6.144,goldfin • tail,-50.0
+3664.0641,6.144,goldfin • tail,-47.34
+3664.2025,7.488,goldfin • glass,-51.35
+3664.221,6.144,goldfin • tail,-42.15
+3664.2309,6.144,goldfin • tail,-43.25
+3664.4527,6.144,goldfin • vane,-45.51
+3664.564,7.488,goldfin • glass,-50.76
+3664.6122,7.488,goldfin • glass,-50.21
+3664.7076,7.488,goldfin • glass,-52.34
+3664.9502,7.488,goldfin • glass,-55.19
+3665.0571,7.488,goldfin • glass,-53.54
+3665.0997,7.488,goldfin • glass,-53.26
+3665.1648,7.488,goldfin • glass,-47.6
+3665.7152,6.144,goldfin • tail,-50.16
+3665.7437,6.144,goldfin • vane,-48.31
+3665.8165,27.738,a glint in the school,-41.9
+3665.9236,6.144,goldfin • vane,-44.65
+3666.0041,6.144,goldfin • vane,-48.56
+3666.1951,6.144,goldfin • vane,-46.89
+3666.3492,6.144,goldfin • vane,-48.37
+3666.4835,6.144,goldfin • tail,-51.25
+3666.7479,7.488,goldfin • glass,-50.17
+3666.9427,7.488,goldfin • glass,-53.45
+3667.7374,6.144,goldfin • vane,-49.04
+3667.8573,6.144,goldfin • vane,-51.54
+3667.9608,6.144,goldfin • vane,-50.06
+3667.971,6.144,goldfin • tail,-38.06
+3668.1269,6.144,goldfin • vane,-47.64
+3668.2184,6.144,goldfin • tail,-46.7
+3668.323,6.144,goldfin • vane,-49.13
+3669.5125,6.144,goldfin • tail,-49.54
+3669.874,6.144,goldfin • tail,-48.95
+3669.9222,6.144,goldfin • tail,-48.4
+3670.0176,6.144,goldfin • tail,-50.53
+3670.2602,6.144,goldfin • tail,-53.38
+3670.3671,6.144,goldfin • tail,-51.73
+3670.4097,6.144,goldfin • tail,-51.45
+3670.4748,6.144,goldfin • tail,-45.79
+3672.0579,6.144,goldfin • tail,-48.36
+3672.2527,6.144,goldfin • tail,-51.64
+3676.558,39.913,atlas port,-33.87
+3679.3352,33.062,a glint in the school,-43.08
+3681.3958,18.558,a glint in the school,-43.17
+3689.1937,41.294,a glint in the school,-45.91
+3693.4263,19.745,a glint in the school,-41.0
+3698.1259,35.834,shard,-46.54
+3698.4315,22.533,shard,-47.98
+3699.689,18.209,shard,-46.74
+3701.4201,33.338,shard,-49.53
+3701.5997,19.393,a glint in the school,-45.38
+3701.924,17.034,shard,-49.02
+3702.7131,28.427,shard,-47.71
+3702.7339,16.553,a glint in the school,-47.08
+3703.2218,33.746,a glint in the school,-47.61
+3703.5393,16.588,shard,-48.82
+3703.7267,37.466,shard,-48.05
+3706.9275,25.451,a glint in the school,-40.83
+3729.0,21.266,a glint in the school,-44.27
+3729.0,23.489,a glint in the school,-42.42
+3729.0,25.061,a glint in the school,-41.28
+3729.0,41.437,a glint in the school,-44.86
+3730.7181,48.7,atlas port,-35.4
+3759.0,167.0,air on the lens,-32.79
+3764.0,24.73,a glint in the school,-54.71
+3764.0,30.26,a glint in the school,-54.88
+3764.0,39.002,a glint in the school,-51.64
+3764.0,57.0,silver cloud,-48.9
+3764.9884,28.738,a glint in the school,-58.09
+3769.4771,24.39,a glint in the school,-53.59
+3772.0636,31.015,a glint in the school,-53.19
+3773.39,68.664,light curtain,-43.9
+3773.8615,31.959,a glint in the school,-52.84
+3781.1521,34.909,a glint in the school,-52.03
+3781.877,25.765,a glint in the school,-54.31
+3787.464,25.837,a glint in the school,-57.79
+3790.0508,39.323,shard,-46.23
+3790.3213,31.928,shard,-46.62
+3790.3594,14.668,shard,-45.15
+3790.5112,29.411,shard,-44.48
+3790.8217,20.381,a glint in the school,-55.19
+3792.9444,28.22,shard,-45.64
+3794.4053,43.038,shard,-48.17
+3795.3735,30.361,shard,-47.21
+3799.0064,31.07,a glint in the school,-50.44
+3799.665,27.01,a glint in the school,-50.57
+3800.5775,23.85,a glint in the school,-53.55
+3803.6494,25.543,shard,-48.93
+3803.6941,41.271,a glint in the school,-52.92
+3805.7975,34.348,a glint in the school,-57.88
+3806.21,18.91,a glint in the school,-51.74
+3806.922,29.728,a glint in the school,-54.16
+3812.0117,31.162,a glint in the school,-52.82
+3812.39,68.664,light curtain,-43.9
+3832.39,68.664,light curtain,-43.9
+3833.4537,56.17,atlas tail,-36.52
+3846.0594,15.137,shard,-45.24
+3848.4757,42.033,shard,-47.39
+3850.6341,31.483,shard,-45.97
+3852.1128,31.412,shard,-46.95
+3854.3756,30.744,shard,-49.45
+3854.4311,25.183,shard,-48.56
+3864.9496,36.243,shard,-50.12
+3866.0215,18.351,shard,-51.59
+3876.39,68.664,light curtain,-43.9
+3883.3299,47.3,atlas port,-35.13
+3901.372,37.276,goldfin • pass,-44.8
+3902.5373,35.568,goldfin • pass,-43.71
+3902.7086,33.327,goldfin • pass,-45.0
+3905.5895,19.023,shard,-46.11
+3905.6446,43.767,shard,-46.34
+3909.3178,35.353,goldfin • pass,-45.71
+3909.3967,34.767,goldfin • pass,-45.55
+3909.93,43.0,slipstream,-28.61
+3910.1429,36.74,shard,-45.71
+3910.5133,28.779,shard,-46.66
+3910.7409,40.955,shard,-45.04
+3911.3165,35.123,goldfin • pass,-44.29
+3911.9746,27.555,goldfin • pass,-44.41
+3914.9889,38.691,shard,-45.03
+3915.0,189.0,air on the lens,-31.84
+3915.2907,18.573,shard,-45.6
+3917.0,30.332,a glint in the school,-45.6
+3917.0,33.414,a glint in the school,-46.29
+3917.0,34.621,a glint in the school,-48.17
+3917.0,35.758,a glint in the school,-47.36
+3917.0,36.826,a glint in the school,-47.56
+3917.0,37.0,silver cloud,-42.81
+3917.0,40.011,a glint in the school,-49.67
+3918.1563,7.488,goldfin • glass,-56.78
+3919.39,7.488,goldfin • glass,-52.78
+3919.7286,7.488,goldfin • glass,-52.18
+3919.7911,18.627,a glint in the school,-44.81
+3920.1418,7.488,goldfin • glass,-54.24
+3920.3291,10.344,goldfin • wing,-56.58
+3920.6023,10.344,goldfin • wing,-55.43
+3920.7276,25.04,a glint in the school,-47.68
+3920.7602,22.6,a glint in the school,-44.79
+3921.2104,10.344,goldfin • wing,-57.05
+3921.4807,7.488,goldfin • glass,-59.91
+3921.6109,7.488,goldfin • glass,-53.19
+3921.8906,7.488,goldfin • glass,-54.65
+3922.0222,17.325,a glint in the school,-46.93
+3922.39,68.664,light curtain,-43.9
+3922.7498,10.344,goldfin • wing,-55.58
+3922.7689,10.344,goldfin • wing,-56.88
+3922.79,29.0,slipstream,-33.34
+3922.8437,22.78,shard,-48.55
+3923.2225,7.488,goldfin • glass,-55.35
+3923.2842,10.344,goldfin • wing,-55.22
+3923.4663,6.144,goldfin • tail,-54.97
+3923.8845,7.488,goldfin • glass,-56.87
+3924.7,6.144,goldfin • tail,-50.97
+3924.954,10.344,goldfin • wing,-57.98
+3925.0386,6.144,goldfin • tail,-50.37
+3925.4518,6.144,goldfin • tail,-52.43
+3926.1429,7.488,goldfin • glass,-54.12
+3926.5001,6.144,goldfin • vane,-55.67
+3926.7733,6.144,goldfin • vane,-54.52
+3926.7907,6.144,goldfin • tail,-58.1
+3926.9209,6.144,goldfin • tail,-51.38
+3927.2006,6.144,goldfin • tail,-52.84
+3927.2733,7.488,goldfin • glass,-55.76
+3927.3814,6.144,goldfin • vane,-56.14
+3927.4477,7.488,goldfin • glass,-61.38
+3927.4855,28.873,a glint in the school,-45.07
+3927.5574,28.136,a glint in the school,-45.82
+3927.6432,7.488,goldfin • glass,-55.47
+3927.9925,7.488,goldfin • glass,-61.43
+3928.5325,6.144,goldfin • tail,-53.54
+3928.9208,6.144,goldfin • vane,-54.67
+3928.9399,6.144,goldfin • vane,-55.97
+3929.1945,6.144,goldfin • tail,-55.06
+3929.4552,6.144,goldfin • vane,-54.31
+3929.5112,21.917,a glint in the school,-45.35
+3930.2362,20.776,a glint in the school,-44.96
+3930.8228,10.344,goldfin • wing,-59.8
+3931.125,6.144,goldfin • vane,-57.07
+3931.4529,6.144,goldfin • tail,-52.31
+3931.8216,23.172,a glint in the school,-51.96
+3932.1921,32.846,a glint in the school,-51.26
+3932.5833,6.144,goldfin • tail,-53.95
+3932.7577,6.144,goldfin • tail,-59.57
+3932.9532,6.144,goldfin • tail,-53.66
+3933.3025,6.144,goldfin • tail,-59.62
+3933.3131,10.344,goldfin • wing,-59.57
+3933.9196,7.488,goldfin • glass,-57.2
+3935.3619,23.258,a glint in the school,-45.23
+3936.6293,33.453,a glint in the school,-50.43
+3936.9938,6.144,goldfin • vane,-58.89
+3939.2296,6.144,goldfin • tail,-55.39
+3939.4841,6.144,goldfin • vane,-58.66
+3940.0405,35.924,shard,-42.01
+3940.3554,19.893,shard,-42.86
+3941.6429,13.079,shard,-44.1
+3946.0782,46.359,shard,-46.03
+3948.3179,16.77,shard,-46.27
+3950.7337,46.376,atlas starboard,-30.69
+3952.1556,31.377,shard,-46.5
+3952.741,16.611,purl port,-32.94
+3953.8613,19.514,a glint in the school,-49.11
+3953.8708,34.929,shard,-46.62
+3961.2297,38.418,shard,-49.04
+3962.39,68.664,light curtain,-43.9
+3963.38,38.0,slipstream,-34.42
+3966.4208,19.632,purl tail,-35.3
+3981.5969,15.053,shard,-41.97
+3981.9591,20.897,shard,-43.49
+3982.0363,32.125,shard,-42.57
+3982.4453,29.177,shard,-42.75
+3986.5505,41.798,shard,-43.49
+3987.0903,38.702,shard,-43.62
+3992.187,36.653,shard,-43.53
+3994.39,68.664,light curtain,-43.9
+3997.01,41.563,shard,-45.56
+4016.93,43.0,slipstream,-33.07
+4018.3107,28.299,shard,-47.01
+4018.8125,25.386,shard,-45.57
+4019.8035,18.005,shard,-46.41
+4021.4079,35.839,shard,-44.99
+4021.9239,13.456,shard,-46.33
+4022.4818,23.524,shard,-46.55
+4023.0207,32.581,shard,-48.12
+4032.39,68.664,light curtain,-43.9
+4032.5318,39.973,atlas port,-31.74
+4036.4567,40.58,shard,-48.43
+4076.5856,29.241,shard,-44.77
+4077.5622,29.55,shard,-44.75
+4077.8291,25.276,shard,-46.07
+4078.8248,36.527,shard,-46.19
+4081.5212,17.285,shard,-46.02
+4085.1531,33.743,shard,-46.58
+4085.993,20.611,purl tail,-35.9
+4093.154,27.014,shard,-50.06
+4097.1713,23.151,shard,-50.26

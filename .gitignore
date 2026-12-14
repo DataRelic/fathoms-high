@@ -1,0 +1,17 @@
+/work/
+/assets/music/*/
+/assets/wheels/
+/audio/**/*.wav
+/audio/stems/
+/audio/paths/
+/scenes/
+/screening/
+/masters/
+/deploy
+/compose.yaml
+/AGENTS.md
+*.incomplete.mp4
+*.blend[0-9]*
+__pycache__/
+*.pyc
+.venv/

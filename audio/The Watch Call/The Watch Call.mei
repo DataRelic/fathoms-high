@@ -1,0 +1,531 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
+  <meiHead>
+    <fileDesc>
+      <titleStmt>
+        <title>The Watch Call</title>
+        <respStmt>
+          <persName role="composer">Astra</persName>
+        </respStmt>
+      </titleStmt>
+      <pubStmt />
+    </fileDesc>
+  </meiHead>
+  <music>
+    <body>
+      <mdiv>
+        <score>
+          <scoreDef keysig="3f" meter.count="6" meter.unit="8" midi.bpm="93">
+            <staffGrp symbol="brace" bar.thru="true">
+              <staffDef n="1" lines="5" clef.shape="G" clef.line="2" />
+              <staffDef n="2" lines="5" clef.shape="F" clef.line="4" />
+            </staffGrp>
+          </scoreDef>
+          <section>
+            <measure n="1" xml:id="measure1">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m1q0" dur="8" pname="b" oct="3" accid.ges="f" />
+                  <note xml:id="h1m1q2" dur="4" pname="g" oct="4" />
+                  <note xml:id="h1m1q2-1" dur="8" pname="g" oct="4" />
+                  <note xml:id="h1m1q8" dur="4" pname="f" oct="4" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m1q0" dur="8" pname="e" oct="2" accid.ges="f" />
+                    <note xml:id="h2m1q2" dur="8" pname="b" oct="2" accid.ges="f" />
+                    <note xml:id="h2m1q4" dur="8" pname="g" oct="3" />
+                  </beam>
+                  <note xml:id="h2m1q6" dur="4" pname="e" oct="3" accid.ges="f" />
+                  <note xml:id="h2m1q10" dur="8" pname="b" oct="2" accid.ges="f" />
+                </layer>
+              </staff>
+              <tie startid="#h1m1q2" endid="#h1m1q2-1" />
+              <slur startid="#h1m1q0" endid="#h1m2q0" curvedir="above" />
+              <dynam place="below" staff="1" vgrp="1" startid="#h1m1q0">mp</dynam>
+              <dir place="above" staff="1" tstamp="1">
+                <rend fontstyle="italic">Gently rocking</rend>
+              </dir>
+            </measure>
+            <measure n="2" xml:id="measure2">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m2q0" dur="4" dots="1" pname="e" oct="4" accid.ges="f" />
+                  <beam>
+                    <note xml:id="h1m2q6" dur="8" pname="g" oct="4" />
+                    <note xml:id="h1m2q8" dur="8" pname="a" oct="4" accid.ges="f" />
+                    <note xml:id="h1m2q10" dur="8" pname="b" oct="4" accid.ges="f" />
+                  </beam>
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m2q0" dur="8" pname="a" oct="2" accid.ges="f" />
+                    <note xml:id="h2m2q2" dur="8" pname="e" oct="3" accid.ges="f" />
+                    <note xml:id="h2m2q4" dur="8" pname="g" oct="3" />
+                  </beam>
+                  <note xml:id="h2m2q6" dur="4" pname="c" oct="3" />
+                  <note xml:id="h2m2q10" dur="8" pname="e" oct="3" accid.ges="f" />
+                </layer>
+              </staff>
+              <slur startid="#h1m2q6" endid="#h1m4q0" curvedir="above" />
+            </measure>
+            <measure n="3" xml:id="measure3">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m3q0" dur="4" dots="1" pname="c" oct="5" />
+                  <beam>
+                    <note xml:id="h1m3q6" dur="8" pname="b" oct="4" accid.ges="f" />
+                    <note xml:id="h1m3q8" dur="8" pname="g" oct="4" />
+                    <note xml:id="h1m3q10" dur="8" pname="e" oct="4" accid.ges="f" />
+                  </beam>
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m3q0" dur="8" pname="c" oct="3" />
+                    <note xml:id="h2m3q2" dur="8" pname="g" oct="3" />
+                    <note xml:id="h2m3q4" dur="8" pname="b" oct="3" accid.ges="f" />
+                  </beam>
+                  <note xml:id="h2m3q6" dur="4" pname="c" oct="4" />
+                  <note xml:id="h2m3q10" dur="8" pname="g" oct="3" />
+                </layer>
+              </staff>
+            </measure>
+            <measure n="4" xml:id="measure4">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m4q0" dur="4" dots="1" pname="f" oct="4" />
+                  <note xml:id="h1m4q0-1" dur="8" pname="f" oct="4" />
+                  <rest dur="8" />
+                  <note xml:id="h1m4q10" dur="8" pname="b" oct="3" accid.ges="f" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m4q0" dur="8" pname="b" oct="2" accid.ges="f" />
+                    <note xml:id="h2m4q2" dur="8" pname="f" oct="3" />
+                    <note xml:id="h2m4q4" dur="8" pname="b" oct="3" accid.ges="f" />
+                  </beam>
+                  <note xml:id="h2m4q6" dur="4" pname="d" oct="3" />
+                  <note xml:id="h2m4q10" dur="8" pname="f" oct="3" />
+                </layer>
+              </staff>
+              <tie startid="#h1m4q0" endid="#h1m4q0-1" />
+              <slur startid="#h1m4q10" endid="#h1m6q10" curvedir="above" />
+            </measure>
+            <sb />
+            <measure n="5" xml:id="measure5">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m5q0" dur="4" pname="b" oct="4" accid.ges="f" />
+                  <note xml:id="h1m5q4" dur="8" pname="a" oct="4" accid="n" />
+                  <note xml:id="h1m5q6" dur="4" pname="g" oct="4" />
+                  <note xml:id="h1m5q10" dur="8" pname="d" oct="4" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m5q0" dur="8" pname="g" oct="2" />
+                    <note xml:id="h2m5q2" dur="8" pname="d" oct="3" />
+                    <note xml:id="h2m5q4" dur="8" pname="f" oct="3" />
+                  </beam>
+                  <note xml:id="h2m5q6" dur="4" pname="b" oct="3" accid.ges="f" />
+                  <note xml:id="h2m5q10" dur="8" pname="d" oct="3" />
+                </layer>
+              </staff>
+              <hairpin place="below" staff="1" startid="#h1m5q0" form="dim" vgrp="1" endid="#h1m6q6" />
+              <dynam place="below" staff="1" vgrp="1" startid="#h1m5q0">mf</dynam>
+            </measure>
+            <measure n="6" xml:id="measure6">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m6q0" dur="4" pname="e" oct="4" accid.ges="f" />
+                  <note xml:id="h1m6q4" dur="8" pname="c" oct="4" />
+                  <note xml:id="h1m6q6" dur="4" pname="a" oct="3" accid.ges="f" />
+                  <note xml:id="h1m6q10" dur="8" pname="c" oct="4" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m6q0" dur="8" pname="a" oct="2" accid.ges="f" />
+                    <note xml:id="h2m6q2" dur="8" pname="c" oct="3" />
+                    <note xml:id="h2m6q4" dur="8" pname="e" oct="3" accid.ges="f" />
+                  </beam>
+                  <beam>
+                    <note xml:id="h2m6q6" dur="8" pname="f" oct="3" />
+                    <note xml:id="h2m6q8" dur="8" pname="e" oct="3" accid.ges="f" />
+                    <note xml:id="h2m6q10" dur="8" pname="c" oct="3" />
+                  </beam>
+                </layer>
+              </staff>
+            </measure>
+            <measure n="7" xml:id="measure7">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m7q0" dur="8" pname="d" oct="4" />
+                  <note xml:id="h1m7q2" dur="4" pname="b" oct="4" accid.ges="f" />
+                  <beam>
+                    <note xml:id="h1m7q6" dur="8" pname="a" oct="4" accid.ges="f" />
+                    <note xml:id="h1m7q8" dur="8" pname="g" oct="4" />
+                    <note xml:id="h1m7q10" dur="8" pname="f" oct="4" />
+                  </beam>
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m7q0" dur="8" pname="b" oct="2" accid.ges="f" />
+                    <note xml:id="h2m7q2" dur="8" pname="f" oct="3" />
+                    <note xml:id="h2m7q4" dur="8" pname="a" oct="3" accid.ges="f" />
+                  </beam>
+                  <beam>
+                    <note xml:id="h2m7q6" dur="8" pname="d" oct="3" />
+                    <note xml:id="h2m7q8" dur="8" pname="f" oct="3" />
+                    <note xml:id="h2m7q10" dur="8" pname="a" oct="3" accid.ges="f" />
+                  </beam>
+                </layer>
+              </staff>
+              <slur startid="#h1m7q0" endid="#h1m8q0" curvedir="above" />
+            </measure>
+            <measure n="8" xml:id="measure8">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m8q0" dur="4" dots="1" pname="e" oct="4" accid.ges="f" />
+                  <note xml:id="h1m8q0-1" dur="4" pname="e" oct="4" accid.ges="f" />
+                  <rest dur="8" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m8q0" dur="8" pname="e" oct="2" accid.ges="f" />
+                    <note xml:id="h2m8q2" dur="8" pname="b" oct="2" accid.ges="f" />
+                    <note xml:id="h2m8q4" dur="8" pname="g" oct="3" />
+                  </beam>
+                  <note xml:id="h2m8q6" dur="4" pname="c" oct="4" />
+                  <note xml:id="h2m8q10" dur="8" pname="b" oct="3" accid.ges="f" />
+                </layer>
+              </staff>
+              <tie startid="#h1m8q0" endid="#h1m8q0-1" />
+              <dynam place="below" staff="1" vgrp="1" startid="#h1m8q0">p</dynam>
+            </measure>
+            <sb />
+            <measure n="9" xml:id="measure9">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m9q0" dur="4" pname="b" oct="5" accid.ges="f" />
+                  <beam>
+                    <note xml:id="h1m9q0-1" dur="16" pname="b" oct="5" accid.ges="f" />
+                    <note xml:id="h1m9q5" dur="16" pname="a" oct="5" accid.ges="f" />
+                  </beam>
+                  <note xml:id="h1m9q6" dur="4" pname="g" oct="5" />
+                  <note xml:id="h1m9q10" dur="8" pname="f" oct="5" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m9q0" dur="8" pname="g" oct="2" />
+                    <note xml:id="h2m9q2" dur="8" pname="d" oct="3" />
+                    <note xml:id="h2m9q4" dur="8" pname="b" oct="3" accid.ges="f" />
+                  </beam>
+                  <beam>
+                    <note xml:id="h2m9q6" dur="8" pname="f" oct="3" />
+                    <note xml:id="h2m9q8" dur="8" pname="d" oct="3" />
+                    <note xml:id="h2m9q10" dur="8" pname="b" oct="2" accid.ges="f" />
+                  </beam>
+                </layer>
+              </staff>
+              <tie startid="#h1m9q0" endid="#h1m9q0-1" />
+              <slur startid="#h1m9q0" endid="#h1m10q6" curvedir="above" />
+              <dynam place="below" staff="1" vgrp="1" startid="#h1m9q0">mp</dynam>
+              <dir place="above" staff="1" tstamp="1">
+                <rend fontstyle="italic">Lightly</rend>
+              </dir>
+            </measure>
+            <measure n="10" xml:id="measure10">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m10q0" dur="4" pname="e" oct="5" accid.ges="f" />
+                  <note xml:id="h1m10q4" dur="8" pname="d" oct="5" />
+                  <note xml:id="h1m10q6" dur="4" pname="c" oct="5" />
+                  <rest dur="8" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m10q0" dur="8" pname="c" oct="3" />
+                    <note xml:id="h2m10q2" dur="8" pname="g" oct="3" />
+                    <note xml:id="h2m10q4" dur="8" pname="e" oct="4" accid.ges="f" />
+                  </beam>
+                  <beam>
+                    <note xml:id="h2m10q6" dur="8" pname="b" oct="3" accid.ges="f" />
+                    <note xml:id="h2m10q8" dur="8" pname="g" oct="3" />
+                    <note xml:id="h2m10q10" dur="8" pname="e" oct="3" accid.ges="f" />
+                  </beam>
+                </layer>
+              </staff>
+            </measure>
+            <measure n="11" xml:id="measure11">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m11q0" dur="4" pname="a" oct="5" accid.ges="f" />
+                  <note xml:id="h1m11q4" dur="8" pname="g" oct="5" />
+                  <note xml:id="h1m11q6" dur="4" pname="f" oct="5" />
+                  <note xml:id="h1m11q10" dur="8" pname="e" oct="5" accid.ges="f" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m11q0" dur="8" pname="f" oct="2" />
+                    <note xml:id="h2m11q2" dur="8" pname="c" oct="3" />
+                    <note xml:id="h2m11q4" dur="8" pname="a" oct="3" accid.ges="f" />
+                  </beam>
+                  <beam>
+                    <note xml:id="h2m11q6" dur="8" pname="e" oct="3" accid.ges="f" />
+                    <note xml:id="h2m11q8" dur="8" pname="c" oct="3" />
+                    <note xml:id="h2m11q10" dur="8" pname="a" oct="2" accid.ges="f" />
+                  </beam>
+                </layer>
+              </staff>
+              <slur startid="#h1m11q0" endid="#h1m12q0" curvedir="above" />
+              <hairpin place="below" staff="1" startid="#h1m11q0" form="dim" vgrp="1" endid="#h1m12q0" />
+            </measure>
+            <measure n="12" xml:id="measure12">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m12q0" dur="4" dots="1" pname="d" oct="5" />
+                  <note xml:id="h1m12q0-1" dur="8" pname="d" oct="5" />
+                  <rest dur="8" />
+                  <note xml:id="h1m12q10" dur="8" pname="b" oct="4" accid.ges="f" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m12q0" dur="8" pname="b" oct="2" accid.ges="f" />
+                    <note xml:id="h2m12q2" dur="8" pname="d" oct="3" />
+                    <note xml:id="h2m12q4" dur="8" pname="a" oct="3" accid.ges="f" />
+                  </beam>
+                  <note xml:id="h2m12q6" dur="4" pname="c" oct="4" />
+                  <note xml:id="h2m12q10" dur="8" pname="b" oct="3" accid.ges="f" />
+                </layer>
+              </staff>
+              <tie startid="#h1m12q0" endid="#h1m12q0-1" />
+              <slur startid="#h1m12q10" endid="#h1m14q10" curvedir="above" />
+            </measure>
+            <sb />
+            <measure n="13" xml:id="measure13">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m13q0" dur="8" pname="c" oct="5" />
+                  <note xml:id="h1m13q2" dur="4" pname="g" oct="5" />
+                  <beam>
+                    <note xml:id="h1m13q6" dur="8" pname="f" oct="5" />
+                    <note xml:id="h1m13q8" dur="8" pname="e" oct="5" accid.ges="f" />
+                    <note xml:id="h1m13q10" dur="8" pname="d" oct="5" />
+                  </beam>
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m13q0" dur="8" pname="a" oct="2" accid.ges="f" />
+                    <note xml:id="h2m13q2" dur="8" pname="e" oct="3" accid.ges="f" />
+                    <note xml:id="h2m13q4" dur="8" pname="c" oct="4" />
+                  </beam>
+                  <beam>
+                    <note xml:id="h2m13q6" dur="8" pname="g" oct="3" />
+                    <note xml:id="h2m13q8" dur="8" pname="e" oct="3" accid.ges="f" />
+                    <note xml:id="h2m13q10" dur="8" pname="c" oct="3" />
+                  </beam>
+                </layer>
+              </staff>
+              <hairpin place="below" staff="1" startid="#h1m13q0" form="cres" vgrp="1" endid="#h1m14q6" />
+            </measure>
+            <measure n="14" xml:id="measure14">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m14q0" dur="4" pname="e" oct="5" accid.ges="f" />
+                  <note xml:id="h1m14q4" dur="8" pname="f" oct="5" />
+                  <note xml:id="h1m14q6" dur="4" pname="g" oct="5" />
+                  <note xml:id="h1m14q10" dur="8" pname="c" oct="6" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m14q0" dur="8" pname="c" oct="3" />
+                    <note xml:id="h2m14q2" dur="8" pname="g" oct="3" />
+                    <note xml:id="h2m14q4" dur="8" pname="e" oct="4" accid.ges="f" />
+                  </beam>
+                  <beam>
+                    <note xml:id="h2m14q6" dur="8" pname="b" oct="3" accid.ges="f" />
+                    <note xml:id="h2m14q8" dur="8" pname="g" oct="3" />
+                    <note xml:id="h2m14q10" dur="8" pname="e" oct="4" accid.ges="f" />
+                  </beam>
+                </layer>
+              </staff>
+            </measure>
+            <measure n="15" xml:id="measure15">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m15q0" dur="4" pname="b" oct="5" accid.ges="f" />
+                  <note xml:id="h1m15q4" dur="8" pname="a" oct="5" accid.ges="f" />
+                  <beam>
+                    <note xml:id="h1m15q6" dur="8" pname="g" oct="5" />
+                    <note xml:id="h1m15q8" dur="8" pname="f" oct="5" />
+                    <note xml:id="h1m15q10" dur="8" pname="d" oct="5" />
+                  </beam>
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m15q0" dur="8" pname="b" oct="2" accid.ges="f" />
+                    <note xml:id="h2m15q2" dur="8" pname="f" oct="3" />
+                    <note xml:id="h2m15q4" dur="8" pname="c" oct="4" />
+                  </beam>
+                  <beam>
+                    <note xml:id="h2m15q6" dur="8" pname="a" oct="3" accid.ges="f" />
+                    <note xml:id="h2m15q8" dur="8" pname="f" oct="3" />
+                    <note xml:id="h2m15q10" dur="8" pname="d" oct="3" />
+                  </beam>
+                </layer>
+              </staff>
+              <slur startid="#h1m15q0" endid="#h1m16q0" curvedir="above" />
+              <hairpin place="below" staff="1" startid="#h1m15q0" form="dim" vgrp="1" endid="#h1m16q0" />
+              <dynam place="below" staff="1" vgrp="1" startid="#h1m15q0">mf</dynam>
+              <dir place="above" staff="1" tstamp="1">
+                <rend fontstyle="italic">rit.</rend>
+              </dir>
+            </measure>
+            <measure n="16" xml:id="measure16">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m16q0" dur="4" dots="1" pname="e" oct="5" accid.ges="f" />
+                  <note xml:id="h1m16q0-1" dur="4" pname="e" oct="5" accid.ges="f" />
+                  <rest dur="8" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m16q0" dur="8" pname="a" oct="2" accid.ges="f" />
+                    <note xml:id="h2m16q2" dur="8" pname="e" oct="3" accid.ges="f" />
+                    <note xml:id="h2m16q4" dur="8" pname="c" oct="4" accid="f" />
+                  </beam>
+                  <note xml:id="h2m16q6" dur="4" pname="f" oct="3" />
+                  <rest dur="8" />
+                </layer>
+              </staff>
+              <tie startid="#h1m16q0" endid="#h1m16q0-1" />
+              <dynam place="below" staff="1" vgrp="1" startid="#h1m16q0">p</dynam>
+            </measure>
+            <sb />
+            <measure n="17" xml:id="measure17">
+              <staff n="1">
+                <layer n="1">
+                  <rest dur="4" dots="1" />
+                  <note xml:id="h1m17q6" dur="8" pname="b" oct="4" accid.ges="f" />
+                  <note xml:id="h1m17q8" dur="4" pname="g" oct="5" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <note xml:id="h2m17q0" dur="8" pname="b" oct="2" accid.ges="f" />
+                  <note xml:id="h2m17q2" dur="4" pname="g" oct="3" />
+                  <note xml:id="h2m17q2-1" dur="8" pname="g" oct="3" />
+                  <note xml:id="h2m17q8" dur="4" pname="f" oct="3" />
+                </layer>
+              </staff>
+              <tie startid="#h2m17q2" endid="#h2m17q2-1" />
+              <slur startid="#h2m17q0" endid="#h2m18q0" curvedir="below" />
+              <slur startid="#h1m17q6" endid="#h1m18q6" curvedir="above" />
+              <dir place="above" staff="1" tstamp="1">
+                <rend fontstyle="italic">Like a distant bell</rend>
+              </dir>
+            </measure>
+            <measure n="18" xml:id="measure18">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m18q0" dur="4" pname="f" oct="5" />
+                  <note xml:id="h1m18q4" dur="8" pname="e" oct="5" accid.ges="f" />
+                  <note xml:id="h1m18q6" dur="4" pname="b" oct="4" accid.ges="f" />
+                  <rest dur="8" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <note xml:id="h2m18q0" dur="4" dots="1" pname="e" oct="3" accid.ges="f" />
+                  <note xml:id="h2m18q6" dur="4" pname="b" oct="2" accid.ges="f" />
+                  <rest dur="8" />
+                </layer>
+              </staff>
+            </measure>
+            <measure n="19" xml:id="measure19">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="h1m19q0" dur="4" pname="c" oct="5" />
+                  <note xml:id="h1m19q4" dur="8" pname="e" oct="5" accid.ges="f" />
+                  <note xml:id="h1m19q6" dur="4" pname="d" oct="5" />
+                  <note xml:id="h1m19q10" dur="8" pname="b" oct="4" accid.ges="f" />
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m19q0" dur="8" pname="a" oct="2" accid.ges="f" />
+                    <note xml:id="h2m19q2" dur="8" pname="e" oct="3" accid.ges="f" />
+                    <note xml:id="h2m19q4" dur="8" pname="c" oct="4" />
+                  </beam>
+                  <beam>
+                    <note xml:id="h2m19q6" dur="8" pname="b" oct="2" accid.ges="f" />
+                    <note xml:id="h2m19q8" dur="8" pname="f" oct="3" />
+                    <note xml:id="h2m19q10" dur="8" pname="a" oct="3" accid.ges="f" />
+                  </beam>
+                </layer>
+              </staff>
+              <slur startid="#h1m19q0" endid="#h1m20q0" curvedir="above" />
+              <dynam place="below" staff="1" vgrp="1" startid="#h1m19q0">pp</dynam>
+              <dir place="above" staff="1" tstamp="1">
+                <rend fontstyle="italic">rall.</rend>
+              </dir>
+            </measure>
+            <measure n="20" xml:id="measure20" right="end">
+              <staff n="1">
+                <layer n="1">
+                  <chord xml:id="h1m20q0" dur="2" dots="1">
+                    <note xml:id="h1m20q0n0" pname="g" oct="4" />
+                    <note xml:id="h1m20q0n1" pname="e" oct="5" accid.ges="f" />
+                  </chord>
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <note xml:id="h2m20q0" dur="8" pname="e" oct="2" accid.ges="f" />
+                    <note xml:id="h2m20q2" dur="8" pname="b" oct="2" accid.ges="f" />
+                    <note xml:id="h2m20q4" dur="8" pname="e" oct="3" accid.ges="f" />
+                  </beam>
+                  <note xml:id="h2m20q6" dur="4" dots="1" pname="g" oct="3" />
+                </layer>
+              </staff>
+              <fermata place="above" staff="1" startid="#h1m20q0" />
+            </measure>
+          </section>
+        </score>
+      </mdiv>
+    </body>
+  </music>
+</mei>

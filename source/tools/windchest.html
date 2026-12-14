@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wind Chest · Fathoms High</title>
+<style>
+body{margin:0;color:var(--foreground, #3c2c25);font-family:var(--font-sans,system-ui,sans-serif)}
+main{margin:auto;max-width:1120px}
+video{width:100%;display:block;aspect-ratio:2.2;border-radius:var(--radius,9px);background:#130d12}
+#phrase{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:9px 1px}
+.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.bar button{font:600 12px var(--font-mono,monospace);color:inherit;height:24px;background:var(--secondary,#f2ede6);border-radius:4px}
+.bar button.on{background:var(--foreground,#71351a);color:var(--background,#fff)}
+button{border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--ring,#e77832);outline-offset:2px}
+#console{position:relative;display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
+.pad{
+ --lit:0;--key:0;--height:0;
+ --glow:max(var(--lit), var(--key));
+ display:flex;align-items:center;flex-direction:column;justify-content:space-between;
+ position:relative;overflow:hidden;isolation:isolate;height:88px;
+ padding:8px 0 6px;
+ border-radius:var(--radius,8px);
+ border:1px solid #7c4c25;
+ color:#ffe7b3;
+ background:linear-gradient(104deg,#061e26,#193d46 47%,#0f2b36 77%,#0f222b);
+ box-shadow:inset 0 0 0 1px #dca15e55, inset 0 -4px #050f13;
+ user-select:none;touch-action:none;
+ font:600 13px var(--font-sans,system-ui);
+}
+.pad:before{content:"";z-index:-1;position:absolute;inset:0;opacity:var(--glow);background:linear-gradient(#e68332,#933712 60%,#4f1e13)}
+.pad:after{content:"";position:absolute;bottom:0;width:52%;border-radius:2px;
+ background:#f4b95d;height:calc(2px + 9px * var(--height));transform-origin:bottom;opacity:calc(.35 + var(--glow) * .64)}
+.valve{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 22%,#ba5340,#601711 65%,#2b130c);
+ border:1px solid #e8b16d;box-shadow:0 2px 1px #060d0e,0 0 0 2px #704525;
+ transform:translateY(calc(var(--glow) * 3px))}
+.valve svg{width:17px;height:17px;fill:#f1b871}
+.pad.active .valve,.pad:hover .valve,.pad:active .valve,.pad.on .valve{
+ background:radial-gradient(#fffdf2,#ffe189);box-shadow:0 0 13px 3px #ffc164}
+.pad.active svg,.pad:hover svg,.pad:active svg,.pad.on svg{fill:#843412}
+.pad.active,.pad:active{--key:1}
+.pad span{font:550 11px var(--font-mono,monospace);color:#f4d29c;margin-bottom:6px}
+kbd{font:bold 14px var(--font-mono,monospace);color:#fffced;line-height:18px}
+p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:12px;line-height:17px;margin:10px 0 2px}
+aside{font-weight:600;font-size:12px}
+@media(max-width:590px){
+ #console{grid-template-columns:repeat(8,1fr);row-gap:5px}
+ #phrase{grid-template-columns:1fr 1fr;gap:4px 10px}
+ .pad{height:75px;padding-top:6px}
+ .pad:nth-child(n+9){grid-row:1}
+ .pad:after{height:calc(2px + 6px * var(--height))}
+ p{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.valve{transform:none}.pad:after{height:3px}}
+</style>
+<main>
+<video controls playsinline preload="metadata" aria-label="The pins lift the harp keys and sixteen bellows fill with air."
+ poster="data:image/jpeg;base64,[[POSTER]]" src="data:video/mp4;base64,[[FILM]]"></video>
+<div id="phrase" role="group" aria-label="The four bars on the cylinder. Play individual notes."></div>
+<div id="console" role="group" aria-label="Play the wind chest"></div>
+<p><span>Tap a key or play along on your keyboard.</span><span id="hint">24 pins · 16 notes</span></p>
+<aside id="warning" role="alert"></aside>
+</main>
+<script>
+'use strict';
+const book=[[SCORE]];
+const video=document.querySelector('video');
+const board=document.getElementById('console'), phrase=document.getElementById('phrase');
+const lights=[],buttons=[],timers=[],buffers=new Map();
+const letters=book.keys.map(item=>item.key);
+let context,output,anim=0;
+function oscillator(i){
+ if(!context){
+   context=new AudioContext({latencyHint:'interactive'});
+   output=context.createDynamicsCompressor();
+   output.threshold.value=-5;
+   output.knee.value=3;
+   output.ratio.value=14;
+   output.attack.value=.002;
+   output.release.value=.17;
+   output.connect(context.destination);
+ }
+ if(context.state==='suspended')context.resume();
+ if(!buffers.has(i)){
+   const bytes=Uint8Array.from(atob(book.keys[i].pcm),s=>s.charCodeAt(0));
+   const raw=new DataView(bytes.buffer);
+   const buffer=context.createBuffer(2,bytes.byteLength/4,book.samplerate);
+   const l=buffer.getChannelData(0),r=buffer.getChannelData(1);
+   for(let k=0;k<buffer.length;k++){
+     l[k]=raw.getInt16(4*k,true)/32768;
+     r[k]=raw.getInt16(4*k+2,true)/32768;
+   }
+   buffers.set(i,buffer);
+ }
+ const source=context.createBufferSource();
+ source.buffer=buffers.get(i);
+ source.connect(output);
+ return source;
+}
+function strike(i){
+ try{oscillator(i).start()}
+ catch(e){document.getElementById('warning').textContent='Open this local file in a browser with Web Audio to play the keys.';return}
+ const b=buttons[i];
+ clearTimeout(timers[i]);
+ b.classList.add('active');
+ timers[i]=setTimeout(()=>b.classList.remove('active'),215);
+}
+book.keys.forEach(({name,key},i)=>{
+ const b=document.createElement('button');
+ b.className='pad'; b.type='button';
+ b.setAttribute('aria-label',name+' on '+key);
+ b.setAttribute('aria-keyshortcuts',key);
+ b.innerHTML='<i class="valve"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10 1.45-3.34 6.73-6.73 3.34-1.45 10 0 3.34 1.45 6.73 6.73 1.45 3.34 0 10 -1.45 3.34 -6.73 6.73 -3.34 1.45 -10 0 -3.34 -1.45 -6.73 -6.73 -1.45 -3.34Z"/></svg></i><kbd>'+key+'</kbd><span>'+name+'</span>';
+ b.onpointerdown=e=>{if(e.button===0)strike(i)};
+ b.onclick=e=>{if(e.detail===0)strike(i)};
+ board.append(b);buttons.push(b);
+});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ const i=letters.indexOf(e.key.toUpperCase());
+ if(i>=0){e.preventDefault();strike(i)}
+});
+book.pins.forEach(([t,i],j)=>{
+ if(j%6===0){
+   const group=document.createElement('div');
+   group.className='bar'; phrase.append(group);
+ }
+ const pin=document.createElement('button');
+ pin.type='button';
+ pin.textContent=letters[i];
+ pin.setAttribute('aria-label','Pin '+(j+1)+', '+book.keys[i].name);
+ pin.onclick=()=>strike(i);
+ lights.push(pin);phrase.lastElementChild.append(pin);
+});
+function redraw(){
+ const f=Math.max(0,Math.min(book.valves.length-1,Math.round(video.currentTime*book.fps)));
+ book.valves[f].forEach(([energy,height],i)=>{
+   const b=buttons[i];
+   b.style.setProperty('--lit',energy);
+   b.style.setProperty('--height',height);
+   b.classList.toggle('on',energy>.52);
+ });
+ const t=video.currentTime+.011;
+ book.pins.forEach(([hit],i)=>{
+   const next=book.pins[i+1];
+   lights[i].classList.toggle('on',t>=hit&&t<(next?next[0]:video.duration));
+ });
+}
+function draw(){
+ redraw();
+ anim=video.paused||video.ended?0:requestAnimationFrame(draw);
+}
+video.addEventListener('playing',()=>{if(!anim)draw()});
+for(const event of ['pause','ended','seeked','loadedmetadata'])video.addEventListener(event,redraw);
+redraw();
+</script>
+</html>

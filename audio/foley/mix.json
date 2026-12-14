@@ -1,0 +1,21 @@
+{
+  "song": "Fathoms High - score.wav",
+  "fx": {
+    "01 Wind in the rigging": 0.0,
+    "02 Feet and valves": 1.63,
+    "03 The watch": 0.0,
+    "04 The works": 2.68,
+    "05 Wool and feathers": 1.73,
+    "06 Close voices": 1.25,
+    "07 The sneeze": 1.56,
+    "08 Over the roofs": 3.44,
+    "09 The sea": 1.72,
+    "10 The current": 2.78,
+    "11 True north": 1.23
+  },
+  "track": "Fathoms High - soundtrack.wav",
+  "final_gain_db": -0.2868652045726776,
+  "fps": 24,
+  "sample_rate": 48000,
+  "seconds": 212.66666666666666
+}

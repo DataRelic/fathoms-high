@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bless You! · Fathoms High</title>
+<style>
+#viewer{position:relative;isolation:isolate;background:#081321;border-radius:6px;overflow:hidden}
+#viewer:fullscreen{display:flex;justify-content:center;flex-direction:column;align-items:center}
+canvas{display:block;aspect-ratio:2.2;width:100%;height:auto;object-fit:contain;background:#081321;cursor:grab;touch-action:pan-y pinch-zoom}
+canvas.grab{cursor:grabbing}
+.controls{display:flex;width:100%;align-items:center;padding:14px 0;gap:12px}
+button,input{font:inherit}
+button{border:1px solid var(--border);background:none;color:var(--foreground);width:44px;height:44px;flex-shrink:0;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+button:hover{color:white;border-color:var(--gold)}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#play{color:var(--background);background:var(--gold);border-color:var(--gold)}
+#play:hover{background:var(--foreground)}
+#play svg{stroke:none;fill:currentColor;width:18px;height:18px}
+[hidden],button[aria-pressed=false] .yes,button[aria-pressed=true] .no{display:none!important}
+.path{position:relative;min-width:0;flex:1;height:44px}
+#move{position:absolute;inset:0;width:100%;height:44px;appearance:none;cursor:ew-resize;opacity:0;margin:0}
+.path:focus-within{outline:2px solid var(--ring);outline-offset:1px;border-radius:8px}
+.ruler{position:absolute;inset:0 10px;pointer-events:none;display:flex;justify-content:space-between;align-items:center}
+.ruler::before{position:absolute;left:0;right:0;height:1px;background:#567077;content:""}
+.ruler i{width:0;display:grid;place-content:center}
+.ruler i::after{position:relative;content:"";width:6px;height:6px;background:#0d1e2e;border:1px solid #bbbcab;border-radius:50%;transition:background-color .18s}
+.ruler i:nth-child(4n+1)::after{width:9px;height:9px;border-color:var(--gold)}
+.ruler i.lit::after{background:var(--gold);box-shadow:0 0 10px #ffba72a3}
+#handle{position:absolute;left:var(--p,45%);transform:translateX(-50%);width:19px;height:19px;box-shadow:0 0 0 3px #0c2031;border:1px solid #ffe5a8;border-radius:50%;display:grid;place-items:center;background:#16304a}
+#handle svg{height:16px;width:16px;fill:var(--gold)}
+aside,p{margin:0;display:flex;justify-content:space-between;align-items:baseline;color:#bdcacc;gap:12px}
+aside{color:#ffd28b}
+aside:empty{display:none}
+output{font-size:1rem;color:var(--gold);text-align:right;min-width:4ch}
+#viewer:fullscreen .controls{max-width:1040px;padding:12px 18px}
+#viewer:fullscreen canvas{max-height:calc(100% - 68px)}
+@media(max-width:580px){
+ .controls{gap:5px;padding:9px 0}
+ .controls button{width:40px;height:40px}
+ .ruler i:nth-child(even)::after{width:3px;height:3px}
+ .ruler i:nth-child(4n+1)::after{width:6px;height:6px}
+ .ruler i::after{width:4px;height:4px}
+ #handle{width:16px;height:16px;box-shadow:0 0 0 2px #081321}
+ #handle svg{width:13px;height:13px}
+}
+@media(max-width:370px){#full{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section aria-label="Bless You! Play a scale by moving a camera around Pip and Purl.">
+<div id="viewer">
+<canvas width="1232" height="560" role="img" aria-label="Pip’s red cap hangs in the spray of bubbles. Drag sideways to circle the frozen scene."></canvas>
+<div class="controls">
+<button id="play" type="button" aria-label="Play orbit" title="Play orbit" aria-pressed="false">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path class="no" d="M4 2 18 10 4 18Z"/><path class="yes" d="M4 2h4v16H4zm8 0h4v16h-4z"/></svg></button>
+<div class="path">
+<div class="ruler" aria-hidden="true"><span id="handle"><svg viewBox="0 0 20 20"><path d="M10 0 11.4 6.8 16 4 13.2 8.6 20 10 13.2 11.4 16 16 11.4 13.2 10 20 8.6 13.2 4 16 6.8 11.4 0 10 6.8 8.6 4 4 8.6 6.8Z"/></svg></span></div>
+<input id="move" type="range" aria-label="Camera angle and pitch" min="0" max="96" step="1" value="43">
+</div>
+<button id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Mute">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="yes" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="no" d="M16 9 22 15M16 15 22 9"/></svg></button>
+<button id="full" type="button" aria-label="Full screen" title="Full screen">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+</div></div>
+<p><span>Drag across the picture to play the bubbles.</span><output id="pitch" aria-hidden="true"></output></p>
+<aside id="warning" role="alert"></aside>
+</section>
+</main>
+<script>
+'use strict';
+const stage=[[STAGE]];
+const find=id=>document.getElementById(id);
+const viewport=document.querySelector('canvas'), pen=viewport.getContext('2d',{alpha:false});
+const move=find('move'), play=find('play'), sound=find('sound'), full=find('full');
+const ruler=document.querySelector('.ruler'), max=stage.photos.length-1;
+const marks=stage.notes.map(()=>ruler.appendChild(document.createElement('i')));
+const last=marks.length-1;
+const bitmap=new Map(), tones=new Map();
+const noteName=m=>['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'][m%12]+(Math.floor(m/12)-1);
+viewport.width=stage.width;
+viewport.height=stage.width*5/11;
+move.max=max;
+let index=-1, active=-1, motion=null, pointer=null, request=0;
+let mixer, output, nextAttack=0, enabled=true;
+function warn(text){find('warning').textContent=text}
+function picture(i){
+  if(bitmap.has(i))return bitmap.get(i);
+  const im=new Image();
+  im.src='data:image/webp;base64,'+stage.photos[i];
+  const loaded=im.decode().then(()=>im);
+  bitmap.set(i,loaded);
+  return loaded;
+}
+function display(i){
+  if(i===index)return;
+  index=i;
+  move.value=i;
+  ruler.style.setProperty('--p',100*i/max+'%');
+  for(const j of bitmap.keys())if(Math.abs(i-j)>7)bitmap.delete(j);
+  picture(i).then(im=>{
+    if(index===i){pen.drawImage(im,0,0);viewport.dataset.view=i}
+  }).catch(()=>warn('The picture could not be decoded in this browser.'));
+  for(let j=1;j<=3;j++){
+    if(i+j<=max)picture(i+j);
+    if(i-j>=0)picture(i-j);
+  }
+}
+function prepare(){
+  if(!enabled)return;
+  try{
+    if(!mixer){
+      mixer=new AudioContext({latencyHint:'interactive'});
+      output=mixer.createGain();
+      const safety=mixer.createDynamicsCompressor();
+      safety.threshold.value=-7;
+      safety.ratio.value=9;
+      safety.knee.value=5;
+      safety.attack.value=.003;
+      output.connect(safety).connect(mixer.destination);
+    }
+    if(mixer.state==='suspended')mixer.resume();
+  }catch(e){warn('Sound requires a browser with Web Audio. You can still move the camera.')}
+}
+function pluck(k){
+  if(!enabled || !mixer || !output)return;
+  if(!tones.has(k)){
+    const bin=atob(stage.notes[k].pcm);
+    const track=mixer.createBuffer(2,bin.length/4,stage.rate);
+    for(let ch=0;ch<2;ch++){
+      const dst=track.getChannelData(ch);
+      for(let j=0,i=2*ch;j<dst.length;j++,i+=4){
+        const a=bin.charCodeAt(i)+(bin.charCodeAt(i+1)<<8);
+        dst[j]=((a<<16)>>16)/32768;
+      }
+    }
+    tones.set(k,track);
+  }
+  const source=mixer.createBufferSource();
+  source.buffer=tones.get(k);
+  const now=mixer.currentTime;
+  nextAttack=Math.max(now,Math.min(nextAttack,now+.18));
+  source.connect(output);
+  source.start(nextAttack);
+  source.onended=()=>source.disconnect();
+  nextAttack+=.026;
+}
+function seek(view,ring=true){
+  const i=Math.max(0,Math.min(max,Math.round(view)));
+  display(i);
+  const k=Math.round(i*last/max);
+  const name=noteName(stage.notes[k].pitch);
+  move.setAttribute('aria-valuetext','View '+(i+1)+' of '+(max+1)+', '+name);
+  if(k===active)return;
+  if(active>=0){
+    marks[active].classList.remove('lit');
+    if(ring){
+      const dir=Math.sign(k-active);
+      const start=k-dir*Math.min(Math.abs(k-active)-1,5);
+      for(let j=start;j!==k+dir;j+=dir)pluck(j);
+    }
+  }
+  active=k;
+  marks[k].classList.add('lit');
+  find('pitch').textContent=name;
+}
+function stop(){
+  cancelAnimationFrame(request);
+  motion=null;
+  play.setAttribute('aria-pressed','false');
+  play.title=play.ariaLabel='Play orbit';
+}
+function run(now){
+  if(!motion)return;
+  if(motion.at===null)motion.at=now;
+  const progress=Math.min(1,(now-motion.at)/9150);
+  const a=motion.angle+progress*2*Math.PI;
+  seek(max*(1-Math.cos(a))*.5);
+  if(progress<1)request=requestAnimationFrame(run);
+  else stop();
+}
+function start(){
+  if(motion){stop();return}
+  prepare();
+  pluck(active);
+  motion={angle:Math.acos(1-2*index/max),at:null};
+  play.setAttribute('aria-pressed','true');
+  play.title=play.ariaLabel='Pause orbit';
+  request=requestAnimationFrame(run);
+}
+play.onclick=start;
+move.oninput=()=>{stop();prepare();seek(+move.value)};
+viewport.onpointerdown=e=>{
+  if(pointer || !e.isPrimary || e.button!==0)return;
+  stop();
+  prepare();
+  pointer={id:e.pointerId,pageX:e.clientX,start:index};
+  viewport.classList.add('grab');
+  viewport.setPointerCapture(e.pointerId);
+};
+viewport.onpointermove=e=>{
+  if(pointer && pointer.id===e.pointerId){
+    const dx=e.clientX-pointer.pageX;
+    seek(pointer.start+dx*max*1.32/viewport.getBoundingClientRect().width);
+  }
+};
+viewport.onlostpointercapture=viewport.onpointercancel=e=>{
+  if(pointer && e.pointerId===pointer.id){
+    pointer=null;
+    viewport.classList.remove('grab');
+  }
+};
+sound.onclick=()=>{
+  enabled=!enabled;
+  sound.setAttribute('aria-pressed',String(enabled));
+  sound.title=enabled?'Mute':'Unmute';
+  if(mixer)output.gain.setTargetAtTime(enabled?1:0,mixer.currentTime,.009);
+  if(enabled){prepare();pluck(active)}
+};
+full.hidden=!document.fullscreenEnabled;
+full.onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await find('viewer').requestFullscreen();
+  }catch(e){warn('Full screen is unavailable.')}
+};
+document.addEventListener('fullscreenchange',()=>{
+  full.title=full.ariaLabel=document.fullscreenElement?'Exit full screen':'Full screen';
+});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey || e.altKey || e.metaKey)return;
+  if(e.key===' ' && e.target.tagName!=='BUTTON'){
+    e.preventDefault();
+    if(!e.repeat)start();
+    return;
+  }
+  const step=e.shiftKey?Math.max(1,Math.round(max/last)):1;
+  const keys={ArrowLeft:index-step,ArrowRight:index+step,Home:0,End:max};
+  if(Object.hasOwn(keys,e.key)){
+    e.preventDefault();
+    stop();prepare();seek(keys[e.key]);
+  }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('pagehide',stop);
+seek(max*5/12,false);
+</script>
+</body>
+</html>

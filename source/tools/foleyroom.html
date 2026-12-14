@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small Steps · Fathoms High</title>
+<style>
+#room {color:var(--foreground);background:var(--background)}
+video{display:block;width:100%;aspect-ratio:2.2;border-radius:var(--radius);background:black;cursor:pointer}
+#room:fullscreen {overflow:auto;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(8px,2vw,24px) 8px}
+#room:fullscreen video{min-height:0;flex:1;width:100%;height:auto;object-fit:contain}
+.rail{display:flex;align-items:center;gap:12px;padding:9px 0}
+button,input{accent-color:var(--gold);cursor:pointer;margin:0}
+button{min-height:44px;padding:0 14px;color:inherit;border:1px solid var(--border);
+ border-radius:var(--radius);font:600 .94rem/1.2 var(--font-sans);background:transparent}
+button:hover{color:var(--gold);background:#314251}
+button:disabled{color:inherit;opacity:.47;cursor:default}
+button[aria-pressed=true],#toggle{background:var(--gold);color:#221b10;border-color:var(--gold)}
+#toggle:hover,button[aria-pressed=true]:hover{background:var(--foreground)}
+.rail button{display:grid;place-items:center;min-width:44px;width:44px;padding:0}
+button svg{width:20px;height:20px;fill:currentColor}
+[hidden],.run .triangle,#toggle:not(.run) .pause{display:none!important}
+.track{position:relative;flex:1;display:flex;align-items:center;min-width:34px}
+#seek{height:44px;width:100%;min-width:0;padding:0}
+#vol{width:clamp(57px,11vw,116px);height:40px}
+#marks{position:absolute;left:8px;right:8px;top:0;pointer-events:none;display:block}
+#marks i{position:absolute;height:6px;width:2px;background:#8795a2;border-radius:1px;transform:translateX(-1px)}
+#marks i.beat{background:#ffe7a5;height:9px;box-shadow:0 2px 6px #ffe7a588}
+nav{gap:10px;display:grid;grid-template-columns:repeat(3,1fr)}
+input:focus-visible{outline:2px solid var(--ring);outline-offset:1px;border-radius:3px}
+#room p{color:#d5d8d8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:13px 0 0}
+p kbd{font:inherit;font-weight:600;color:var(--gold)}
+#warning{font-size:.93rem;color:#ffb8af}
+@media(max-width:520px){.rail{gap:6px}button{padding:0 6px;font-size:.875rem}nav{gap:6px}.tips{display:none}}
+@media(max-width:365px){.rail{gap:4px}nav{gap:4px}button{padding:0 4px;font-size:.85rem}}
+@media(max-height:380px) and (orientation:landscape){#room:fullscreen p{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="room" aria-label="Small Steps. Compare the music, footsteps and full mix.">
+<video muted playsinline preload="auto" disablepictureinpicture aria-label="Pip walks across the gallery and steps onto a keyboard."
+ poster="data:image/jpeg;base64,[[POSTER]]" src="data:video/mp4;base64,[[FILM]]"></video>
+<div class="rail">
+<button id="toggle" type="button" aria-label="Play" title="Play">
+<svg class="triangle" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2L18 10L4 18Z"/></svg>
+<svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2H8V18H3ZM12 2H17V18H12Z"/></svg></button>
+<div class="track"><div id="marks" aria-hidden="true"></div>
+<input aria-label="Time" id="seek" type="range" min="0" max="1" value="0" step="0.001"></div>
+<button id="repeat" type="button" aria-label="Repeat" aria-pressed="false" title="Repeat">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="none" d="M4 11V9Q4 6 7 6H20L16 2M20 6L16 10M20 13V15Q20 18 17 18H4L8 22M4 18L8 14"/></svg></button>
+<input type="range" aria-label="Volume" title="Volume" id="vol" min="0" max="1" value="1" step="0.01">
+<button id="expand" type="button" title="Full screen" aria-label="Full screen">
+<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path fill="none" d="M4 9V4H9M15 4H20V9M4 15V20H9M15 20H20V15"/></svg></button>
+</div>
+<nav aria-label="Choose what to hear">
+<button type="button" aria-pressed="true" aria-keyshortcuts="1">Full mix</button>
+<button type="button" aria-pressed="false" aria-keyshortcuts="2">Score</button>
+<button type="button" aria-pressed="false" aria-keyshortcuts="3">Footsteps</button>
+</nav>
+<p><span>Each gold flash marks a footfall.</span>
+<span class="tips">Press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> to switch tracks.</span></p>
+<div role="alert" id="warning"></div>
+</section>
+</main>
+<script>
+'use strict';
+const cue=[[SESSION]];
+const get=id=>document.getElementById(id);
+const movie=document.querySelector('video');
+const toggle=get('toggle'), seek=get('seek'), vol=get('vol'), repeat=get('repeat'), expand=get('expand');
+const modes=[...document.querySelectorAll('nav button')];
+let sound=null, bank, level, active=0, voice=null, draw=0, wait=false, scrub=false, drift=0;
+let faders=[];
+const marks=cue.hits.map(t=>{
+ const mark=document.createElement('i');
+ mark.style.left=100*t/cue.duration+'%';
+ get('marks').append(mark);
+ return mark;
+});
+function wire(){
+ if(!sound){
+  sound=new AudioContext({latencyHint:'interactive'});
+  const raw=atob(cue.pcm);
+  const count=raw.length/12;
+  bank=sound.createBuffer(6,count,cue.rate);
+  for(let channel=0;channel<6;channel++){
+   const dst=bank.getChannelData(channel);
+   for(let n=0, i=2*channel;n<count;n++,i+=12){
+    const sample=raw.charCodeAt(i)+(raw.charCodeAt(i+1)<<8);
+    dst[n]=((sample<<16)>>16)/32768;
+   }
+  }
+  cue.pcm='';
+  level=sound.createGain();
+  level.gain.value=+vol.value;
+  level.connect(sound.destination);
+  faders=modes.map((b,i)=>{
+   const f=sound.createGain();
+   f.gain.value=i===active?1:0;
+   f.connect(level);
+   return f;
+  });
+ }
+ return sound.resume();
+}
+function stop(){
+ const prev=voice;
+ voice=null;
+ if(!prev)return;
+ const now=sound.currentTime;
+ for(const {fade} of prev.decks){
+  fade.gain.cancelScheduledValues(now);
+  fade.gain.setTargetAtTime(0,now,.004);
+ }
+ prev.source.stop(now+.022);
+}
+function sync(){
+ if(!sound || movie.paused || movie.seeking || movie.ended || wait || scrub)return;
+ const time=movie.currentTime;
+ const latency=Math.min(.08,(sound.baseLatency||0)+(sound.outputLatency||0));
+ const now=sound.currentTime;
+ const offset=time+latency;
+ stop();
+ if(offset>=cue.duration)return;
+ const source=sound.createBufferSource(), split=sound.createChannelSplitter(6);
+ source.buffer=bank;
+ source.connect(split);
+ const decks=faders.map((f,i)=>{
+  const pair=sound.createChannelMerger(2);
+  split.connect(pair,i*2,0);
+  split.connect(pair,i*2+1,1);
+  const fade=sound.createGain();
+  fade.gain.setValueAtTime(0,now);
+  fade.gain.linearRampToValueAtTime(1,now+.006);
+  pair.connect(fade);
+  fade.connect(f);
+  return {pair,fade};
+ });
+ voice={source,start:time-now,decks};
+ source.onended=()=>{
+  source.disconnect();
+  split.disconnect();
+  for(const {pair,fade} of decks){pair.disconnect();fade.disconnect()}
+ };
+ source.start(now,offset);
+ drift=0;
+}
+function show(){
+ const t=movie.currentTime;
+ if(!scrub)seek.value=t/cue.duration;
+ seek.setAttribute('aria-valuetext',t.toFixed(2)+' seconds');
+ marks.forEach((m,i)=>m.classList.toggle('beat',t>=cue.hits[i]-.02&&t<cue.hits[i]+.139));
+ if(voice && !movie.seeking && !movie.paused && !wait){
+  drift=Math.abs(t-sound.currentTime-voice.start)>.072?drift+1:0;
+  if(drift>3)sync();
+ }
+}
+function redraw(){
+ draw=0;
+ show();
+ if(!movie.paused&&!movie.ended)draw=requestAnimationFrame(redraw);
+}
+function buttonState(){
+ const on=!movie.paused&&!movie.ended;
+ toggle.setAttribute('aria-label',on?'Pause':'Play');
+ toggle.title=on?'Pause':'Play';
+ toggle.classList.toggle('run',on);
+ if(on&&!draw)redraw();
+ else show();
+}
+async function play(){
+ try{
+  const wake=wire();
+  if(movie.ended||movie.currentTime>=cue.duration-.001)movie.currentTime=0;
+  await Promise.all([wake,movie.play()]);
+  if(!voice)sync();
+ }catch(error){
+  if(error.name==='AbortError')return;
+  movie.pause();
+  get('warning').textContent='Playback needs local video and Web Audio. Open this file in a current desktop browser.';
+ }
+}
+function startOrPause(){if(movie.paused||movie.ended)play();else movie.pause()}
+function select(i){
+ active=i;
+ modes.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ if(sound){
+  const time=sound.currentTime;
+  faders.forEach((f,j)=>{
+   f.gain.cancelScheduledValues(time);
+   f.gain.setTargetAtTime(i===j?1:0,time,.008);
+  });
+ }
+ if(movie.paused)play();
+}
+modes.forEach((b,i)=>b.onclick=()=>select(i));
+movie.onplaying=()=>{wait=false;sync();buttonState()};
+movie.onpause=()=>{stop();buttonState()};
+movie.onseeking=stop;
+movie.onwaiting=()=>{wait=true;stop()};
+movie.onseeked=()=>{show();sync()};
+movie.onended=()=>{stop();buttonState();if(repeat.getAttribute('aria-pressed')==='true')play()};
+movie.onloadedmetadata=show;
+toggle.onclick=startOrPause;
+movie.onclick=startOrPause;
+seek.oninput=()=>{scrub=true;stop();movie.currentTime=seek.value*cue.duration;show()};
+seek.onchange=()=>{scrub=false;sync()};
+vol.oninput=()=>{if(level)level.gain.setTargetAtTime(+vol.value,sound.currentTime,.01)};
+repeat.onclick=()=>repeat.setAttribute('aria-pressed',String(repeat.getAttribute('aria-pressed')!=='true'));
+expand.hidden=!document.fullscreenEnabled;
+expand.onclick=()=>document.fullscreenElement?document.exitFullscreen():get('room').requestFullscreen();
+document.addEventListener('fullscreenchange',()=>{
+ expand.title=document.fullscreenElement?'Exit full screen':'Full screen';
+ expand.setAttribute('aria-label',expand.title);
+});
+document.addEventListener('keydown',event=>{
+ if(event.metaKey||event.altKey||event.ctrlKey||event.repeat)return;
+ if(['1','2','3'].includes(event.key)){select(Number(event.key)-1);event.preventDefault()}
+ if(event.code==='Space' && !event.target.closest('button,input,a')){
+  startOrPause();event.preventDefault();
+ }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)movie.pause()});
+window.addEventListener('pagehide',()=>movie.pause());
+buttonState();
+</script>
+</body>
+</html>

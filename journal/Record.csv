@@ -1,0 +1,55 @@
+Saved (UTC),Item,File,SHA-256
+2026-12-13 22:39:14,Camera test,stills/pip_c.png,282a485cf670f6fcaa19d4f12dc1276182012fc064a414a3a4f0f7cb2a3bbaba
+2026-12-13 22:39:59,Camera test,stills/pip_a.png,629923c68cf1c67e4fa8908a75e3d173f30c76b002c8225ce2a1bad29e802f23
+2026-12-13 22:40:00,Camera test,stills/pip_b.png,276b807b5fdb680130a283d0254e0bf6feb06f6d5bb5526fba4a64ef8bba6a0e
+2026-12-13 22:40:00,Camera test,stills/pip_d.png,8c02e2cc358a15debd45e17685ea6fc199f3fe93409d82dd755f73ae58446cf9
+2026-12-13 22:43:46,Original audio (FLAC),tapes/Clarinet.flac,85e1a8f61f26d8e20bba9d790fbb67c86cab228922fbdf3afacc13928a8831b2
+2026-12-13 22:43:47,Original audio (FLAC),tapes/Horn.flac,a79ab6b71ffd81af3b7dfd5b9d365d44b30be29a100c7eb8598c3960cabcf844
+2026-12-13 22:43:47,Original audio (FLAC),tapes/Ocarina.flac,68edb5a3b6e146cfbd735fefc8f02c3708a25a2d4cdae62e86a01b777e10aac9
+2026-12-13 22:45:16,Original audio (FLAC),tapes/First duet.flac,baddce23e3a1206350ea21382597def38c29bb379d363ca7720e47422361ddc2
+2026-12-13 23:00:32,Camera test,stills/purl_ma.png,64eca9827042a91d2902c43ac58ee65913abde184ec45af8ea0878088879241c
+2026-12-13 23:01:23,Camera test,stills/purl_a.png,3c79899cbf003f71d6dba6d88a1d13a9413936b1d3271cc24651098cabb78166
+2026-12-13 23:01:23,Camera test,stills/purl_b.png,610ef645e0bc3bf1ab6f81642526f8a651384a4f1c57e5e891e5be150f1b23a8
+2026-12-13 23:01:24,Camera test,stills/purl_c.png,eeaa2bf8c411a41f9f52c8d3177a1754ecc19696ab2f7c0660d704c7a2ce5dd8
+2026-12-13 23:07:00,Camera test,stills/sky0.png,d76890cdf41b49c624f36713a521b356ac5897ff441a759d99ac940e7c5cdacb
+2026-12-13 23:07:00,Camera test,stills/sky2.png,1bb0d56e6e851f0709876af605ed3f066d3da0770b9c0e9838d537d5a53678d1
+2026-12-13 23:07:00,Camera test,stills/sky3.png,c8bb30ad00aedd73d24c7de2fe9f5178c7e660db6c79e77dfb9338d4f552dced
+2026-12-13 23:07:01,Camera test,stills/sky6.png,2a3ebf4900e26ac9d9dd187cb944bdcaf94fe589834288954111b3e76ea90b62
+2026-12-13 23:07:18,Camera test,stills/cloud1.png,b73d02e3e9b317b2a7f0679535bf8f36c0d2c4286a9d466f228c1f96b969052b
+2026-12-13 23:09:45,Camera test,stills/together_a.png,b3f32794479d9dbb4b4368412020b997635d533e81ffe7ae4c2daeb9d3c01c75
+2026-12-13 23:10:09,Camera test,stills/together_b.png,ea01ccec42ab844aae2957747f1e01de5ccf94027961ded6dc6a1aff4859346c
+2026-12-13 23:16:05,Camera test,stills/tower_b.png,24380d0b3e19a215ee26e1b639777cd686e040238cfded018fbec9c00beaed01
+2026-12-13 23:23:23,Camera test,stills/town_e.png,7127eb682d5a61cb18ac139bb695a8403e79e7cd8b7f2199a57d510e2e039407
+2026-12-13 23:25:21,Camera test,stills/beam_tower_b.png,b9daae6c6de57fc8ae1076e7d61acc26f565b059f26014f5d8db04aeaf2753db
+2026-12-13 23:25:21,Camera test,stills/beam_town_e.png,277b609962aade785f74616b57fd0948700953c49968225e8b6aed7df9b2e44b
+2026-12-13 23:25:21,Camera test,stills/beam_town_nc.png,e6a6c9459ae5537fe2ad37157c205c11a4ae5db14095b6dac2e572c3379e3663
+2026-12-13 23:25:22,Camera test,stills/beam_town_nb.png,079c7d7628c1bc3c68026a6eb3f8ef9d31b07d8b0bbefe7ae3a6eaba063a0127
+2026-12-13 23:38:47,Camera test,stills/layers.png,69619d19b31b594628c8e1a2280f85197013b772e9bff8ae9535741062570329
+2026-12-13 23:40:18,Camera test,stills/flux.png,34b7e76c556c4e8bd80a5e1b365aa0a97e05b3b0473d2dfba4842649f9d6ba91
+2026-12-13 23:50:44,Viewing copy,dailies/01-first-light.mp4,96c10529d8212a9631223100ebd9e2f7532d9a852f3d2b4a987a9b977ba661ad
+2026-12-14 00:00:31,Viewing copy,dailies/02-above-the-bank.mp4,5dc26fe4df6b622467138c13a44ce75353e887ff9ad96f12744fcdf7133160ac
+2026-12-14 00:35:59,Viewing copy,dailies/03-behind-the-dial.mp4,1dc8f1f2b8e168a26027ba463f402b4b5b5704d178b1be9aa34205d4d584bdcb
+2026-12-14 01:00:36,Viewing copy,dailies/04-the-long-note.mp4,8467f32e9c9bbd60479913e9ab1d7f755fc35e611ee2e7f003a6f5d0a06d9a2d
+2026-12-14 02:15:55,Viewing copy,dailies/05-wingbeat.mp4,2c96462d2d98d2e2554847ec6881c59c28ac96d34e55f95bafd56145bfe1fbba
+2026-12-14 02:41:16,Viewing copy,dailies/06-pavilion.mp4,cd5baaa4e80ccc85139fa0b19a42a9b002ac4bcca194a0e770aab087788db9b9
+2026-12-14 04:12:55,Viewing copy,dailies/07-wind-chest.mp4,a9a64e4335b3e3590679b8c6fd9ab4818607c53b0ffba663d3f9016148f7e828
+2026-12-14 04:56:52,Camera test,stills/compare_optics.png,f5344af786cdec07a18028e1706a15d67f05f03314c17f13e8ea51898e04a9c9
+2026-12-14 06:26:43,Viewing copy,dailies/08-hat-trick.mp4,f527f006bf991721db6bc03b439bd3bf97e213bcc6296b43737dbb23bd36e0d3
+2026-12-14 08:07:18,Viewing copy,dailies/09-letter.mp4,a40eae022b5f623d471b7a1fc9614609ac7d1c21e90fdf7a8a515dae75f0d16b
+2026-12-14 08:34:03,Miniature,stills/pavilion.png,a778ef3632d98cf3f0b808a23c98cd7f51d1edf7a270f99e6202df7df1cf3897
+2026-12-14 08:41:33,Miniature,stills/wingbeat.png,f5422ad3fef5e0275e2f424ee6947904c23161df71cb6403aa5b4001b4885734
+2026-12-14 08:56:01,Bank retake,stills/bank-before.png,2aa53ee5328709edbc765dfc83c69cd4fe8079cabe75bcdedbebec31f7b5f33b
+2026-12-14 08:58:46,Screen capture,pages/notebook.png,0b71aac5dc4e4ab7188f5531f112930adc4fcd0738d309b6caad24da4b3306da
+2026-12-14 08:58:47,Screen capture,pages/piano.png,34eff55696e0209bc8efbf61bd22685d205d845a70a2096574ca50bd56607502
+2026-12-14 08:58:49,Screen capture,pages/orbit.png,0768d9e21c94d9b68baf9cc3186b746c43f32bbcc7f3426a917a4d6c87f26b60
+2026-12-14 09:02:54,Screen capture,pages/feet.png,84ecd5f36704c082c9b00e43973f4dbccc92d763e9e0f40b99dfb0a895533dae
+2026-12-14 09:02:54,Screen capture,pages/wind.png,d1198d48176e637ee6a7e6968114e092449e6d25dc778a9ef9ebee641c38bc61
+2026-12-14 09:13:39,Bank retake,stills/bank-after.png,77d1db27546c34eb68c05add2f03ad6e69d2e87eadbb2a4ce34d02874d3318dc
+2026-12-14 09:54:10,Screen capture,pages/camera.png,5fad1235bcfac8e2e7c48970eac3192931a5ecb0b6090b42c3487d1e73955177
+2026-12-14 09:54:11,Screen capture,pages/visitor.png,43422b95d606a3beaf0e5e17ff7ee27a8284da7710eef933fea018bc69cce91a
+2026-12-14 09:59:50,Enamel,stills/pin.png,a3269a1de91026cb4bc3776eee6a2e4e3239a145e18842d0643b3be029b4e63e
+2026-12-14 10:20:20,Screen capture,pages/pit.png,bec16b1cc6930f48af4f798da35352530dc5e7660fd61b5f87e3346562e8a8ad
+2026-12-14 10:20:21,Screen capture,pages/screening.png,e29b6fdba1e72a5bbbbd864bc1fde456ef6998f20875c49dd83da753ff46d866
+2026-12-14 11:19:02,YouTube artwork,Screening/Thumbnail.png,91679d0120c5a37f508b69ed51f4d88476e56a2768a396b983b181ffc83b4a00
+2026-12-14 11:36:36,Invitation captions,Screening/Three Notes.en.vtt,61f7a55c921cc532fac13d2be91683f81d38235757cf98e8f6413f35057d1803
+2026-12-14 11:36:57,Invitation,Screening/Three Notes.mp4,43d104233afae30599aa5950d5765f9a52d085e437feba03272a72de8b5ed718

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>Fathoms High · The production journal</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+:root{--blue:#081e2f;--night:#061825;--ink:#162d39;--red:#9f351e;--paper:#faf6ea;--muted:#526270;--teal:#05606d;
+ --brass:#a77430;--light:#fbd78c;--rule:#cfc3ac;--mast:68px;--measure:min(1160px,100% - 60px);
+ --display:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,sans-serif;
+ font:16px var(--sans);background:var(--paper);color:var(--ink);text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,blockquote,figure,dialog,button{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.17em;text-decoration-color:#508592a6}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,pre:focus-visible,.paper-table:focus-visible{
+ outline:3px solid #d3592d;outline-offset:4px;border-radius:3px}
+h1:focus,h2:focus,h3:focus,article:focus{outline:0}
+::selection{color:#122330;background:#ffe194}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:18px;top:-12em;background:var(--paper);padding:12px;z-index:50}
+.skip:focus{top:6px}
+header{position:sticky;top:0;z-index:4;background:var(--night);border-bottom:1px solid #d5b27346;color:#f5ecd9}
+.mast,footer{display:flex;align-items:center;gap:18px;justify-content:space-between;width:var(--measure);margin-inline:auto}
+.mast{min-height:var(--mast)}
+header a,footer a{color:inherit;text-decoration:none}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;line-height:1}
+.brand img:first-child{width:40px;height:40px}
+.brand img+img{width:129px;height:auto}
+#sections{display:flex;align-items:stretch;gap:clamp(14px,2.05vw,32px)}
+#sections a{display:grid;align-items:center;min-height:var(--mast);font-size:.9rem;position:relative;white-space:nowrap;font-weight:500}
+#sections a[aria-current=page]{color:var(--light)}
+#sections a[aria-current=page]::before{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--light)}
+.house{white-space:nowrap;font-weight:600;font-size:.9rem;color:var(--light);padding:10px 0}
+#menu{display:none}
+.poster{width:100%;background:linear-gradient(180deg,var(--night),#061726 75%,#18293c);border-bottom:3px solid #bc8c49}
+.poster a{display:block;position:relative;margin:auto;max-width:min(1232px, (100vh - 176px)*2.2);min-width:min(100%,920px)}
+.poster img{display:block;width:100%;height:auto}
+.poster a:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06182580,transparent 7% 93%,#06182580);pointer-events:none}
+.poster span{display:flex;align-items:center;justify-content:center;gap:.72em;background:#ffda8e;color:#1c2331;
+  border:1px solid #ffe8b2;box-shadow:0 2px 16px #030b146e;border-radius:4px;padding:.75em 1.16em;
+  font:700 clamp(.88rem,1.28vw,1.03rem)/1.15 var(--sans);position:absolute;left:75.7%;top:80%;transform:translate(-50%,-50%);white-space:pre}
+.poster span:before,.copy a[data-media=mp4]:not(.photo):before{content:"";display:inline-block;width:.74em;height:.84em;clip-path:polygon(5% 0,100% 50%,5% 100%);background:currentColor}
+.copy a[data-media=mp4]:not(.photo):before{width:.59em;height:.66em;margin-right:.26em}
+.copy a[data-media=flac]:before{content:"♫";margin-right:.23em}
+.copy a.interactive:not(.photo):after,.copy .external:after{content:"↗";font:normal .81em/1 var(--sans);margin-left:.16em}
+.paper{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(46px,6vw,94px);width:var(--measure);margin-inline:auto;padding:54px 0 72px}
+aside{position:relative}
+.rail{position:sticky;top:calc(var(--mast) + 22px);max-height:calc(100vh - var(--mast) - 48px);overflow:auto;scrollbar-width:thin;
+  padding:14px 10px 12px 3px}
+.kicker,.rail p,.credits{font:650 .73rem/1.6 var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.rail p,.kicker{color:var(--red)}
+.rail nav{display:grid;border-left:1px solid var(--rule);margin:.98em auto 1.22em}
+.rail a{color:#405561;text-decoration:none;font-size:.875rem;line-height:1.38}
+.rail nav a{position:relative;padding:.49em 0 .49em 17px}
+.rail nav a:has(time){display:grid;gap:9px;grid-template-columns:40px minmax(0,1fr)}
+.rail nav a time{font-weight:500;font-variant-numeric:tabular-nums;color:#6c5c4d}
+.rail a[aria-current=location],.rail a[aria-current=location] time{color:var(--red);font-weight:650}
+.rail a[aria-current=location]:before{content:"";width:3px;background:var(--red);left:-2px;top:4px;bottom:4px;position:absolute}
+.rail a.back{display:block;padding:.5em 0 .6em 17px;color:var(--teal)}
+.copy{position:relative;font:1.203rem/1.63 var(--display);min-width:0;overflow-wrap:anywhere;padding-right:4%}
+.copy>p,.copy>blockquote,.copy>ul,.copy>h2,.copy>h3,.copy>details,.copy>pre{max-width:40em}
+.copy>p,.copy>ul,.copy>blockquote,.copy>pre{margin:0 0 1em}
+.copy>p.credits{color:var(--red);max-width:none;letter-spacing:.115em}
+.copy>p.intro{max-width:28em;font:normal clamp(1.54rem,2.18vw,2.05rem)/1.36 var(--display);letter-spacing:-.012em;color:var(--ink)}
+.copy h1,.copy h2,.copy h3{font-family:var(--display);font-weight:normal;line-height:1.15;text-wrap:balance;letter-spacing:-.025em;scroll-margin-top:calc(var(--mast) + 24px)}
+.copy h1{font-size:clamp(2.7rem,4.6vw,4rem);margin:.24em 0 .48em}
+.copy h2{font-size:clamp(1.96rem,3.6vw,2.8rem);margin:1.34em 0 .59em}
+.copy h3{font-size:clamp(1.8rem,3vw,2.33rem);margin:1.53em 0 .62em}
+.copy h3:has(time){padding-top:.86em;border-top:1px solid var(--rule)}
+.copy h3 time{display:block;font:650 .83rem/1.5 var(--sans);font-variant-numeric:tabular-nums;
+ color:var(--red);letter-spacing:.1em;margin:0 0 .57em}
+.copy h3 time:before{content:"✦";font-size:1.08em;margin-right:.74em;color:var(--brass)}
+.copy>hr{border:0;border-top:1px solid var(--rule);margin:2.2em 0}
+.copy blockquote{font:italic 1.34rem/1.53 var(--display);border-left:2px solid var(--brass);color:#654728;padding-left:1.14em}
+.copy>p.spread{display:grid;gap:10px;align-items:center;max-width:none;margin:1.42em 0}
+.copy>p.single{grid-template-columns:minmax(0,1fr)}
+.copy>p.paired{grid-template-columns:repeat(2,minmax(0,1fr))}
+.copy>p.souvenirs{grid-template-columns:1.42fr 1fr}
+.copy .photo{position:relative;display:block;background:var(--night);text-decoration:none;border-radius:3px;box-shadow:0 1px 2px #0f213336}
+.photo img{width:100%;height:auto;display:block;border-radius:3px}
+.copy .interactive.photo:after,.copy .photo[data-media=mp4]:after{
+  content:"↗";position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:33px;height:33px;
+  font:600 1.14rem/1 var(--sans);background:#061825dc;border:1px solid #dbbe858c;border-radius:50%;color:#ffdf9f}
+.copy .photo[data-media=mp4]:after{content:"▶";font-size:.8rem}
+.copy .photo[data-media=png],.copy .photo[data-media=webp]{cursor:zoom-in}
+.copy .spread+button{background:none;display:flex;align-items:center;gap:9px;min-height:40px;text-align:left;
+   margin:-1.22em 0 1.14em;padding:.31em 0 .55em;border:0;color:var(--teal);font:600 .9rem/1.3 var(--sans)}
+.copy .spread+button:before{content:"↔";font-size:1.38rem}
+.copy p:has(>em:only-child){color:#625b50;font-size:1.06rem}
+.copy .spread+p:has(>em:only-child){margin-top:-.87em}
+.copy ul{padding-left:1.25em}.copy li+li{margin-top:.4em}
+.paper-table{max-width:100%;overflow:auto;margin:1.3em 0;scrollbar-width:thin}
+table{border-collapse:collapse;font:1rem/1.53 var(--sans);font-variant-numeric:tabular-nums;width:100%;overflow-wrap:normal}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule);min-width:7em}
+td:has(img){width:33%;min-width:11em}
+tr>td:first-child,tr>th:first-child{padding-left:2px}
+th{border-bottom:1px solid var(--brass);font-weight:650}
+tr:last-child>td{border:0}
+.dailies td{vertical-align:middle}
+.dailies td:has(img){width:28%;min-width:9em}
+.dailies td:nth-child(2){width:28%;min-width:8.5em;line-height:1.7;color:var(--muted)}
+.dailies td .photo{max-width:209px}
+code{font:normal .88rem/1.6 "Cascadia Mono",Consolas,monospace;background:#eadfc9;padding:.07em .24em;border-radius:.14em}
+pre{background:var(--blue);overflow:auto;color:#ffeac6;border-radius:4px;padding:.9em 1.16em;white-space:pre}
+pre code{background:none;padding:0;color:inherit}
+details{padding:.88em 0;border-block:1px solid var(--rule);margin-bottom:1.5em}
+summary{font:1rem/1.56 var(--sans);color:var(--teal)}
+details p{margin:.8em 0 0}
+footer{border-top:1px solid var(--rule);padding:30px 0 46px;flex-wrap:wrap;color:var(--teal);font-size:.9rem}
+footer a:first-child{display:flex;gap:12px;align-items:center}footer img{width:32px}
+dialog{color:#f8f1dc;background:var(--night);border:none;max-width:100%;max-height:100dvh;position:fixed;inset:0;margin:auto;overflow:auto;
+ width:min(100vw,1480px);padding:0;border-radius:4px;box-shadow:0 20px 90px #0005}
+dialog::backdrop{background:#030a12ec}
+body:has(dialog[open]){overflow:hidden}
+.tools{display:flex;align-items:center;gap:8px;padding:9px 14px 9px 24px}
+.tools h2{font:normal 1.18rem/1.35 var(--display);margin:0 auto 0 0;text-wrap:balance}
+.tools button,.tools a,#decision a,#decision button{white-space:nowrap;border:0;border-radius:4px;min-width:44px;
+  min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;color:var(--light);font-size:.9375rem}
+.tools a,.tools #cc{padding:6px 12px;border:1px solid #ffffff30}
+.tools #cc[aria-pressed=true],#decision button{background:var(--light);color:var(--night)}
+#close{font-size:1.65rem}
+#stage img,#stage video{background:#030911;object-fit:contain;width:100%;height:auto;
+  max-height:calc(100dvh - 100px);display:block;margin:auto}
+#stage>img{max-width:max-content;object-fit:contain;width:100%;height:auto}
+#stage video{aspect-ratio:2.2}
+#stage audio{width:calc(100% - 48px);display:block;margin:1.25rem 24px 1.6rem}
+#stage .sleeve{display:block;width:min(calc(100% - 48px),max(0px,100dvh - 212px));border-radius:3px}
+#viewer:has(audio){width:min(92vw,504px)}
+#stage p{padding:14px 24px 24px;text-align:center}
+#viewer:has(.wipe){width:min(100%,1340px)}
+.wipe{--split:50%;position:relative;width:min(100%,(100dvh - 164px)*2.2);aspect-ratio:2.2;margin:auto;touch-action:pan-y;cursor:ew-resize}
+.wipe>img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+.wipe:after{content:"";position:absolute;left:var(--split);top:0;bottom:0;border-left:2px solid #fff5d5;box-shadow:0 0 4px #28160770;transform:translateX(-1px)}
+#balance{display:grid;align-items:center;grid-template-columns:1fr minmax(120px,45%) 1fr;gap:26px;font-size:.97rem;
+  padding:10px 26px;color:#ffe7ba}
+#balance>span:last-child{text-align:right}
+#axis{accent-color:var(--light);height:48px;margin:0;width:100%;cursor:ew-resize}
+#decision{width:min(92vw,450px);padding:30px 32px}
+#decision h2{font:2.1rem/1.2 var(--display)}
+#decision p{font:1.13rem/1.5 var(--display);margin:1em 0 1.23em}
+#decision div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#decision button{font-weight:600;padding:10px 18px}
+@media(hover:hover){
+ .copy a:hover,summary:hover,.copy button:hover,.rail a:hover,footer a:hover{color:var(--red);text-decoration-color:currentColor}
+ #sections a:hover,header .house:hover{color:white}
+ .tools button:hover,.tools a:hover{background:#2a4352}
+ .poster a:hover span,#decision button:hover{background:#ffebba}
+ .photo:hover{outline:2px solid var(--brass);outline-offset:2px}
+}
+@media(max-width:1020px){
+ .brand img:first-child{display:none}.brand img+img{width:118px}
+ .mast{gap:12px}#sections{gap:15px}#sections a,.house{font-size:.86rem}
+ .paper{grid-template-columns:187px minmax(0,1fr);gap:28px}.copy{padding-right:0}
+}
+@media(max-width:880px){
+ :root{--measure:calc(100% - 42px);--mast:59px}
+ .paper{display:block;padding-top:33px}
+ .mast{justify-content:start}.brand{margin-right:auto}.mast .house{order:2}
+ .brand img:first-child{display:block;width:35px;height:35px}
+ .rail{display:none}
+ #menu{display:inline-flex;align-items:center;justify-content:center;gap:7px;order:3;min-height:40px;
+  font-size:.9rem;background:transparent;color:var(--light);border:1px solid #ffffff3d;padding:6px 12px;border-radius:4px}
+ #menu:after{content:"⌄";font-size:1em;margin-top:-.18em}#menu[aria-expanded=true]:after{transform:rotate(180deg)}
+ #sections{display:none;position:absolute;inset:100% 0 auto;background:var(--night);padding:10px 21px;gap:0 25px;box-shadow:0 12px 20px #0002}
+ #menu[aria-expanded=true]+#sections{display:grid;grid-template-columns:1fr 1fr}
+ #sections a{min-height:46px;font-size:.95rem}
+ #sections a[aria-current=page]:before{inset:7px auto 7px -10px;width:3px;height:auto}
+ .poster a{min-width:100%}.poster span{font-size:clamp(.71rem,1.8vw,.95rem);padding:.56em 1em}
+}
+@media(max-width:580px){
+ :root{--measure:calc(100% - 34px)}
+ .mast .house{font-size:.78rem}.brand{gap:6px}.brand img+img{width:105px}.brand img:first-child{display:none}
+ .copy{font-size:1.11rem}.copy .credits{font-size:.68rem}
+ .copy>p.paired{gap:6px}.copy>p.souvenirs{grid-template-columns:1fr}.souvenirs>a:last-child{width:84%;margin:auto}
+ .copy p:has(>em:only-child){font-size:1rem}
+ .copy .interactive.photo:after,.copy .photo[data-media=mp4]:after{width:26px;height:26px;font-size:.72rem;bottom:5px;right:5px}
+ .copy>p.intro{font-size:1.42rem}
+ .copy>.spread+button{margin-top:-.94em}
+ .poster span{font-size:.7rem;padding:.49em .68em;gap:.53em;top:83%}
+ #menu{padding:5px 9px}.mast{gap:9px}
+ #sections{border-top:1px solid #ffffff2b}
+ .tools{padding:7px 8px 7px 15px;gap:5px}.tools h2{font-size:1rem}
+ .tools #cc,.tools a{font-size:.838rem;padding:4px 8px}
+ #balance{grid-template-columns:1fr 1fr;padding:8px 16px 12px;gap:6px;font-size:.87rem}
+ #axis{grid-column:1/3;grid-row:1}
+ table{font-size:.9375rem}
+ .dailies :is(table,tbody,td){display:block}
+ .dailies thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .dailies tr{display:grid;grid-template-columns:39% minmax(0,1fr);align-items:center;
+   gap:13px 15px;border-top:1px solid var(--rule);padding:19px 0}
+ .dailies tr td,.dailies tr td:has(img),.dailies tr td:nth-child(2){width:auto;padding:0;border:none;min-width:0}
+ .dailies td:last-child{grid-column:1/-1}
+ footer{font-size:.8rem;padding:23px 0 32px}
+}
+@media(max-width:390px){.brand img:first-child{display:block}.brand img+img{display:none}}
+@media(max-height:460px){
+ .tools{padding-block:3px}.tools h2{font-size:1rem}.tools button,.tools a{min-height:38px}
+ .wipe{width:min(100%,(100dvh - 106px)*2.2)}
+ #balance{padding-block:3px}#axis{height:38px}
+ #stage img,#stage video{max-height:calc(100dvh - 52px)}
+}
+@media(forced-colors:active){button,summary,a{border:1px solid LinkText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#reading">Skip to the text</a>
+<header><div class="mast">
+<a class="brand" href="#diary" aria-label="Fathoms High, journal cover">
+<img src="assets/icon.svg" alt=""><img src="cinema/Artwork/Title.svg" alt="">
+</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="sections">Chapters</button>
+<nav id="sections" aria-label="Chapters">@@LINKS@@</nav>
+<a class="house" href="cinema/Whistler%27s%20Reach.html" target="_blank" rel="noopener">Screening room ↗</a>
+</div></header>
+<main id="reading" tabindex="-1">@@PAGES@@</main>
+<footer>
+<a href="#diary"><img src="assets/icon.svg" alt="">Fathoms High　·　A film by Astra</a>
+<a href="cinema/Whistler%27s%20Reach.html" target="_blank" rel="noopener">Whistler’s Reach ↗</a>
+</footer>
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="tools">
+    <h2 id="caption"></h2>
+    <button id="cc" type="button" hidden aria-label="Sound captions" aria-pressed="false">CC</button>
+    <a id="direct" href="#" target="_blank" rel="noopener">Open file ↗</a>
+    <button id="close" type="button" aria-label="Close viewer">×</button>
+  </div>
+  <div id="stage"></div>
+  <label id="balance" hidden>
+    <span id="left"></span><input id="axis" value="50" min="0" max="100" type="range" aria-label="Compare the two exposures"><span id="right"></span>
+  </label>
+</dialog>
+<dialog id="decision" aria-labelledby="warning">
+  <h2 id="warning">After the film</h2>
+  <p>The following pages give away the ending. You can watch the film here before opening them.</p>
+  <div><a id="watch" href="cinema/Fathoms%20High.mp4" data-media="mp4" data-label="Fathoms High">Watch the film</a>
+  <button type="button" id="unseal">Read on</button></div>
+</dialog>
+<script>
+'use strict';
+const q=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const pages=new Map(all('[data-folio]').map(a=>[a.dataset.folio,a]));
+const nav=q('#sections'), menu=q('#menu'), decision=q('#decision');
+const viewer=q('#viewer'), stage=q('#stage'), caption=q('#caption'),cc=q('#cc'),direct=q('#direct');
+const axis=q('#axis'),balance=q('#balance');
+const captions=@@CAPTIONS@@;
+let active,sections=[],previous='',unsealed=false,pending='',audioTrack=null,ccOn=false,glass=null;
+history.scrollRestoration='manual';
+function menuState(open){menu.setAttribute('aria-expanded',String(open))}
+menu.addEventListener('click',()=>menuState(menu.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){menuState(false);menu.focus()}
+});
+document.addEventListener('focusin',e=>{if(e.target!==menu && !nav.contains(e.target))menuState(false)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('header'))menuState(false)});
+function currentIndex(){
+  const top=q('header').offsetHeight+100;
+  let marker='';
+  for(const [h] of sections)if(h.getBoundingClientRect().top<=top)marker=h.id;
+  if(sections.length && scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2)
+    marker=sections.at(-1)[0].id;
+  if(marker===previous)return;
+  for(const [h,a] of sections){
+    if(h.id===marker){
+      a.setAttribute('aria-current','location');
+      const rail=a.closest('.rail'),r=rail.getBoundingClientRect(),box=a.getBoundingClientRect();
+      if(box.bottom>r.bottom)rail.scrollTop+=box.bottom-r.bottom+18;
+      if(box.top<r.top)rail.scrollTop-=r.top-box.top+18;
+    }
+    else a.removeAttribute('aria-current');
+  }
+  previous=marker;
+}
+window.addEventListener('scroll',currentIndex,{passive:true});
+window.addEventListener('resize',currentIndex);
+function turn(focus,y){
+  const [route,sub]=location.hash.slice(1).split('/');
+  const title=pages.has(route)?route:'diary';
+  active=pages.get(title);
+  for(const pane of pages.values())pane.hidden=pane!==active;
+  for(const link of all('a',nav)){
+    if(link.hash==='#'+(title==='notes'?'after':title))link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  sections=all('aside nav a',active).map(a=>[document.getElementById(decodeURIComponent(a.hash.slice(1))),a]);
+  previous='_';
+  const target=sub&&document.getElementById(title+'/'+sub);
+  const anchor=target&&active.contains(target)?target:active;
+  if(focus)anchor.focus({preventScroll:true});
+  if(Number.isFinite(y))window.scrollTo(0,y);
+  else if(anchor===active)window.scrollTo(0,0);
+  else anchor.scrollIntoView({block:'start'});
+  document.title='Fathoms High · '+active.getAttribute('aria-label');
+  currentIndex();
+}
+function visit(hash){
+  if(!unsealed && /^#(after|notes)(\/|$)/.test(hash)){
+    pending=hash;
+    decision.showModal();
+    return;
+  }
+  if(hash!==location.hash){
+    history.replaceState({readY:scrollY},'');
+    history.pushState(null,'',hash);
+  }
+  turn(true);
+}
+q('#unseal').addEventListener('click',()=>{unsealed=true;decision.close();visit(pending)});
+q('.skip').addEventListener('click',e=>{e.preventDefault();active.focus({preventScroll:true});window.scrollTo(0,0)});
+window.addEventListener('popstate',e=>{if(viewer.open)viewer.close();if(decision.open)decision.close();turn(true,e.state?.readY)});
+if(/^#(after|notes)(\/|$)/.test(location.hash)){
+  pending=location.hash;
+  history.replaceState(null,'','#diary');
+  turn(false);
+  decision.showModal();
+}else turn(false,history.state?.readY);
+
+function photograph(src,alt){
+  const pic=document.createElement('img');
+  pic.alt=alt;
+  pic.src=src;
+  return pic;
+}
+function tvState(){
+  if(audioTrack){
+    ccOn=audioTrack.mode==='showing';
+    cc.setAttribute('aria-pressed',String(ccOn));
+  }
+}
+cc.addEventListener('click',()=>{
+  if(!audioTrack)return;
+  audioTrack.mode=audioTrack.mode==='showing'?'hidden':'showing';
+  tvState();
+});
+function openMedia(a){
+  if(decision.open)decision.close();
+  const kind=a.dataset.media;
+  const label=a.dataset.label;
+  caption.textContent=label;
+  direct.href=a.href;
+  direct.hidden=false;
+  balance.hidden=true;
+  cc.hidden=true;
+  let medium=null;
+  if(kind==='mp4'||kind==='flac'){
+    medium=document.createElement(kind==='mp4'?'video':'audio');
+    medium.controls=true;
+    medium.playsInline=true;
+    medium.setAttribute('aria-label',label);
+    const isScore=kind==='flac' && a.getAttribute('href').startsWith('cinema/');
+    if(isScore){
+      const art=photograph('cinema/Artwork/Album.png','Fathoms High · Original Music');
+      art.className='sleeve';
+      stage.append(art);
+    }
+    medium.addEventListener('error',()=>{
+      if(!stage.contains(medium))return;
+      const advice=document.createElement('p');
+      advice.textContent='This player could not open the recording. Use Open file to play it in a separate window.';
+      stage.append(advice);
+    });
+    medium.src=a.href;
+    stage.append(medium);
+    if(kind==='mp4' && captions[label] && typeof VTTCue==='function'){
+      audioTrack=medium.addTextTrack('captions','English','en');
+      for(const [from,to,text] of captions[label])audioTrack.addCue(new VTTCue(from,to,text));
+      audioTrack.mode=ccOn?'showing':'hidden';
+      cc.hidden=false;tvState();
+      medium.textTracks.addEventListener('change',tvState);
+    }
+    if(kind==='mp4' && label==='Fathoms High')medium.addEventListener('ended',()=>{unsealed=true});
+  }else{
+    stage.append(photograph(a.href,q('img',a)?.alt||label));
+  }
+  viewer.showModal();
+  if(medium)medium.play().catch(()=>{ /* The native play control remains available. */ });
+}
+function splitAt(n){
+  axis.value=String(Math.round(Math.min(100,Math.max(0,n))));
+  if(glass)glass.style.setProperty('--split',axis.value+'%');
+  axis.setAttribute('aria-valuetext',axis.value+'% '+q('#left').textContent+', '+(100-Number(axis.value))+'% '+q('#right').textContent);
+}
+axis.addEventListener('input',()=>splitAt(Number(axis.value)));
+function compare(a){
+  cc.hidden=true;
+  direct.hidden=true;
+  balance.hidden=false;
+  caption.textContent='Drag across the picture';
+  const {left,right,first,next}=a.dataset;
+  q('#left').textContent=left;q('#right').textContent=right;
+  glass=document.createElement('div');
+  glass.className='wipe';
+  glass.append(photograph(first,left),photograph(next,right));
+  function position(e){
+    const box=glass.getBoundingClientRect();
+    splitAt(100*(e.clientX-box.left)/box.width);
+  }
+  glass.addEventListener('dragstart',e=>e.preventDefault());
+  glass.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    glass.setPointerCapture(e.pointerId);
+    position(e);
+  });
+  glass.addEventListener('pointermove',e=>{if(glass.hasPointerCapture(e.pointerId))position(e)});
+  stage.append(glass);
+  splitAt(50);
+  viewer.showModal();
+  axis.focus();
+}
+q('#close').addEventListener('click',()=>viewer.close());
+for(const box of [viewer,decision])box.addEventListener('click',event=>{
+  if(event.target!==box)return;
+  const b=box.getBoundingClientRect();
+  if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)box.close();
+});
+viewer.addEventListener('close',()=>{
+  const m=q('video,audio',stage);
+  if(m){
+    m.pause();
+    m.textTracks.removeEventListener('change',tvState);
+    m.removeAttribute('src');
+    m.load();
+  }
+  audioTrack=null;
+  glass=null;
+  stage.replaceChildren();
+});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a,button[data-wipe]');
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  menuState(false);
+  if(a.hasAttribute('data-wipe')){compare(a);return}
+  if(a.dataset.media){e.preventDefault();openMedia(a);return}
+  if(a.getAttribute('href')?.startsWith('#')){e.preventDefault();visit(a.hash)}
+});
+</script>
+</body>
+</html>

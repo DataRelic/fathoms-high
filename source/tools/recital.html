@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Watch Call · Fathoms High</title>
+<style>
+html{scroll-padding-top:100px}
+#concert{padding-bottom:3px}
+main section,main footer{max-width:944px;margin:auto}
+.desk{position:sticky;top:0;z-index:3;background:var(--background);padding:10px 8px;
+  display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
+button,select{appearance:none;background:transparent;color:var(--foreground);font:inherit;
+  min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+button{border:1px solid var(--border);padding:0 11px;border-radius:5px}
+button:hover,select:hover{border-color:var(--gold)}
+button svg,.downloads svg{height:19px;width:19px;stroke:currentColor;stroke-width:1.6;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button#start{border-radius:100%;background:var(--gold);color:var(--background);border-color:var(--gold)}
+button#start:hover{background:var(--foreground)}
+button#start svg{height:17px;width:17px;fill:currentColor;stroke:none}
+#start[aria-pressed=false] .pause,#start[aria-pressed=true] .play,.problem:empty{display:none}
+#home{border:0;color:var(--gold)}
+#home:hover{background:#203245}
+#where{color:var(--foreground);white-space:nowrap;width:6.25em;text-align:center}
+#where span{color:#b0c3d2}
+.desk .progress{flex:1;display:flex;min-width:72px}
+input{margin:0;width:100%;cursor:pointer;accent-color:var(--gold);min-height:44px}
+#music{display:none}
+.select{position:relative}
+.select>svg{position:absolute;right:12px;top:17px;width:13px;height:11px;fill:none;stroke:var(--gold);
+  stroke-width:1.7;stroke-linecap:round;pointer-events:none}
+select{padding:5px 34px 5px 12px;border:1px solid var(--border);font-size:.94rem;border-radius:6px}
+option{background-color:var(--background);color:var(--foreground)}
+select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.problem{background:#fff2c3;color:#791c08;padding:10px;margin:0}
+#paper{background:#fffcf1;color:#152a3a;border-radius:4px;padding:3% 3.4% 2.5%}
+#crest{display:grid;grid-template-columns:16% 1fr 16%;width:94%;gap:1%;align-items:center;
+  margin:0 auto 1.2%;text-align:center;justify-content:space-between}
+#crest>svg,#crest div>svg{display:block;width:100%;height:auto}
+#crest div>svg{width:46%;max-width:172px;min-width:72px;color:#b03825;margin:0 auto 2.2%}
+#title{font:400 clamp(1.38rem,5.4vw,3.6rem)/1.13 'Times New Roman',serif;margin:0}
+#title small{display:flex;align-items:center;gap:11px;font:italic .45em/1.6 Georgia,serif;justify-content:center}
+#title small svg,aside svg{color:#ac7321}
+#verse svg{display:block;height:auto;width:100%;overflow:visible}
+#verse svg svg{width:auto;height:auto}
+#verse .measure{cursor:pointer}
+#verse .measure .pool{fill:#f8dda2;stroke:none;fill-opacity:0;transition:fill-opacity .16s}
+#verse .measure:hover .pool{fill-opacity:.31}
+#verse .measure.selected .pool{fill-opacity:.56}
+#verse .measure .staff{transition:opacity .15s}
+#verse .measure .staff.resting{opacity:.42}
+#verse g.live{color:#ba3d20;fill:currentColor;stroke:currentColor}
+#verse g.live.low{color:#007477}
+#verse g.live .notehead{filter:drop-shadow(0 0 27px #fbb93599)}
+#verse .measure:focus-visible{outline:none}
+#verse .measure:focus-visible .pool{stroke:#8e5a00;stroke-width:32;fill-opacity:.53}
+aside{color:#243c4c;font:italic clamp(.8rem,1.56vw,1.07rem) Georgia,serif;display:flex;align-items:center;
+   justify-content:center;gap:12px;margin:1.68% 0 0}
+.downloads{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 6px 6px}
+.downloads p{color:#cedde2;margin:0}
+.downloads a{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--gold);text-decoration:none}
+.downloads a:hover{text-decoration:underline}
+.downloads .links{display:flex;gap:22px;align-items:center;font-size:.94rem}
+@media(max-width:780px){
+  .desk{gap:8px;font-size:.94rem;padding:7px 6px}
+  select{font-size:.89rem;padding-left:9px;padding-right:28px}
+  .select>svg{right:9px}
+}
+@media(max-width:600px){
+  .desk{display:grid;grid-template-columns:auto auto 1fr auto auto;grid-template-rows:44px 24px;gap:5px 4px}
+  #where{width:auto;min-width:3em;font-size:.94rem}
+  #where span{display:none}
+  .desk .progress{grid-row:2;grid-column:1/-1;height:24px;align-items:center;margin:0 7px}
+  input{min-height:24px}
+  #crest{width:100%;grid-template-columns:17% 1fr 17%}
+  #paper{padding:3% 2%}
+  #verse{margin-top:5%}
+  .downloads{display:block;text-align:center}
+  .downloads .links{justify-content:center;margin-top:3px}
+}
+@media(max-width:430px){
+  .desk{grid-template-columns:44px 1fr auto auto}
+  #home{display:none}
+  #where{font-size:.8rem}
+  .select select{padding-left:7px;padding-right:21px;font-size:.84rem}
+  .select>svg{right:5px;width:10px}
+}
+@media(prefers-reduced-motion:reduce){#verse .measure .staff,#verse .measure .pool{transition:none}}
+</style>
+</head>
+<body>
+<main><section id="concert">
+<div class="desk" role="group" aria-label="Piano player">
+<button id="start" type="button" aria-label="Play" aria-pressed="false">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M3 1L19 10L3 19Z"/><path class="pause" d="M3 2h5v16H3Zm9 0h5v16h-5Z"/></svg></button>
+<button id="home" type="button" aria-label="Return to the beginning" title="Return to the beginning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M19 5L8 12l11 7Z"/></svg></button>
+<output id="where" aria-live="off">Bar 1 <span>/ 20</span></output>
+<div class="progress"><input type="range" id="seek" min="0" max="20" step=".005" value="0" aria-label="Position in the score"></div>
+<div class="select">
+<select id="hand" aria-label="Play hands">
+<option value="both">Both hands</option><option value="right">Right hand</option><option value="left">Left hand</option>
+</select>
+<svg viewBox="0 0 14 11" aria-hidden="true"><path d="M2 3l5 5 5-5"/></svg></div>
+<div class="select">
+<select id="rate" aria-label="Playback speed">
+<option value="0.6">60%</option><option value="0.75">75%</option><option value="0.9">90%</option>
+<option value="1" selected>100%</option>
+</select>
+<svg viewBox="0 0 14 11" aria-hidden="true"><path d="M2 3l5 5 5-5"/></svg></div>
+</div>
+<p class="problem" role="alert"></p>
+<div id="paper">
+<div id="crest">[[PIP]]<div>[[WORDMARK]]<h1 id="title">The Watch Call <small>[[STAR]] for piano [[STAR]]</small></h1></div>[[PURL]]</div>
+<div id="verse" role="group" aria-label="Piano part. Play from any bar with Enter."></div>
+<aside>[[STAR]] For the one who answers. [[STAR]]</aside>
+</div>
+<footer class="downloads"><p>Choose a bar to play from there.</p>
+<div class="links">
+<a href="data:application/pdf;base64,[[PDF]]" download="The Watch Call.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v4h14v-4M12 3v12M7 10l5 5 5-5"/></svg>Print score</a>
+<a href="data:audio/midi;base64,[[MIDI]]" download="The Watch Call.mid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v4h14v-4M12 3v12M7 10l5 5 5-5"/></svg>MIDI</a>
+</div></footer>
+</section></main>
+<template id="wide">[[WIDE]]</template>
+<template id="small">[[SMALL]]</template>
+<audio id="music" preload="auto" src="data:audio/flac;base64,[[RECORD]]"></audio>
+<script>
+'use strict';
+const q=s=>document.querySelector(s);
+const tune=[[CUES]];
+const start=q('#start'),where=q('#where'),hand=q('#hand'),rate=q('#rate'),seek=q('#seek'),music=q('#music');
+const verse=q('#verse'),small=matchMedia('(max-width:609px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const issue=q('.problem');
+let gain=[],sound=null,pair=[],notes=[],measures=[],now=0,request=0,following=false;
+music.preservesPitch=true;
+function audio(){
+  if(!sound){
+    sound=new AudioContext({sampleRate:48000});
+    const source=sound.createMediaElementSource(music);
+    const split=sound.createChannelSplitter(4);
+    source.connect(split);
+    for(let h=0;h<2;h++){
+      const stereo=sound.createChannelMerger(2);
+      split.connect(stereo,h*2,0);
+      split.connect(stereo,h*2+1,1);
+      const level=sound.createGain();
+      stereo.connect(level).connect(sound.destination);
+      pair.push(stereo);gain.push(level);
+    }
+    choose();
+  }
+  return sound.resume();
+}
+function choose(){
+  const want=[hand.value!=='left',hand.value!=='right'];
+  gain.forEach((amp,j)=>{
+    const t=sound.currentTime;
+    amp.gain.cancelScheduledValues(t);
+    amp.gain.setTargetAtTime(want[j]?1:0,t,.008);
+  });
+  for(const bar of measures)bar.querySelectorAll('.staff').forEach((v,i)=>v.classList.toggle('resting',!want[i]));
+  paint(true);
+}
+function page(){
+  verse.replaceChildren((small.matches?q('#small'):q('#wide')).content.cloneNode(true));
+  measures=[...verse.querySelectorAll('.measure')];
+  measures.forEach((g,i)=>{
+    const lines=g.querySelectorAll('.staff>path'),top=lines[0].getBBox(),bottom=lines[lines.length-1].getBBox();
+    const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x',top.x+10);r.setAttribute('y',top.y-388);r.setAttribute('rx',80);
+    r.setAttribute('width',top.width-20);r.setAttribute('height',bottom.y-top.y+784);
+    r.setAttribute('class','pool');g.prepend(r);
+    g.setAttribute('tabindex','0');g.setAttribute('role','button');
+    g.setAttribute('aria-label','Play from bar '+(i+1));
+    g.addEventListener('click',()=>jump(i+1));
+    g.addEventListener('keydown',ev=>{
+      if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();jump(i+1);}
+    });
+  });
+  notes=tune.keys.map(event=>({...event,glyphs:[...verse.querySelectorAll('#'+event.id+',[id^="'+event.id+'-"]')]}));
+  now=0;choose();
+}
+function jump(n){
+  music.currentTime=Math.max(0,tune.bars[n-1]-.024);
+  following=true;
+  if(music.paused)play();
+  paint(true);
+}
+async function play(){
+  try{
+    await audio();
+    if(music.ended||music.currentTime>=tune.duration-.03)music.currentTime=0;
+    following=true;
+    await music.play();
+    issue.textContent='';paint(true);
+  }catch(e){
+    if(e.name!=='AbortError')issue.textContent='Piano playback failed. Please open this local score in Edge or Chrome.';
+  }
+}
+function transport(){
+  const on=!music.paused;
+  start.setAttribute('aria-pressed',String(on));
+  start.setAttribute('aria-label',on?'Pause':'Play');
+  cancelAnimationFrame(request);
+  if(on)request=requestAnimationFrame(tick);
+  paint(true);
+}
+function tick(){
+  paint(false);
+  if(!music.paused)request=requestAnimationFrame(tick);
+}
+function paint(force){
+  const t=music.currentTime, b=tune.bars;
+  const m=Math.min(20,Math.max(1,b.findLastIndex(v=>v<=t+.025)+1));
+  if(force||now!==m){
+    now=m;
+    where.innerHTML='Bar '+m+' <span>/ 20</span>';
+    seek.setAttribute('aria-valuetext','Bar '+m+' of 20');
+    measures.forEach((g,i)=>g.classList.toggle('selected',i+1===m));
+    const measure=measures[m-1];
+    if(measure&&following&&!music.paused){
+      const rect=measure.getBoundingClientRect(),bar=q('.desk').getBoundingClientRect().height;
+      if(rect.bottom>innerHeight-18||rect.top<bar+5){
+        const margin=Math.min(74,Math.max(3,(innerHeight-rect.height-bar)*.34));
+        window.scrollBy({top:rect.top-bar-margin,behavior:reduce.matches?'instant':'smooth'});
+      }
+    }
+  }
+  seek.value=Math.min(20,Math.max(0,m-1+(t-b[m-1])/(b[m]-b[m-1])));
+  for(const key of notes){
+    const on=t>=key.start-.023&&t<key.stop-.024&&
+      (hand.value==='both'||hand.value===(key.hand===1?'right':'left'));
+    if(on===key.on)continue;
+    key.on=on;
+    for(const g of key.glyphs){
+      g.classList.toggle('live',on);
+      g.classList.toggle('low',key.hand===2);
+    }
+  }
+}
+q('#home').addEventListener('click',()=>{
+  music.currentTime=0;following=true;paint(true);
+  window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'});
+});
+start.addEventListener('click',()=>music.paused?play():music.pause());
+hand.addEventListener('change',choose);
+rate.addEventListener('change',()=>music.playbackRate=Number(rate.value));
+seek.addEventListener('input',()=>{
+  const x=Number(seek.value),n=Math.min(19,Math.floor(x)),b=tune.bars;
+  following=true;music.currentTime=x===0?0:b[n]+(b[n+1]-b[n])*(x-n);
+  paint(true);
+});
+for(const type of ['play','pause','ended'])music.addEventListener(type,transport);
+music.addEventListener('seeked',()=>paint(true));
+window.addEventListener('keydown',e=>{
+  if(e.key===' '&&e.target===document.body){e.preventDefault();start.click();}
+});
+for(const event of ['wheel','touchmove'])window.addEventListener(event,()=>following=false,{passive:true});
+small.addEventListener('change',page);page();
+</script>
+</body>
+</html>

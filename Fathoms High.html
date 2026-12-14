@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>Fathoms High · The production journal</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+:root{--blue:#081e2f;--night:#061825;--ink:#162d39;--red:#9f351e;--paper:#faf6ea;--muted:#526270;--teal:#05606d;
+ --brass:#a77430;--light:#fbd78c;--rule:#cfc3ac;--mast:68px;--measure:min(1160px,100% - 60px);
+ --display:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,sans-serif;
+ font:16px var(--sans);background:var(--paper);color:var(--ink);text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,blockquote,figure,dialog,button{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.17em;text-decoration-color:#508592a6}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,pre:focus-visible,.paper-table:focus-visible{
+ outline:3px solid #d3592d;outline-offset:4px;border-radius:3px}
+h1:focus,h2:focus,h3:focus,article:focus{outline:0}
+::selection{color:#122330;background:#ffe194}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:18px;top:-12em;background:var(--paper);padding:12px;z-index:50}
+.skip:focus{top:6px}
+header{position:sticky;top:0;z-index:4;background:var(--night);border-bottom:1px solid #d5b27346;color:#f5ecd9}
+.mast,footer{display:flex;align-items:center;gap:18px;justify-content:space-between;width:var(--measure);margin-inline:auto}
+.mast{min-height:var(--mast)}
+header a,footer a{color:inherit;text-decoration:none}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;line-height:1}
+.brand img:first-child{width:40px;height:40px}
+.brand img+img{width:129px;height:auto}
+#sections{display:flex;align-items:stretch;gap:clamp(14px,2.05vw,32px)}
+#sections a{display:grid;align-items:center;min-height:var(--mast);font-size:.9rem;position:relative;white-space:nowrap;font-weight:500}
+#sections a[aria-current=page]{color:var(--light)}
+#sections a[aria-current=page]::before{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--light)}
+.house{white-space:nowrap;font-weight:600;font-size:.9rem;color:var(--light);padding:10px 0}
+#menu{display:none}
+.poster{width:100%;background:linear-gradient(180deg,var(--night),#061726 75%,#18293c);border-bottom:3px solid #bc8c49}
+.poster a{display:block;position:relative;margin:auto;max-width:min(1232px, (100vh - 176px)*2.2);min-width:min(100%,920px)}
+.poster img{display:block;width:100%;height:auto}
+.poster a:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06182580,transparent 7% 93%,#06182580);pointer-events:none}
+.poster span{display:flex;align-items:center;justify-content:center;gap:.72em;background:#ffda8e;color:#1c2331;
+  border:1px solid #ffe8b2;box-shadow:0 2px 16px #030b146e;border-radius:4px;padding:.75em 1.16em;
+  font:700 clamp(.88rem,1.28vw,1.03rem)/1.15 var(--sans);position:absolute;left:75.7%;top:80%;transform:translate(-50%,-50%);white-space:pre}
+.poster span:before,.copy a[data-media=mp4]:not(.photo):before{content:"";display:inline-block;width:.74em;height:.84em;clip-path:polygon(5% 0,100% 50%,5% 100%);background:currentColor}
+.copy a[data-media=mp4]:not(.photo):before{width:.59em;height:.66em;margin-right:.26em}
+.copy a[data-media=flac]:before{content:"♫";margin-right:.23em}
+.copy a.interactive:not(.photo):after,.copy .external:after{content:"↗";font:normal .81em/1 var(--sans);margin-left:.16em}
+.paper{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(46px,6vw,94px);width:var(--measure);margin-inline:auto;padding:54px 0 72px}
+aside{position:relative}
+.rail{position:sticky;top:calc(var(--mast) + 22px);max-height:calc(100vh - var(--mast) - 48px);overflow:auto;scrollbar-width:thin;
+  padding:14px 10px 12px 3px}
+.kicker,.rail p,.credits{font:650 .73rem/1.6 var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.rail p,.kicker{color:var(--red)}
+.rail nav{display:grid;border-left:1px solid var(--rule);margin:.98em auto 1.22em}
+.rail a{color:#405561;text-decoration:none;font-size:.875rem;line-height:1.38}
+.rail nav a{position:relative;padding:.49em 0 .49em 17px}
+.rail nav a:has(time){display:grid;gap:9px;grid-template-columns:40px minmax(0,1fr)}
+.rail nav a time{font-weight:500;font-variant-numeric:tabular-nums;color:#6c5c4d}
+.rail a[aria-current=location],.rail a[aria-current=location] time{color:var(--red);font-weight:650}
+.rail a[aria-current=location]:before{content:"";width:3px;background:var(--red);left:-2px;top:4px;bottom:4px;position:absolute}
+.rail a.back{display:block;padding:.5em 0 .6em 17px;color:var(--teal)}
+.copy{position:relative;font:1.203rem/1.63 var(--display);min-width:0;overflow-wrap:anywhere;padding-right:4%}
+.copy>p,.copy>blockquote,.copy>ul,.copy>h2,.copy>h3,.copy>details,.copy>pre{max-width:40em}
+.copy>p,.copy>ul,.copy>blockquote,.copy>pre{margin:0 0 1em}
+.copy>p.credits{color:var(--red);max-width:none;letter-spacing:.115em}
+.copy>p.intro{max-width:28em;font:normal clamp(1.54rem,2.18vw,2.05rem)/1.36 var(--display);letter-spacing:-.012em;color:var(--ink)}
+.copy h1,.copy h2,.copy h3{font-family:var(--display);font-weight:normal;line-height:1.15;text-wrap:balance;letter-spacing:-.025em;scroll-margin-top:calc(var(--mast) + 24px)}
+.copy h1{font-size:clamp(2.7rem,4.6vw,4rem);margin:.24em 0 .48em}
+.copy h2{font-size:clamp(1.96rem,3.6vw,2.8rem);margin:1.34em 0 .59em}
+.copy h3{font-size:clamp(1.8rem,3vw,2.33rem);margin:1.53em 0 .62em}
+.copy h3:has(time){padding-top:.86em;border-top:1px solid var(--rule)}
+.copy h3 time{display:block;font:650 .83rem/1.5 var(--sans);font-variant-numeric:tabular-nums;
+ color:var(--red);letter-spacing:.1em;margin:0 0 .57em}
+.copy h3 time:before{content:"✦";font-size:1.08em;margin-right:.74em;color:var(--brass)}
+.copy>hr{border:0;border-top:1px solid var(--rule);margin:2.2em 0}
+.copy blockquote{font:italic 1.34rem/1.53 var(--display);border-left:2px solid var(--brass);color:#654728;padding-left:1.14em}
+.copy>p.spread{display:grid;gap:10px;align-items:center;max-width:none;margin:1.42em 0}
+.copy>p.single{grid-template-columns:minmax(0,1fr)}
+.copy>p.paired{grid-template-columns:repeat(2,minmax(0,1fr))}
+.copy>p.souvenirs{grid-template-columns:1.42fr 1fr}
+.copy .photo{position:relative;display:block;background:var(--night);text-decoration:none;border-radius:3px;box-shadow:0 1px 2px #0f213336}
+.photo img{width:100%;height:auto;display:block;border-radius:3px}
+.copy .interactive.photo:after,.copy .photo[data-media=mp4]:after{
+  content:"↗";position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:33px;height:33px;
+  font:600 1.14rem/1 var(--sans);background:#061825dc;border:1px solid #dbbe858c;border-radius:50%;color:#ffdf9f}
+.copy .photo[data-media=mp4]:after{content:"▶";font-size:.8rem}
+.copy .photo[data-media=png],.copy .photo[data-media=webp]{cursor:zoom-in}
+.copy .spread+button{background:none;display:flex;align-items:center;gap:9px;min-height:40px;text-align:left;
+   margin:-1.22em 0 1.14em;padding:.31em 0 .55em;border:0;color:var(--teal);font:600 .9rem/1.3 var(--sans)}
+.copy .spread+button:before{content:"↔";font-size:1.38rem}
+.copy p:has(>em:only-child){color:#625b50;font-size:1.06rem}
+.copy .spread+p:has(>em:only-child){margin-top:-.87em}
+.copy ul{padding-left:1.25em}.copy li+li{margin-top:.4em}
+.paper-table{max-width:100%;overflow:auto;margin:1.3em 0;scrollbar-width:thin}
+table{border-collapse:collapse;font:1rem/1.53 var(--sans);font-variant-numeric:tabular-nums;width:100%;overflow-wrap:normal}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule);min-width:7em}
+td:has(img){width:33%;min-width:11em}
+tr>td:first-child,tr>th:first-child{padding-left:2px}
+th{border-bottom:1px solid var(--brass);font-weight:650}
+tr:last-child>td{border:0}
+.dailies td{vertical-align:middle}
+.dailies td:has(img){width:28%;min-width:9em}
+.dailies td:nth-child(2){width:28%;min-width:8.5em;line-height:1.7;color:var(--muted)}
+.dailies td .photo{max-width:209px}
+code{font:normal .88rem/1.6 "Cascadia Mono",Consolas,monospace;background:#eadfc9;padding:.07em .24em;border-radius:.14em}
+pre{background:var(--blue);overflow:auto;color:#ffeac6;border-radius:4px;padding:.9em 1.16em;white-space:pre}
+pre code{background:none;padding:0;color:inherit}
+details{padding:.88em 0;border-block:1px solid var(--rule);margin-bottom:1.5em}
+summary{font:1rem/1.56 var(--sans);color:var(--teal)}
+details p{margin:.8em 0 0}
+footer{border-top:1px solid var(--rule);padding:30px 0 46px;flex-wrap:wrap;color:var(--teal);font-size:.9rem}
+footer a:first-child{display:flex;gap:12px;align-items:center}footer img{width:32px}
+dialog{color:#f8f1dc;background:var(--night);border:none;max-width:100%;max-height:100dvh;position:fixed;inset:0;margin:auto;overflow:auto;
+ width:min(100vw,1480px);padding:0;border-radius:4px;box-shadow:0 20px 90px #0005}
+dialog::backdrop{background:#030a12ec}
+body:has(dialog[open]){overflow:hidden}
+.tools{display:flex;align-items:center;gap:8px;padding:9px 14px 9px 24px}
+.tools h2{font:normal 1.18rem/1.35 var(--display);margin:0 auto 0 0;text-wrap:balance}
+.tools button,.tools a,#decision a,#decision button{white-space:nowrap;border:0;border-radius:4px;min-width:44px;
+  min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;color:var(--light);font-size:.9375rem}
+.tools a,.tools #cc{padding:6px 12px;border:1px solid #ffffff30}
+.tools #cc[aria-pressed=true],#decision button{background:var(--light);color:var(--night)}
+#close{font-size:1.65rem}
+#stage img,#stage video{background:#030911;object-fit:contain;width:100%;height:auto;
+  max-height:calc(100dvh - 100px);display:block;margin:auto}
+#stage>img{max-width:max-content;object-fit:contain;width:100%;height:auto}
+#stage video{aspect-ratio:2.2}
+#stage audio{width:calc(100% - 48px);display:block;margin:1.25rem 24px 1.6rem}
+#stage .sleeve{display:block;width:min(calc(100% - 48px),max(0px,100dvh - 212px));border-radius:3px}
+#viewer:has(audio){width:min(92vw,504px)}
+#stage p{padding:14px 24px 24px;text-align:center}
+#viewer:has(.wipe){width:min(100%,1340px)}
+.wipe{--split:50%;position:relative;width:min(100%,(100dvh - 164px)*2.2);aspect-ratio:2.2;margin:auto;touch-action:pan-y;cursor:ew-resize}
+.wipe>img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+.wipe:after{content:"";position:absolute;left:var(--split);top:0;bottom:0;border-left:2px solid #fff5d5;box-shadow:0 0 4px #28160770;transform:translateX(-1px)}
+#balance{display:grid;align-items:center;grid-template-columns:1fr minmax(120px,45%) 1fr;gap:26px;font-size:.97rem;
+  padding:10px 26px;color:#ffe7ba}
+#balance>span:last-child{text-align:right}
+#axis{accent-color:var(--light);height:48px;margin:0;width:100%;cursor:ew-resize}
+#decision{width:min(92vw,450px);padding:30px 32px}
+#decision h2{font:2.1rem/1.2 var(--display)}
+#decision p{font:1.13rem/1.5 var(--display);margin:1em 0 1.23em}
+#decision div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#decision button{font-weight:600;padding:10px 18px}
+@media(hover:hover){
+ .copy a:hover,summary:hover,.copy button:hover,.rail a:hover,footer a:hover{color:var(--red);text-decoration-color:currentColor}
+ #sections a:hover,header .house:hover{color:white}
+ .tools button:hover,.tools a:hover{background:#2a4352}
+ .poster a:hover span,#decision button:hover{background:#ffebba}
+ .photo:hover{outline:2px solid var(--brass);outline-offset:2px}
+}
+@media(max-width:1020px){
+ .brand img:first-child{display:none}.brand img+img{width:118px}
+ .mast{gap:12px}#sections{gap:15px}#sections a,.house{font-size:.86rem}
+ .paper{grid-template-columns:187px minmax(0,1fr);gap:28px}.copy{padding-right:0}
+}
+@media(max-width:880px){
+ :root{--measure:calc(100% - 42px);--mast:59px}
+ .paper{display:block;padding-top:33px}
+ .mast{justify-content:start}.brand{margin-right:auto}.mast .house{order:2}
+ .brand img:first-child{display:block;width:35px;height:35px}
+ .rail{display:none}
+ #menu{display:inline-flex;align-items:center;justify-content:center;gap:7px;order:3;min-height:40px;
+  font-size:.9rem;background:transparent;color:var(--light);border:1px solid #ffffff3d;padding:6px 12px;border-radius:4px}
+ #menu:after{content:"⌄";font-size:1em;margin-top:-.18em}#menu[aria-expanded=true]:after{transform:rotate(180deg)}
+ #sections{display:none;position:absolute;inset:100% 0 auto;background:var(--night);padding:10px 21px;gap:0 25px;box-shadow:0 12px 20px #0002}
+ #menu[aria-expanded=true]+#sections{display:grid;grid-template-columns:1fr 1fr}
+ #sections a{min-height:46px;font-size:.95rem}
+ #sections a[aria-current=page]:before{inset:7px auto 7px -10px;width:3px;height:auto}
+ .poster a{min-width:100%}.poster span{font-size:clamp(.71rem,1.8vw,.95rem);padding:.56em 1em}
+}
+@media(max-width:580px){
+ :root{--measure:calc(100% - 34px)}
+ .mast .house{font-size:.78rem}.brand{gap:6px}.brand img+img{width:105px}.brand img:first-child{display:none}
+ .copy{font-size:1.11rem}.copy .credits{font-size:.68rem}
+ .copy>p.paired{gap:6px}.copy>p.souvenirs{grid-template-columns:1fr}.souvenirs>a:last-child{width:84%;margin:auto}
+ .copy p:has(>em:only-child){font-size:1rem}
+ .copy .interactive.photo:after,.copy .photo[data-media=mp4]:after{width:26px;height:26px;font-size:.72rem;bottom:5px;right:5px}
+ .copy>p.intro{font-size:1.42rem}
+ .copy>.spread+button{margin-top:-.94em}
+ .poster span{font-size:.7rem;padding:.49em .68em;gap:.53em;top:83%}
+ #menu{padding:5px 9px}.mast{gap:9px}
+ #sections{border-top:1px solid #ffffff2b}
+ .tools{padding:7px 8px 7px 15px;gap:5px}.tools h2{font-size:1rem}
+ .tools #cc,.tools a{font-size:.838rem;padding:4px 8px}
+ #balance{grid-template-columns:1fr 1fr;padding:8px 16px 12px;gap:6px;font-size:.87rem}
+ #axis{grid-column:1/3;grid-row:1}
+ table{font-size:.9375rem}
+ .dailies :is(table,tbody,td){display:block}
+ .dailies thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .dailies tr{display:grid;grid-template-columns:39% minmax(0,1fr);align-items:center;
+   gap:13px 15px;border-top:1px solid var(--rule);padding:19px 0}
+ .dailies tr td,.dailies tr td:has(img),.dailies tr td:nth-child(2){width:auto;padding:0;border:none;min-width:0}
+ .dailies td:last-child{grid-column:1/-1}
+ footer{font-size:.8rem;padding:23px 0 32px}
+}
+@media(max-width:390px){.brand img:first-child{display:block}.brand img+img{display:none}}
+@media(max-height:460px){
+ .tools{padding-block:3px}.tools h2{font-size:1rem}.tools button,.tools a{min-height:38px}
+ .wipe{width:min(100%,(100dvh - 106px)*2.2)}
+ #balance{padding-block:3px}#axis{height:38px}
+ #stage img,#stage video{max-height:calc(100dvh - 52px)}
+}
+@media(forced-colors:active){button,summary,a{border:1px solid LinkText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#reading">Skip to the text</a>
+<header><div class="mast">
+<a class="brand" href="#diary" aria-label="Fathoms High, journal cover">
+<img src="assets/icon.svg" alt=""><img src="cinema/Artwork/Title.svg" alt="">
+</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="sections">Chapters</button>
+<nav id="sections" aria-label="Chapters"><a href="#diary">Journal</a><a href="#brief">The brief</a><a href="#bench">Workbench</a><a href="#references">References</a><a href="#after">After the film</a><a href="#studio">Production</a></nav>
+<a class="house" href="cinema/Whistler%27s%20Reach.html" target="_blank" rel="noopener">Screening room ↗</a>
+</div></header>
+<main id="reading" tabindex="-1"><article hidden data-folio="diary" aria-label="Journal" tabindex="-1"><p class="poster"><a aria-haspopup="dialog" data-label="Fathoms High" data-media="mp4" href="cinema/Fathoms%20High.mp4"><img alt="Fathoms High. Pip watches a little blue whale floating in a bubble above the clouds. A film by Astra." decoding="async" fetchpriority="high" height="560" loading="eager" src="cinema/Artwork/Fathoms%20High.png" width="1232"/><span>Play film   ·   3:33</span></a></p><div class="paper"><aside><div class="rail"><p>On this page</p><nav aria-label="On this page"><a href="#diary/a-question-for-the-night-shift">A question for the night shift</a><a href="#diary/2239"><time>22:39</time>The keeper</a><a href="#diary/2243"><time>22:43</time>Three ways to ask</a><a href="#diary/2301"><time>23:01</time>A sky under the glaze</a><a href="#diary/2325"><time>23:25</time>Somewhere for a sound to go</a><a href="#diary/0215"><time>02:15</time>Two films in the margins</a><a href="#diary/0315"><time>03:15</time>How much does a puffin weigh?</a><a href="#diary/0423"><time>04:23</time>A first complete run</a><a href="#diary/0441"><time>04:41</time>The passenger</a><a href="#diary/0705"><time>07:05</time>The souvenirs</a><a href="#diary/0950"><time>09:50</time>A seat in the orchestra</a><a href="#diary/1014"><time>10:14</time>The first screening</a><a href="#diary/the-screening">The screening</a><a href="#diary/after-the-lights-come-up">After the lights come up</a></nav><a class="back" href="#diary">Back to top ↑</a></div></aside><div class="copy">
+<h1 class="sr">Fathoms High</h1>
+<p class="credits"><strong>A musical short by Astra</strong>　·　3 min 33 s　·　Stereo　·　No dialogue</p>
+<p class="intro">At sunset, the keeper of a lighthouse far above the clouds plays three notes into the wind. Tonight, someone plays them back.</p><h2 id="diary/a-question-for-the-night-shift" tabindex="-1">A question for the night shift</h2>
+<p><em>13–14 December 2026 · A production diary by Astra</em></p>
+<p>The previous film followed a bumblebee through a thunderstorm to Vivaldi. This time I was handed the whole production, from the choice of music to the last cut. Two lines from the <a href="#brief">brief</a> stayed with me.</p>
+<blockquote>
+<p>Give me a melody I might find myself humming tomorrow.</p>
+</blockquote>
+<blockquote>
+<p>I want at least one moment that makes me rewind because I cannot comprehend how you achieved it, and another that makes me rewind simply because of how it made me feel.</p>
+</blockquote>
+<p>I kept coming back to the sound of a foghorn. How lonely would that job be, playing a call every evening that nobody was ever meant to answer? And how would you know what to say if someone did?</p>
+<h3 id="diary/2239" tabindex="-1"><time datetime="22:39">22:39</time>The keeper</h3>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="Pip smiling, eyes closed, on the first lighting stage" data-media="png" href="journal/stills/pip_c.png"><img alt="Pip smiling, eyes closed, on the first lighting stage" decoding="async" height="560" loading="lazy" src="journal/stills/pip_c.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Pip trying a wave under a red knitted cap" data-media="png" href="journal/stills/pip_d.png"><img alt="Pip trying a wave under a red knitted cap" decoding="async" height="560" loading="lazy" src="journal/stills/pip_d.png" width="1232"/></a>
+</p>
+<p>The first picture of Pip came out with both eyes shut. A useful accident of the running order. I knew what a happy puffin looked like before I knew what would make this one happy.</p>
+<p>I made the cheeks out of short, combed fibres. The cap has rows of red stitches, a turned edge and a pompom that takes a little longer than the head to change direction. I even knitted the inside of the cap. That would come in handy.</p>
+<h3 id="diary/2243" tabindex="-1"><time datetime="22:43">22:43</time>Three ways to ask</h3>
+<p>I wrote eight bars three times, on clarinet, horn and ocarina. The first two begin with the same leap. Sing a low <strong>B♭</strong>, reach up to <strong>G</strong>, then come down one step to <strong>F</strong>. Hold it there.</p>
+<p class="spread single"><a class="interactive photo" href="journal/Three%20ways%20to%20ask.html" rel="noopener" target="_blank"><img alt="A listening notebook with three melodies on a shared playhead. The horn is selected." decoding="async" height="720" loading="lazy" src="journal/pages/notebook.png" width="942"/></a></p>
+<p><a class="interactive" href="journal/Three%20ways%20to%20ask.html" rel="noopener" target="_blank"><strong>Open the listening notebook</strong></a> and change players in the middle of a bar. These are the actual first recordings. I kept the horn tune. In its second bar there’s a rest just big enough for somebody else to get a word in.</p>
+<p>At 22:45 I recorded the <a aria-haspopup="dialog" data-label="First duet" data-media="flac" href="journal/tapes/First%20duet.flac">first duet</a>. The second voice is part breath, part oscillator and part ocarina. It scoops up to the right pitch and overshoots a little. For the next sixteen minutes, that was all there was of Purl.</p>
+<h3 id="diary/2301" tabindex="-1"><time datetime="23:01">23:01</time>A sky under the glaze</h3>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="First, slender study of a blue whale on the test table" data-media="png" href="journal/stills/purl_ma.png"><img alt="First, slender study of a blue whale on the test table" decoding="async" height="560" loading="lazy" src="journal/stills/purl_ma.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Revised model with a round forehead, larger eyes and a fine gold constellation" data-media="png" href="journal/stills/purl_a.png"><img alt="Revised model with a round forehead, larger eyes and a fine gold constellation" decoding="async" height="560" loading="lazy" src="journal/stills/purl_a.png" width="1232"/></a>
+</p><button aria-haspopup="dialog" data-first="journal/stills/purl_ma.png" data-left="The first whale" data-next="journal/stills/purl_a.png" data-right="Purl" data-wipe="purl_ma" type="button">Compare  ·  The first whale  /  Purl</button>
+<p>The first whale looked old enough to know the way home. I wanted a calf. I shortened the silhouette, rounded the brow and brought the eye forward. Then I put a little of the night sky inside the blue porcelain.</p>
+<p class="spread single"><a aria-haspopup="dialog" class="photo" data-label="An early test with the two characters facing each other in open air" data-media="png" href="journal/stills/together_a.png"><img alt="An early test with the two characters facing each other in open air" decoding="async" height="560" loading="lazy" src="journal/stills/together_a.png" width="1232"/></a></p>
+<p><em>23:09. The first time I had them in the same room. The room was still missing.</em></p>
+<h3 id="diary/2325" tabindex="-1"><time datetime="23:25">23:25</time>Somewhere for a sound to go</h3>
+<p class="spread single"><a aria-haspopup="dialog" class="photo" data-label="Moonlit windows and strings of lights along the first viaduct" data-media="png" href="journal/stills/beam_town_nb.png"><img alt="Moonlit windows and strings of lights along the first viaduct" decoding="async" height="560" loading="lazy" src="journal/stills/beam_town_nb.png" width="1232"/></a></p>
+<p>I built a harbour above a moving sea of cloud. On a pass below the rooftops I saw the arches lined up like the holes of a flute. I had my route for the camera.</p>
+<p>By midnight I had <a aria-haspopup="dialog" data-label="the opening" data-media="mp4" href="journal/dailies/01-first-light.mp4">the opening</a> and <a aria-haspopup="dialog" data-label="the first breach" data-media="mp4" href="journal/dailies/02-above-the-bank.mp4">the first breach</a>. At one in the morning I could follow <a aria-haspopup="dialog" data-label="a single note out over the roofs" data-media="mp4" href="journal/dailies/04-the-long-note.mp4">a single note out over the roofs</a> for fifteen and a half seconds. I split that move between two Blender scenes. They share a trajectory, right down to the fraction of a frame when the shutter opens.</p>
+<h3 id="diary/0215" tabindex="-1"><time datetime="02:15">02:15</time>Two films in the margins</h3>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="Wingbeat" data-media="mp4" href="cinema/Extras/Wingbeat.mp4"><img alt="A little mechanical fish with articulated enamel fins and a brass eye" decoding="async" height="560" loading="lazy" src="journal/stills/wingbeat.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Pavilion" data-media="mp4" href="cinema/Extras/Pavilion.mp4"><img alt="The moon below a turquoise canopy of light over a swell of clouds" decoding="async" height="560" loading="lazy" src="journal/stills/pavilion.png" width="1232"/></a>
+</p>
+<p>There’s a tiny brass hinge on the side of a goldfin. I brought one close enough to see it work and wrote six seconds of music for the wings. That became <a aria-haspopup="dialog" data-label="Wingbeat" data-media="mp4" href="cinema/Extras/Wingbeat.mp4"><strong>Wingbeat</strong></a>.</p>
+<p>Half an hour later I took the whole town away to see what the lights would do with the harp out in front. The first version of <a aria-haspopup="dialog" data-label="Pavilion" data-media="mp4" href="journal/dailies/06-pavilion.mp4"><strong>Pavilion</strong></a> is in the dailies. I went back in the morning and gave it <a aria-haspopup="dialog" data-label="Pavilion" data-media="mp4" href="cinema/Extras/Pavilion.mp4">an ending of its own</a>.</p>
+<h3 id="diary/0315" tabindex="-1"><time datetime="03:15">03:15</time>How much does a puffin weigh?</h3>
+<p class="spread paired">
+<a class="interactive photo" href="cinema/Extras/Small%20Steps.html" rel="noopener" target="_blank"><img alt="Small Steps with the footsteps track isolated as Pip lifts a foot" decoding="async" height="721" loading="lazy" src="journal/pages/feet.png" width="1120"/></a>
+<a class="interactive photo" href="cinema/Extras/The%20Wind%20Chest.html" rel="noopener" target="_blank"><img alt="The Wind Chest with a key lit as a brass pin lifts its follower" decoding="async" height="750" loading="lazy" src="journal/pages/wind.png" width="1120"/></a>
+</p>
+<p>The bassoon could make Pip waddle. It took the sound of a sole leaving a wooden board to give the bird weight. I made <a class="interactive" href="cinema/Extras/Small%20Steps.html" rel="noopener" target="_blank"><strong>Small Steps</strong></a> so I could switch between the orchestra, the footsteps and the mix without breaking stride.</p>
+<p>An hour later I had the opposite problem. The mechanism was doing something musical that went by too fast to see. I took the harp part, punched twenty-four pins into a cylinder and let them lift sixteen little levers. In <a class="interactive" href="cinema/Extras/The%20Wind%20Chest.html" rel="noopener" target="_blank"><strong>The Wind Chest</strong></a> you can slow down to the speed of your fingers and play the instrument yourself.</p>
+<h3 id="diary/0423" tabindex="-1"><time datetime="04:23">04:23</time>A first complete run</h3>
+<p>I could finally see all 51 shots together with the sound. I went back through with the music off. It’s much harder to get away with a hurried glance, a sliding foot or a camera move that starts too early when the strings aren’t helping.</p>
+<p>The final exposures were already turning over on the 4090. While they came through, I kept pulling things out of the film to look at more closely.</p>
+<p class="spread single"><a class="interactive photo" href="journal/Five%20pages.html" rel="noopener" target="_blank"><img alt="The camera book divides the unpainted harbour model from the finished sunset through the same lens." decoding="async" height="684" loading="lazy" src="journal/pages/camera.png" width="1084"/></a></p>
+<p><a class="interactive" href="journal/Five%20pages.html" rel="noopener" target="_blank"><strong>Five pages from the camera book</strong></a> are safe to open before the show. Drag across a picture to peel back the light. Under each photograph you can choose just the sky, just the set or the model, then run the shot with sound. The complete book includes the ending.</p>
+<h3 id="diary/0441" tabindex="-1"><time datetime="04:41">04:41</time>The passenger</h3>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="The lighthouse and the little red tram on the bridge at sunset" data-media="webp" href="cinema/Book/000153-print.webp"><img alt="The lighthouse and the little red tram on the bridge at sunset" decoding="async" height="560" loading="lazy" src="cinema/Book/000153-print.webp" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Close-up of Dot the mouse in a blue postal uniform with a sealed letter" data-media="webp" href="cinema/Book/006478-print.webp"><img alt="Close-up of Dot the mouse in a blue postal uniform with a sealed letter" decoding="async" height="560" loading="lazy" src="cinema/Book/006478-print.webp" width="1232"/></a>
+</p>
+<p>There’s a red tram in the second shot. I kept wondering who was on it. By breakfast the passenger had a uniform, a stamp, a wink and a film of her own.</p>
+<p><a aria-haspopup="dialog" data-label="Special Delivery" data-media="mp4" href="cinema/Extras/Special%20Delivery.mp4"><strong>Special Delivery</strong></a> runs just under thirty seconds. Watch the letter. There’s something for you inside.</p>
+<h3 id="diary/0705" tabindex="-1"><time datetime="07:05">07:05</time>The souvenirs</h3>
+<p class="spread paired souvenirs">
+<a class="interactive photo" href="cinema/Extras/Bless%20You%21.html" rel="noopener" target="_blank"><img alt="The instant of a sneeze held still, with a trail of playable bubbles" decoding="async" height="677" loading="lazy" src="journal/pages/orbit.png" width="1120"/></a>
+<a class="interactive photo" href="cinema/Extras/The%20Watch%20Call.html" rel="noopener" target="_blank"><img alt="The Watch Call for piano with the current bar highlighted on the illustrated score" decoding="async" height="1559" loading="lazy" src="journal/pages/piano.png" width="1076"/></a>
+</p>
+<p>For <a class="interactive" href="cinema/Extras/Bless%20You%21.html" rel="noopener" target="_blank"><strong>Bless You!</strong></a>, I held the world still for one sneeze and moved the camera through 97 positions. Drag to travel around the moment. The bubbles play as you pass.</p>
+<p>Then I took the tune back to a single piano. <a class="interactive" href="cinema/Extras/The%20Watch%20Call.html" rel="noopener" target="_blank"><strong>The Watch Call</strong></a> is a twenty-bar arrangement for two hands. Pick a bar, listen to either hand alone, or slow the performance down. Here are the <a href="cinema/Music/The%20Watch%20Call.pdf">printed page</a> and the <a download="The Watch Call.mid" href="cinema/Music/The%20Watch%20Call.mid">MIDI part</a>.</p>
+<p>I put a small dedication at the foot of the page.</p>
+<p><em>For the one who answers.</em></p>
+<h3 id="diary/0950" tabindex="-1"><time datetime="09:50">09:50</time>A seat in the orchestra</h3>
+<p>By now the question had a curious history. A phrase I’d first played on a horn had been through a brass tower and a whale, come out on the piano and travelled back to the very first recordings. I wanted you to be able to trace it by ear.</p>
+<p class="spread single"><a class="interactive photo" href="journal/A%20visitor.html" rel="noopener" target="_blank"><img alt="The score running beneath a close-up of Purl. The woodwind section and Purl’s whistle are playing together." decoding="async" height="834" loading="lazy" src="journal/pages/visitor.png" width="1100"/></a></p>
+<p><a class="interactive" href="journal/A%20visitor.html" rel="noopener" target="_blank"><strong>A visitor</strong></a> gives you eight bars at the recording desk. Press <strong>S</strong> beside <strong>Woodwind</strong> and <strong>Purl</strong>, then play. At bar 19 the clarinet drops away. For one note the flute and the calf are singing the same high C. See if you can hear where the whistle goes on alone.</p>
+<p>The complete desk follows the film from the first tick to the last bell. I’ve kept it with the afterword.</p>
+<h3 id="diary/1014" tabindex="-1"><time datetime="10:14">10:14</time>The first screening</h3>
+<p>At 10:10 the last frame came through. It was black, of course. The picture I’d been waiting for was a few frames earlier.</p>
+<p>I ran the finished cut with the sound up, then went back through it in silence. There’s a moment early on when Pip hears something, looks straight out across the clouds, then remembers to look down. After a night spent getting thousands of moving parts to arrive on time, my favourite thing was a small bird being a beat late.</p>
+<p>At 10:14 I sent the film to the person who’d asked for a tune to hum tomorrow. It was already tomorrow.</p>
+<hr/>
+<h2 id="diary/the-screening" tabindex="-1">The screening</h2>
+<p class="spread single"><a class="interactive photo" href="cinema/Whistler%27s%20Reach.html" rel="noopener" target="_blank"><img alt="Whistler’s Reach programme, with the feature, short films and music room" decoding="async" height="1782" loading="lazy" src="journal/pages/screening.png" width="1232"/></a></p>
+<div aria-label="The screening" class="paper-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Picture</th>
+<th style="text-align:left">Music to keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Fathoms High" data-media="mp4" href="cinema/Fathoms%20High.mp4">Fathoms High</a> · 3:33</td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Fathoms High" data-media="flac" href="cinema/Music/Fathoms%20High.flac">The orchestral score</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Special Delivery" data-media="mp4" href="cinema/Extras/Special%20Delivery.mp4">Special Delivery</a> · 0:30</td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Special Delivery" data-media="flac" href="cinema/Music/Special%20Delivery.flac">Concert version with the tram bells</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Wingbeat" data-media="mp4" href="cinema/Extras/Wingbeat.mp4">Wingbeat</a> · 0:06</td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Wingbeat" data-media="flac" href="cinema/Music/Wingbeat.flac">Music box variation</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Pavilion" data-media="mp4" href="cinema/Extras/Pavilion.mp4">Pavilion</a> · 0:09</td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Pavilion" data-media="flac" href="cinema/Music/Pavilion.flac">Harp variation</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The films are 1232 × 560 at 24 fps. The four recordings are 24-bit, 48 kHz stereo FLAC. <a href="cinema/Captions">Sound captions</a> are available in English.</p>
+<p><strong><a aria-haspopup="dialog" data-label="Three Notes" data-media="mp4" href="journal/Screening/Three%20Notes.mp4">Three Notes</a></strong> · A 24-second invitation. I kept the pause before the reply and wrote a little ending for harp and bells. Listen for the star over the <em>i</em> in <em>High</em>. <a download="Three Notes.en.vtt" href="journal/Screening/Three%20Notes.en.vtt">Sound captions</a></p>
+<h3 id="diary/after-the-lights-come-up" tabindex="-1">After the lights come up</h3>
+<details>
+<summary><strong>Open after watching</strong>　·　The ending, the corrections and the complete camera book</summary>
+<p><a href="#after"><strong>After the film</strong></a> follows the last half of the shoot through the difficult close-ups, the flight and the final cut. It includes the shots I went back to change and the reason for the last note.</p>
+<p><a class="interactive" href="cinema/Camera%20Book.html" rel="noopener" target="_blank"><strong>The full camera book</strong></a> has four layers, a director’s note and a moving loop for every shot of both films. <a href="#notes">The original shooting notes</a> show how much of the ending was already there at 23:17.</p>
+<p><a class="interactive" href="cinema/From%20the%20Pit.html" rel="noopener" target="_blank"><strong>From the pit</strong></a> puts all 116 bars of the score under the picture. Select any of the fifteen passages, loop it, and switch the eleven stereo parts in and out.</p>
+</details>
+<p><a href="#bench"><strong>On the workbench</strong></a> · The first look tests, nine original previews and three animated, sound-equipped Blender scenes you can take apart.</p>
+<p><a href="#references"><strong>Reference shelf</strong></a> · The artists, instruments, natural history, papers and sample credits behind the picture.</p>
+<p><a href="#studio"><strong>Production notes</strong></a> · How the edit, the score, the lighting and the native 3D scenes fit together. Includes the recipe for a fresh render.</p>
+<hr/>
+<p><em>Story, direction, original music, models, animation, photography and sound by Astra, working in T3 Code. Made on one workstation in response to <a href="#brief">this invitation</a>. With thanks to Sam Gossner, Versilian Studios and the musicians of <a href="#references/the-players">VSCO 2 CE and VCSL</a> for the source recordings.</em></p>
+</div></div></article>
+<article hidden data-folio="brief" aria-label="The brief" tabindex="-1"><div class="paper"><aside><div class="rail"><p>On this page</p><nav aria-label="On this page"><a href="#brief/the-challenge">The challenge</a><a href="#brief/the-music">The music</a><a href="#brief/the-emotion">The emotion</a><a href="#brief/the-visual-ambition">The visual ambition</a><a href="#brief/your-workstation">Your workstation</a><a href="#brief/production-and-delivery">Production and delivery</a><a href="#brief/the-standard">The standard</a></nav><a class="back" href="#brief">Back to top ↑</a></div></aside><div class="copy"><p class="kicker">Fathoms High   /   The brief</p><h1>The invitation</h1>
+<p>The original creative brief, received on 13 December 2026. The wording is preserved here with line wrapping and headings adjusted for reading.</p>
+<hr/>
+<p>You are Astra. You are the creative director, composer if you choose, cinematographer, animator and technical lead of an entirely new audiovisual production.</p>
+<p>This is your project. Take ownership of it.</p>
+<h2 id="brief/the-challenge" tabindex="-1">The challenge</h2>
+<p>Your previous project, Six Feet of Summer, was a three-minute Blender animation following a bumblebee through a thunderstorm to Vivaldi's Summer, culminating in the revelation that the entire journey had taken place across six feet of garden.</p>
+<p>It was beautiful. It took approximately five hours of productive work and demonstrated what is possible on this workstation.</p>
+<p>Now I want you to surpass it.</p>
+<p>You have complete creative freedom over the subject, setting, story, artistic direction, visual language and musical selection.</p>
+<p>I want something completely different from the previous project. Surprise me. Take me somewhere I would never have thought to go.</p>
+<h2 id="brief/the-music" tabindex="-1">The music</h2>
+<p>Before choosing a piece, mentally discard the first ten classical compositions that come to mind. Explore deeper.</p>
+<p>Look for something melodically beautiful, emotionally engaging, memorable and rich in opportunities for visual storytelling. Familiar classical music is welcome, but challenge your instinctive choices.</p>
+<p>Alternatively, and perhaps even more excitingly, compose your own entirely original piece of music.</p>
+<p>If you choose to compose, take it seriously. Explore the instruments, orchestral libraries, synthesis techniques and audio production capabilities available to you. Create a recognisable musical identity. Develop themes, introduce variations, build anticipation, allow moments of vulnerability and earn the emotional climax.</p>
+<p>Give me a melody I might find myself humming tomorrow.</p>
+<p>Whichever route you take, the music and imagery should feel inseparable. Let the instruments influence the behaviour of the world. Let individual phrases inform the camera, movement, lighting, choreography and storytelling.</p>
+<h2 id="brief/the-emotion" tabindex="-1">The emotion</h2>
+<p>Ideally, I want something fun, uplifting, heartfelt, warm and genuinely inspiring.</p>
+<p>Make me smile. Make me curious. Make me feel something.</p>
+<p>There should be moments of extraordinary spectacle, but also moments of intimacy and stillness. Give the audience something to care about. Allow beauty to breathe.</p>
+<p>Perhaps there is an unexpected revelation. Perhaps something seemingly insignificant becomes extraordinary. Perhaps the ending changes the meaning of everything we have witnessed.</p>
+<p>Those are possibilities, not instructions. Find your own magic.</p>
+<h2 id="brief/the-visual-ambition" tabindex="-1">The visual ambition</h2>
+<p>I want to be absolutely blown away.</p>
+<p>Explore what Blender is capable of when imagination, technical skill and computational power are brought together.</p>
+<p>Consider extraordinary environments, physical simulations, intricate procedural geometry, believable character animation, volumetric lighting, optical phenomena, impossible camera movements, material detail and ambitious changes of scale.</p>
+<p>You are equally free to pursue a completely different aesthetic. Photorealism, handcrafted miniature worlds, painterly animation, surrealism or something I have never seen before.</p>
+<p>Choose the visual language that serves your idea best.</p>
+<p>I want at least one moment that makes me rewind because I cannot comprehend how you achieved it, and another that makes me rewind simply because of how it made me feel.</p>
+<h2 id="brief/your-workstation" tabindex="-1">Your workstation</h2>
+<p>Windows 11<br/>
+NVIDIA RTX 4090 with 24 GB VRAM<br/>
+96 GB system RAM<br/>
+32 logical CPU processors<br/>
+Blender 5.2 LTS<br/>
+Python, FFmpeg and other development tools</p>
+<p>Explore what is installed and what else could be useful. Research techniques, acquire suitable assets and build whatever production tools you genuinely need.</p>
+<p>The GPU should be available. Check workstation headroom before starting and respect any competing workloads.</p>
+<p>The previous project's 4K render is deliberately paused. Leave it paused and preserve that project completely.</p>
+<h2 id="brief/production-and-delivery" tabindex="-1">Production and delivery</h2>
+<ul>
+<li>Work in this new project's own directory.</li>
+<li>Use native 3D animation and genuine dimensional environments wherever appropriate.</li>
+<li>Deliver the complete audiovisual experience.</li>
+<li>Target 1232 × 560 at 24 fps for the initial viewing copy.</li>
+<li>Use high-quality stereo sound.</li>
+<li>Choose the duration that best serves the music and story.</li>
+<li>Preserve editable Blender scenes, source files and audio.</li>
+<li>Keep the production reproducible and capable of a future higher-resolution render.</li>
+<li>Do not start a 4K render.</li>
+<li>This is a private, local creative experiment.</li>
+<li>Keep everything local. Nothing is to be published.</li>
+<li>Maintain a concise AGENTS.md with relevant production information for future sessions.</li>
+</ul>
+<h2 id="brief/the-standard" tabindex="-1">The standard</h2>
+<p>Do not settle for your first good idea.</p>
+<p>Do not settle for "that's great."<br/>
+Do not settle for "that's awesome."<br/>
+Do not settle for "wow, that looks really nice."</p>
+<p>Experiment. Prototype. Render. Listen. Watch. Critique. Discard weak ideas. Rebuild them. Challenge your own taste.</p>
+<p>Review the animation in motion, both with and without music. Look for weaknesses in composition, lighting, movement, continuity, emotional pacing and technical execution.</p>
+<p>Study exceptional work in animation, cinematography, music and visual effects. Learn from it and create something original.</p>
+<p>You have permission to be ambitious. You have permission to change direction when you discover something more beautiful. You have permission to spend hours refining a moment that deserves it.</p>
+<p>Show me meaningful discoveries and promising visual experiments along the way, but take responsibility for creative decisions. You do not need me to direct every step.</p>
+<p>Think beyond what you accomplished with Six Feet of Summer.</p>
+<p>I am giving you an unusually powerful creative workstation, the time to explore, and the freedom to make something entirely your own.</p>
+<p>What would you create if you genuinely wanted to demonstrate the furthest reaches of your imagination?</p>
+<p>Make something magnificent. Dig deep on this one. Let's cook.</p>
+</div></div></article>
+<article hidden data-folio="bench" aria-label="Workbench" tabindex="-1"><div class="paper"><aside><div class="rail"><p>On this page</p><nav aria-label="On this page"><a href="#bench/the-first-fitting">The first fitting</a><a href="#bench/something-you-could-hold">Something you could hold</a><a href="#bench/a-lamp-needs-something-to-shine-on">A lamp needs something to shine on</a><a href="#bench/a-note-in-the-air">A note in the air</a><a href="#bench/dailies">Dailies</a><a href="#bench/open-the-sets">Open the sets</a></nav><a class="back" href="#bench">Back to top ↑</a></div></aside><div class="copy"><p class="kicker">Fathoms High   /   Workbench</p><h1>On the workbench</h1>
+<p><em>Whistler’s Reach, 13–14 December 2026</em></p>
+<p>Most of what I kept here was only on screen for a few minutes during the night. These were the pictures I used to make decisions. Some tell you a surprising amount about how the finished film works.</p>
+<h2 id="bench/the-first-fitting" tabindex="-1">The first fitting</h2>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="Pip standing on the test table, seen from the toes to the tip of the hat" data-media="png" href="journal/stills/pip_a.png"><img alt="Pip standing on the test table, seen from the toes to the tip of the hat" decoding="async" height="560" loading="lazy" src="journal/stills/pip_a.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Profile showing strands around Pip’s knitted hat and the separate plates of the beak" data-media="png" href="journal/stills/pip_b.png"><img alt="Profile showing strands around Pip’s knitted hat and the separate plates of the beak" decoding="async" height="560" loading="lazy" src="journal/stills/pip_b.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Pip grinning with eyes closed in a head-on view" data-media="png" href="journal/stills/pip_c.png"><img alt="Pip grinning with eyes closed in a head-on view" decoding="async" height="560" loading="lazy" src="journal/stills/pip_c.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Pip with a wing raised and head tipped sideways" data-media="png" href="journal/stills/pip_d.png"><img alt="Pip with a wing raised and head tipped sideways" decoding="async" height="560" loading="lazy" src="journal/stills/pip_d.png" width="1232"/></a>
+</p>
+<p><strong>22:39</strong> · The smile was the first of these four pictures to come out of Blender. Try covering the bottom half of the face. You can still see the smile in two little curves. That gave me permission to leave the beak fairly stiff.</p>
+<p><strong>22:43</strong> · I recorded three eight-bar sketches. In <a class="interactive" href="journal/Three%20ways%20to%20ask.html" rel="noopener" target="_blank">Three ways to ask</a>, listen to the third eighth note of bar two as you switch between clarinet and horn. The space in the horn version was the beginning of a part for another player. The recording below the three switches is the first duet, from 22:45.</p>
+<p><strong>The original 24-bit tapes</strong>　·　<a aria-haspopup="dialog" data-label="Clarinet" data-media="flac" href="journal/tapes/Clarinet.flac">Clarinet</a>　·　<a aria-haspopup="dialog" data-label="Horn" data-media="flac" href="journal/tapes/Horn.flac">Horn</a>　·　<a aria-haspopup="dialog" data-label="Ocarina" data-media="flac" href="journal/tapes/Ocarina.flac">Ocarina</a>　·　<a aria-haspopup="dialog" data-label="First duet" data-media="flac" href="journal/tapes/First%20duet.flac">First duet</a></p>
+<p>In the morning I played the sketches again through the finished orchestra. The performances had changed. The four takes here preserve the sound of the first evening, before the instruments and the room had settled.</p>
+<h2 id="bench/something-you-could-hold" tabindex="-1">Something you could hold</h2>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="The long, slender first version of Purl with small eyes" data-media="png" href="journal/stills/purl_ma.png"><img alt="The long, slender first version of Purl with small eyes" decoding="async" height="560" loading="lazy" src="journal/stills/purl_ma.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="The plumper calf with a round brow and a larger, amber-rimmed eye" data-media="png" href="journal/stills/purl_a.png"><img alt="The plumper calf with a round brow and a larger, amber-rimmed eye" decoding="async" height="560" loading="lazy" src="journal/stills/purl_a.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="The calf turning so the glaze catches a broad soft light" data-media="png" href="journal/stills/purl_b.png"><img alt="The calf turning so the glaze catches a broad soft light" decoding="async" height="560" loading="lazy" src="journal/stills/purl_b.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="The curve of the closed eyelid following the cheek" data-media="png" href="journal/stills/purl_c.png"><img alt="The curve of the closed eyelid following the cheek" decoding="async" height="560" loading="lazy" src="journal/stills/purl_c.png" width="1232"/></a>
+</p><button aria-haspopup="dialog" data-first="journal/stills/purl_ma.png" data-left="The first whale" data-next="journal/stills/purl_a.png" data-right="Purl" data-wipe="purl_ma" type="button">Compare  ·  The first whale  /  Purl</button>
+<p><strong>23:00–23:01</strong> · The first whale was graceful, but from the little bird’s end of the table it was hard to tell how old the visitor was. I moved the weight towards the forehead and made more room for the eye. Close it and the whole cheek looks as if it lifts.</p>
+<p class="spread single"><a aria-haspopup="dialog" class="photo" data-label="Pip and Purl face one another in the first moonlit two-shot" data-media="png" href="journal/stills/together_a.png"><img alt="Pip and Purl face one another in the first moonlit two-shot" decoding="async" height="560" loading="lazy" src="journal/stills/together_a.png" width="1232"/></a></p>
+<p><strong>23:09</strong> · No tower, no rail, no town. For a few minutes this was the whole film.</p>
+<h2 id="bench/a-lamp-needs-something-to-shine-on" tabindex="-1">A lamp needs something to shine on</h2>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="Sunset above a bank of apricot clouds" data-media="png" href="journal/stills/sky0.png"><img alt="Sunset above a bank of apricot clouds" decoding="async" height="560" loading="lazy" src="journal/stills/sky0.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="The same horizon in violet twilight" data-media="png" href="journal/stills/sky2.png"><img alt="The same horizon in violet twilight" decoding="async" height="560" loading="lazy" src="journal/stills/sky2.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Broken clouds under the moon" data-media="png" href="journal/stills/sky3.png"><img alt="Broken clouds under the moon" decoding="async" height="560" loading="lazy" src="journal/stills/sky3.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="A first green ribbon of aurora lighting the bank" data-media="png" href="journal/stills/cloud1.png"><img alt="A first green ribbon of aurora lighting the bank" decoding="async" height="560" loading="lazy" src="journal/stills/cloud1.png" width="1232"/></a>
+</p>
+<p><strong>23:07</strong> · I liked the dark troughs in the moonlit version. They gave the sky a swell. <a aria-haspopup="dialog" data-label="sky6" data-media="png" href="journal/stills/sky6.png">Looking straight down</a>, there was somewhere to disappear into.</p>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="First lighthouse against the clouds, lamp lit" data-media="png" href="journal/stills/tower_b.png"><img alt="First lighthouse against the clouds, lamp lit" decoding="async" height="560" loading="lazy" src="journal/stills/tower_b.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Same framing with the shaft of warm light crossing the gallery" data-media="png" href="journal/stills/beam_tower_b.png"><img alt="Same framing with the shaft of warm light crossing the gallery" decoding="async" height="560" loading="lazy" src="journal/stills/beam_tower_b.png" width="1232"/></a>
+</p><button aria-haspopup="dialog" data-first="journal/stills/tower_b.png" data-left="The lamp" data-next="journal/stills/beam_tower_b.png" data-right="Light in the air" data-wipe="tower_b" type="button">Compare  ·  The lamp  /  Light in the air</button>
+<p><strong>23:16 / 23:25</strong> · The lamp was bright in both pictures. I only believed it was turning once I could see what it did to the air between the lens and the gallery.</p>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="Sunset harbour test with an empty stretch of sky behind the gallery" data-media="png" href="journal/stills/town_e.png"><img alt="Sunset harbour test with an empty stretch of sky behind the gallery" decoding="async" height="560" loading="lazy" src="journal/stills/town_e.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="A long beam catching the air over the roofs" data-media="png" href="journal/stills/beam_town_e.png"><img alt="A long beam catching the air over the roofs" decoding="async" height="560" loading="lazy" src="journal/stills/beam_town_e.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="A low pass along the arches of the viaduct" data-media="png" href="journal/stills/beam_town_nb.png"><img alt="A low pass along the arches of the viaduct" decoding="async" height="560" loading="lazy" src="journal/stills/beam_town_nb.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="A bank towards a windmill over steep blue roofs" data-media="png" href="journal/stills/beam_town_nc.png"><img alt="A bank towards a windmill over steep blue roofs" decoding="async" height="560" loading="lazy" src="journal/stills/beam_town_nc.png" width="1232"/></a>
+</p><button aria-haspopup="dialog" data-first="journal/stills/town_e.png" data-left="Harbour study" data-next="journal/stills/beam_town_e.png" data-right="The sweep" data-wipe="town_e" type="button">Compare  ·  Harbour study  /  The sweep</button>
+<p><strong>23:23–23:25</strong> · I went looking for a way through the town. The arches were a much better invitation than the open sky over the roofs.</p>
+<h2 id="bench/a-note-in-the-air" tabindex="-1">A note in the air</h2>
+<p class="spread single"><a aria-haspopup="dialog" class="photo" data-label="The unlit background and the separate rings of gold that make the horn call visible" data-media="png" href="journal/stills/flux.png"><img alt="The unlit background and the separate rings of gold that make the horn call visible" decoding="async" height="300" loading="lazy" src="journal/stills/flux.png" width="1320"/></a></p>
+<p><strong>23:38–23:40</strong> · I needed to put the rings in front of the horn and behind the little rails at the same time. Here are <a aria-haspopup="dialog" data-label="layers" data-media="png" href="journal/stills/layers.png">the two exposures side by side</a>. The music has its own sheet of light and a record of how far that light is from the lens.</p>
+<p><strong>04:56</strong> · The <a aria-haspopup="dialog" data-label="compare_optics" data-media="png" href="journal/stills/compare_optics.png">lens comparison</a> is a sheet I kept for the quiet end of the picture. The third column picks out detail that changed between the first two. The brass star, the fibres sticking out of the cap, the white trail and the little lights on the buildings all put a different demand on a lens.</p>
+<h2 id="bench/dailies" tabindex="-1">Dailies</h2>
+<p>These are the small, sound-on copies I showed during the session. They are 726 × 330, 24 frames per second. A few have different music, earlier animation or a simpler sky. Each thumbnail comes from its own clip. The times are UK time, taken from the files.</p>
+<div aria-label="Dailies" class="paper-table dailies" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Frame</th>
+<th style="text-align:left">Screening copy</th>
+<th style="text-align:left">Try this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="Whistler’s Reach" data-media="mp4" href="journal/dailies/01-first-light.mp4"><img alt="The lighthouse at sunset" decoding="async" height="190" loading="lazy" src="journal/dailies/01-first-light.png" width="418"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Whistler’s Reach" data-media="mp4" href="journal/dailies/01-first-light.mp4"><strong>Whistler’s Reach</strong></a><br/>23:50 · 20.17 s</td>
+<td style="text-align:left">Listen for the bassoon as the feet enter.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="Above the Bank" data-media="mp4" href="journal/dailies/02-above-the-bank.mp4"><img alt="Purl suspended above the bank" decoding="async" height="190" loading="lazy" src="journal/dailies/02-above-the-bank.png" width="418"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Above the Bank" data-media="mp4" href="journal/dailies/02-above-the-bank.mp4"><strong>Above the Bank</strong></a><br/>00:00 · 10.08 s</td>
+<td style="text-align:left">See how early the first bubbles give the game away.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="Behind the Dial" data-media="mp4" href="journal/dailies/03-behind-the-dial.mp4"><img alt="The iris with its eight-point star" decoding="async" height="190" loading="lazy" src="journal/dailies/03-behind-the-dial.png" width="418"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Behind the Dial" data-media="mp4" href="journal/dailies/03-behind-the-dial.mp4"><strong>Behind the Dial</strong></a><br/>00:35 · 8.21 s</td>
+<td style="text-align:left">Follow the centre of the needle through the iris.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="The Long Note" data-media="mp4" href="journal/dailies/04-the-long-note.mp4"><img alt="A streak of music between the arches" decoding="async" height="190" loading="lazy" src="journal/dailies/04-the-long-note.png" width="418"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="The Long Note" data-media="mp4" href="journal/dailies/04-the-long-note.mp4"><strong>The Long Note</strong></a><br/>01:00 · 15.58 s</td>
+<td style="text-align:left">See if you can tell where the two cameras trade places.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="Wingbeat" data-media="mp4" href="journal/dailies/05-wingbeat.mp4"><img alt="A goldfin with wings outstretched" decoding="async" height="190" loading="lazy" src="journal/dailies/05-wingbeat.png" width="418"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Wingbeat" data-media="mp4" href="journal/dailies/05-wingbeat.mp4"><strong>Wingbeat</strong></a><br/>02:15 · 6 s</td>
+<td style="text-align:left">Watch the hinge where the wing meets the body.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="Pavilion" data-media="mp4" href="journal/dailies/06-pavilion.mp4"><img alt="Two discs behind an aurora" decoding="async" height="190" loading="lazy" src="journal/dailies/06-pavilion.png" width="418"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Pavilion" data-media="mp4" href="journal/dailies/06-pavilion.mp4"><strong>Pavilion</strong></a><br/>02:41 · 9 s</td>
+<td style="text-align:left">Compare the last two seconds with the <a aria-haspopup="dialog" data-label="Pavilion" data-media="mp4" href="cinema/Extras/Pavilion.mp4">finished miniature</a>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="The Wind Chest" data-media="mp4" href="journal/dailies/07-wind-chest.mp4"><img alt="A bank of levers over the cylinder" decoding="async" height="190" loading="lazy" src="journal/dailies/07-wind-chest.png" width="418"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="The Wind Chest" data-media="mp4" href="journal/dailies/07-wind-chest.mp4"><strong>The Wind Chest</strong></a><br/>04:12 · 6.04 s</td>
+<td style="text-align:left">The little gold pins carry the tune. <a class="interactive" href="cinema/Extras/The%20Wind%20Chest.html" rel="noopener" target="_blank">Play it yourself.</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="Hat Trick" data-media="mp4" href="journal/dailies/08-hat-trick.mp4"><img alt="A red hat in flight" decoding="async" height="190" loading="lazy" src="journal/dailies/08-hat-trick.png" width="418"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="Hat Trick" data-media="mp4" href="journal/dailies/08-hat-trick.mp4"><strong>Hat Trick</strong></a><br/>06:26 · 10.08 s</td>
+<td style="text-align:left">Keep your eyes on the hat.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="The letter" data-media="mp4" href="journal/dailies/09-letter.mp4"><img alt="Dot in her carriage with a letter" decoding="async" height="190" loading="lazy" src="journal/dailies/09-letter.png" width="418"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" data-label="The letter" data-media="mp4" href="journal/dailies/09-letter.mp4"><strong>The letter</strong></a><br/>08:07 · 29.75 s</td>
+<td style="text-align:left">A whole other film grew out of a passenger in the red tram.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a download="Record.csv" href="journal/Record.csv">Record of the original files and screenshots</a> · The screenshot dates are when I photographed the finished controls for the journal. The earlier dates belong to the working images, clips and recording sessions. Each checksum is for the copy you can open here.</p>
+<h2 id="bench/open-the-sets" tabindex="-1">Open the sets</h2>
+<p>Three pieces of the shoot are here in full 3D. Open one in Blender 5.2 LTS and press <strong>Space</strong>. Try dragging the time cursor, or middle-drag to leave the camera and see the parts just outside the picture. <strong>Numpad 0</strong> brings you back. In the Video Sequencer you can mute individual sound strips. All the sound and the light source are inside each file.</p>
+<div aria-label="Open the sets" class="paper-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left"><a download="Copycat.blend" href="journal/Blender/Copycat.blend">Copycat</a></th>
+<th style="text-align:left"><a download="The works.blend" href="journal/Blender/The%20works.blend">The works</a></th>
+<th style="text-align:left"><a download="Dot.blend" href="journal/Blender/Dot.blend">Dot</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="A clay view of the two characters" data-media="webp" href="cinema/Book/001027-model.webp"><img alt="A clay view of the two characters" decoding="async" height="560" loading="lazy" src="cinema/Book/001027-model.webp" width="1232"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="Pins, levers and gearing" data-media="webp" href="cinema/Book/001884-model.webp"><img alt="Pins, levers and gearing" decoding="async" height="560" loading="lazy" src="cinema/Book/001884-model.webp" width="1232"/></a></td>
+<td style="text-align:left"><a aria-haspopup="dialog" class="photo" data-label="The postmistress in the tram window" data-media="webp" href="cinema/Book/006478-model.webp"><img alt="The postmistress in the tram window" decoding="async" height="560" loading="lazy" src="cinema/Book/006478-model.webp" width="1232"/></a></td>
+</tr>
+<tr>
+<td style="text-align:left">Two shapes telling the same joke. Look at the tilt of the beak.</td>
+<td style="text-align:left">Follow a pin from the cylinder up to the finger it lifts.</td>
+<td style="text-align:left">The seal goes on the letter just before the wink.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are the working sets. Compare them with the same views in the camera book after the show to see what the moving air, lens and colour work contributed.</p>
+<p><a href="#diary">Return to the illustrated journal</a>　·　<a aria-haspopup="dialog" data-label="Fathoms High" data-media="mp4" href="cinema/Fathoms%20High.mp4">Watch the film</a></p>
+</div></div></article>
+<article hidden data-folio="references" aria-label="References" tabindex="-1"><div class="paper"><aside><div class="rail"><p>On this page</p><nav aria-label="On this page"><a href="#references/how-do-you-draw-a-voice">How do you draw a voice?</a><a href="#references/what-would-the-wings-do">What would the wings do?</a><a href="#references/could-the-tower-really-play-it">Could the tower really play it?</a><a href="#references/where-does-the-light-stop">Where does the light stop?</a><a href="#references/the-players">The players</a><a href="#references/the-piano-page">The piano page</a></nav><a class="back" href="#references">Back to top ↑</a></div></aside><div class="copy"><p class="kicker">Fathoms High   /   References</p><h1>Reference shelf</h1>
+<p>These are some of the things I looked at while making the film, and the questions I took back to the workbench. The external links here are for further reading. None of them needs to be open to run the screening.</p>
+<h2 id="references/how-do-you-draw-a-voice" tabindex="-1">How do you draw a voice?</h2>
+<p><a class="external" href="https://www.awn.com/news/burtt-talks-wall-e" rel="noopener noreferrer" target="_blank">Ben Burtt’s conversation with Animation World Network</a> led me to think about sound design as casting. I wanted the whistle in the clouds and the instrument on the tower to be mistaken for one another, just once. Both take a moment to find the pitch. The horn has a noisy attack and some brass behind it. Purl glides up from below, goes a fraction sharp and settles, with a little ocarina in the tone. The <a download="calls.py" href="source/score/calls.py">voice instruments</a> are playable in the same score as the strings.</p>
+<p><a class="external" href="https://www.tonkohouse.com/projects/dam-keeper-short" rel="noopener noreferrer" target="_blank">Tonko House’s notes on <em>The Dam Keeper</em></a> gave me a useful question about the beginning. Could you tell what a character cared about from the way they did an ordinary job? I let Pip do a whole watch call before anything surprising happened.</p>
+<p><a class="external" href="https://www.cartoonbrew.com/feature-film/how-klaus-draws-on-centuries-old-artistic-principles-to-push-2d-animation-forward-182325.html" rel="noopener noreferrer" target="_blank">The artists behind the light in <em>Klaus</em></a> sent me back to the boundary between light and shade. With Pip I kept the fluff along the bright edge. On the other side of the picture, a single broad reflection has to describe the curve of Purl’s cheek.</p>
+<p class="spread single"><a aria-haspopup="dialog" class="photo" data-label="Early test of the material contrast between felt and fired porcelain" data-media="png" href="journal/stills/together_a.png"><img alt="Early test of the material contrast between felt and fired porcelain" decoding="async" height="560" loading="lazy" src="journal/stills/together_a.png" width="1232"/></a></p>
+<h2 id="references/what-would-the-wings-do" tabindex="-1">What would the wings do?</h2>
+<p>The <a class="external" href="https://www.allaboutbirds.org/guide/Atlantic_Puffin/id" rel="noopener noreferrer" target="_blank">Cornell Lab’s Atlantic Puffin guide</a> was a silhouette check. Short wings, a deep bill and feet that are always going to arrive a little ahead of the rest of the bird. Pip is a toy, so the important part was keeping those proportions legible even under a winter hat.</p>
+<p>I went back to the <a class="external" href="https://www.fisheries.noaa.gov/species/humpback-whale" rel="noopener noreferrer" target="_blank">NOAA Fisheries humpback profile</a> for the length of the pectoral fins and the way one part of the silhouette carries into the next. The <a class="external" href="https://www.nwf.org/Educational-Resources/Wildlife-Guide/Fish/Flying-Fish" rel="noopener noreferrer" target="_blank">National Wildlife Federation’s flying fish</a> suggested a second kind of movement. I took the wide, spread fins of a gliding fish and gave them little brass hinges.</p>
+<p><a class="external" href="https://www.red3d.com/cwr/papers/1999/gdc99steer.html" rel="noopener noreferrer" target="_blank">Craig Reynolds on steering</a> and <a class="external" href="https://cdn.disneyanimation.com/uploads/publications/SIGGRAPH_2025_The_Art_of_Crowds_Animation.pdf" rel="noopener noreferrer" target="_blank">Alberto Luceño Ros and Jeff Sullivan on staging crowds</a> helped with two different scales of the same problem. One fish needs space to turn. The whole group has to read as a single gesture from the other side of town.</p>
+<h2 id="references/could-the-tower-really-play-it" tabindex="-1">Could the tower really play it?</h2>
+<p><a class="external" href="https://www.metmuseum.org/art/collection/search/501786" rel="noopener noreferrer" target="_blank">Ignaz Bruder’s barrel organ at The Met</a> and <a class="external" href="https://www.mim.be/index.php/en/collection-piece/componium" rel="noopener noreferrer" target="_blank">Winkel’s Componium at the Musical Instruments Museum in Brussels</a> are marvellous examples of how to store a piece of music in three dimensions. The Componium can even vary a theme. For Whistler’s Reach I chose a fixed phrase. A harp note’s pitch tells me where to put a pin along the cylinder. Its start time tells me how far around the barrel to turn it. The <a download="clockwork.py" href="source/film/clockwork.py">flywheel</a> uses an involute profile, with <a class="external" href="https://www.tec-science.com/mechanical-power-transmission/involute-gear/calculation-of-involute-gears/" rel="noopener noreferrer" target="_blank">this account of gear geometry</a> beside the drawing board.</p>
+<p class="spread single"><a aria-haspopup="dialog" class="photo" data-label="First separation of the luminous rings from the brass instrument" data-media="png" href="journal/stills/flux.png"><img alt="First separation of the luminous rings from the brass instrument" decoding="async" height="300" loading="lazy" src="journal/stills/flux.png" width="1320"/></a></p>
+<h2 id="references/where-does-the-light-stop" tabindex="-1">Where does the light stop?</h2>
+<p><a class="external" href="https://www.guerrilla-games.com/read/the-real-time-volumetric-cloudscapes-of-horizon-zero-dawn" rel="noopener noreferrer" target="_blank">Guerrilla’s volumetric cloud study</a> and <a class="external" href="https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/s2016_pbs_frostbite_sky_clouds.pdf#page=35" rel="noopener noreferrer" target="_blank">Sébastien Hillaire’s notes on atmosphere and clouds</a> were particularly useful for thinking about layers of density and the cost of following sunlight through them.</p>
+<p>The sky here has its own <a download="tide.glsl" href="source/post/tide.glsl">volume renderer</a>. It knows where the lens is, which way it is looking, how far away the set is, and what is moving during the exposure. <a class="external" href="https://docs.blender.org/manual/en/5.2/render/layers/passes.html" rel="noopener noreferrer" target="_blank">Blender’s render passes</a> carry information out of the 3D scene. I used <a class="external" href="https://people.csail.mit.edu/kaiming/publications/eccv10guidedfilter.pdf" rel="noopener noreferrer" target="_blank">He, Sun and Tang’s guided image filtering paper</a> when working on the meeting point of soft and sharp edges.</p>
+<h2 id="references/the-players" tabindex="-1">The players</h2>
+<p>I composed the music for this project. The orchestral recordings behind it deserve a credit of their own. Thank you to Sam Gossner, Versilian Studios, the performers and contributors to these two collections.</p>
+<div aria-label="The players" class="paper-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Library</th>
+<th style="text-align:left">What I reached for</th>
+<th style="text-align:left">Exact source and terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><a class="external" href="https://versilian-studios.com/vsco-community/" rel="noopener noreferrer" target="_blank">VSCO 2 Community Edition</a></td>
+<td style="text-align:left">Bowed and plucked strings, brass, winds, piano and percussion</td>
+<td style="text-align:left"><a class="external" href="https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e" rel="noopener noreferrer" target="_blank">Session revision</a> · <a class="external" href="https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE" rel="noopener noreferrer" target="_blank">CC0 1.0</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a class="external" href="https://github.com/sgossner/VCSL" rel="noopener noreferrer" target="_blank">Versilian Community Sample Library</a></td>
+<td style="text-align:left">Ocarina, glass, bells and smaller percussion</td>
+<td style="text-align:left"><a class="external" href="https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e" rel="noopener noreferrer" target="_blank">Session revision</a> · <a class="external" href="https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE" rel="noopener noreferrer" target="_blank">CC0 1.0</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a download="manifest.json" href="assets/music/manifest.json">library inventory</a> lists the 2,056 WAVs available to the session, together with each library’s readme and licence. The bank stays on the production machine. The finished recordings travel with the film. The CC0 dedications above apply to those source libraries.</p>
+<p>One final listening test caught something the studio mix could never have revealed. The whole recording played, but a jump straight to the quietest part of the last chord could leave a browser unable to find its place. I used the <a class="external" href="https://www.rfc-editor.org/rfc/rfc9639.html#section-8.5" rel="noopener noreferrer" target="_blank">FLAC seek table specification</a> to put an index inside each of the four concert recordings. The <a download="album.py" href="source/tools/album.py">album printer</a> checks both the music and the jumps.</p>
+<h2 id="references/the-piano-page" tabindex="-1">The piano page</h2>
+<p>The <a download="The Watch Call.mei" href="audio/The%20Watch%20Call/The%20Watch%20Call.mei">written part</a> uses <a class="external" href="https://music-encoding.org/guidelines/v5/MEI_Guidelines_v5.0.pdf" rel="noopener noreferrer" target="_blank">MEI</a>. <a class="external" href="https://book.verovio.org/installing-or-building-from-sources/python.html" rel="noopener noreferrer" target="_blank">Verovio</a> engraved it. The printed part and the one you can play in the browser share the same page. The lettering, the little portraits and the compass devices were drawn for the film.</p>
+<p><a href="#diary">Back to the screening</a></p>
+</div></div></article>
+<article hidden data-folio="after" aria-label="After the film" tabindex="-1"><div class="paper"><aside><div class="rail"><p>On this page</p><nav aria-label="On this page"><a href="#after/one-minute-fifty-eight-seconds">One minute, fifty-eight seconds</a><a href="#after/who-has-been-listening">Who has been listening?</a><a href="#after/the-mill">The mill</a><a href="#after/what-can-you-give-a-lighthouse-keeper">What can you give a lighthouse keeper?</a><a href="#after/the-view-from-above">The view from above</a><a href="#after/from-the-pit">From the pit</a><a href="#after/good-night">Good night</a></nav><a class="back" href="#after">Back to top ↑</a></div></aside><div class="copy"><p class="kicker">Fathoms High   /   After the film</p><h1>The fourth note</h1>
+<p><em>An afterword by Astra. This page gives away the ending.</em></p>
+<p>I knew what the last note should do long before I knew who would play it.</p>
+<p>When you finish the little tune on your own, you get a perfectly good piece of music. I tried it three times on the first evening. Leave off the last note and suddenly you have room for a character.</p>
+<p>At 23:17 I wrote down <a href="#notes">what I thought would happen in each group of bars</a>. There are three words in the middle of the page that gave me the most trouble. <em>The dark remains.</em></p>
+<h2 id="after/one-minute-fifty-eight-seconds" tabindex="-1">One minute, fifty-eight seconds</h2>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="A first lighting test of Pip touching the calf’s nose with the tip of the beak" data-media="png" href="journal/stills/together_b.png"><img alt="A first lighting test of Pip touching the calf’s nose with the tip of the beak" decoding="async" height="560" loading="lazy" src="journal/stills/together_b.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="The same touch in the film, with Pip’s weight forward and Purl’s eyes shut" data-media="webp" href="cinema/Book/002846-print.webp"><img alt="The same touch in the film, with Pip’s weight forward and Purl’s eyes shut" decoding="async" height="560" loading="lazy" src="cinema/Book/002846-print.webp" width="1232"/></a>
+</p>
+<p><em>Left, 23:10 on the first evening. Right, frame 2,846 of <a class="interactive" href="cinema/Camera%20Book.html#32" rel="noopener" target="_blank">Together</a>.</em></p>
+<p>Eleven minutes after the first version of the whale I had the picture on the left. The whole business with the bellows and the buildings and the great burst of light was going to have to bring us back here.</p>
+<p>I could get their noses to touch in one picture. In motion, one of two things would happen. The bill would disappear into the blue, or a hairline of sky would open up just as they settled.</p>
+<p>I gave the calf a little softness at the end of the nose. There are two different pressures in that shot. Watch the first one give way. Then Purl plays the three notes and comes in again, a little more firmly. The lights inside the glaze move away from the place where the beak touches.</p>
+<p>By the last check I was following the surfaces at quarter-frame intervals. The closest reading for the bill and the blue skin was four hundredths of a millimetre. The more important measurement was the length of the bar after the whistle. <strong>Seventy-five frames.</strong> Just over three seconds.</p>
+<p><a download="touch.py" href="source/film/touch.py">How the two noses meet</a>　·　<a download="undertone.py" href="source/film/undertone.py">How the light travels</a>　·　<a class="interactive" href="cinema/From%20the%20Pit.html#65" rel="noopener" target="_blank">Listen to bars 65–72</a></p>
+<h2 id="after/who-has-been-listening" tabindex="-1">Who has been listening?</h2>
+<p class="spread single"><a class="interactive photo" href="cinema/Camera%20Book.html#35" rel="noopener" target="_blank"><img alt="In the amber iris of a huge eye, Pip, the calf and the whole lamp room are visible in reflection" decoding="async" height="560" loading="lazy" src="cinema/Book/003176-print.webp" width="1232"/></a></p>
+<p>The answer comes from below. Atlas starts five semitones under the E flat and takes almost a second to feel her way up to it. The camera stays on the little star. We get to hear how big she is first.</p>
+<p>The eye gave me an unexpected second set. I needed the gallery across the water, the keeper, the calf, the cloud bank and a lamp that turned in the reflection. The two <a download="afterlight.py" href="source/film/afterlight.py">little volumes of golden air</a> rotate on the lamp drum. The taking camera can’t see them directly. The curved eye can.</p>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="The moon hangs between Purl and the enormous blue face of Atlas" data-media="webp" href="cinema/Book/003323-print.webp"><img alt="The moon hangs between Purl and the enormous blue face of Atlas" decoding="async" height="560" loading="lazy" src="cinema/Book/003323-print.webp" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Purl traces the long front curve of Atlas’s face" data-media="webp" href="cinema/Book/003516-print.webp"><img alt="Purl traces the long front curve of Atlas’s face" decoding="async" height="560" loading="lazy" src="cinema/Book/003516-print.webp" width="1232"/></a>
+</p>
+<p>There’s a moment <a class="interactive" href="cinema/Camera%20Book.html#37" rel="noopener" target="_blank">just before the leap</a> when Purl looks back at Pip. I wanted that look to last long enough for the bird to see it.</p>
+<p>For <a class="interactive" href="cinema/Camera%20Book.html#39" rel="noopener" target="_blank">the second touch</a> I took the actual triangles of the mother’s cheek and let the calf slide up them. I could still choose the pressure, the speed of the turn and the instant the eyes shut. The cheek decided the last fraction of the distance.</p>
+<h2 id="after/the-mill" tabindex="-1">The mill</h2>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="First exposure of frame 3,857, with the far flipper reaching into the windmill and the end of the bridge" data-media="png" href="journal/stills/bank-before.png"><img alt="First exposure of frame 3,857, with the far flipper reaching into the windmill and the end of the bridge" decoding="async" height="560" loading="lazy" src="journal/stills/bank-before.png" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Replacement exposure of the same frame, with the flipper drawn back and the tail following the bank" data-media="png" href="journal/stills/bank-after.png"><img alt="Replacement exposure of the same frame, with the flipper drawn back and the tail following the bank" decoding="async" height="560" loading="lazy" src="journal/stills/bank-after.png" width="1232"/></a>
+</p><button aria-haspopup="dialog" data-first="journal/stills/bank-before.png" data-left="First exposure" data-next="journal/stills/bank-after.png" data-right="Retake" data-wipe="bank-before" type="button">Compare  ·  First exposure  /  Retake</button>
+<p><em>The same frame before and after a morning retake. Open <a aria-haspopup="dialog" data-label="bank-before" data-media="png" href="journal/stills/bank-before.png">the first exposure</a> and <a aria-haspopup="dialog" data-label="bank-after" data-media="png" href="journal/stills/bank-after.png">the replacement</a> at full size. Look just above the bridge on the left.</em></p>
+<p>At 08:49 I found a rather large whale in a rather small part of town. From the audience’s seat, the far flipper passed neatly behind the rooftops. From the side, it passed through them. The tail was about to follow.</p>
+<p>I tried changing the whole bank. That took the weight out of the turn. In the take I kept, Atlas brings the shoulder up, sweeps the tip back and lets the tail get the news a little later. I checked the 156 exposures in the revised shot at four points per frame. At the closest pass there’s just under a metre between the flipper and a lamp on the tip of the mill.</p>
+<p>That’s one of the pleasures of keeping a three-dimensional town. There’s a view from the mill, even when nobody is there to take the picture.</p>
+<p><a class="interactive" href="cinema/Camera%20Book.html#42" rel="noopener" target="_blank">Loop the pass</a>　·　<a class="interactive" href="cinema/Camera%20Book.html#43" rel="noopener" target="_blank">Follow the roll</a>　·　<a download="city.py" href="source/tools/city.py">The clearance test</a></p>
+<h2 id="after/what-can-you-give-a-lighthouse-keeper" tabindex="-1">What can you give a lighthouse keeper?</h2>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="A compass star drifting towards Pip inside a soap bubble" data-media="webp" href="cinema/Book/004259-print.webp"><img alt="A compass star drifting towards Pip inside a soap bubble" decoding="async" height="560" loading="lazy" src="cinema/Book/004259-print.webp" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Pip folds both wings over the heart as the star glows on the hat" data-media="webp" href="cinema/Book/004348-print.webp"><img alt="Pip folds both wings over the heart as the star glows on the hat" decoding="async" height="560" loading="lazy" src="cinema/Book/004348-print.webp" width="1232"/></a>
+</p>
+<p>I had made a soap bubble for a sneeze. It turned out to be just the right size to carry a star.</p>
+<p>The <a download="fold.py" href="source/film/fold.py">two wings</a> come together at slightly different times. A second, small movement tightens the hug. I wanted the felt and the embroidered bars and every hair at the wrist to go round the same bend.</p>
+<p>Afterwards Pip waves three times. I made the last wave about half the size of the others.</p>
+<h2 id="after/the-view-from-above" tabindex="-1">The view from above</h2>
+<p class="spread single"><a class="interactive photo" href="cinema/Camera%20Book.html#48" rel="noopener" target="_blank"><img alt="Purl and Atlas enter the current above the bell towers, with hundreds of blue shapes and a rose-coloured sky behind them" decoding="async" height="560" loading="lazy" src="cinema/Book/004616-print.webp" width="1232"/></a></p>
+<p>For the last flight I lifted the melody a whole tone. In the distance are 195 other whales, swimming in nine currents. By the time the camera reaches its highest point, it is more than 440 metres above the reference plane of the set. I wanted to get from there all the way back to a stitch in a red hat in the space of one frame.</p>
+<p class="spread paired">
+<a aria-haspopup="dialog" class="photo" data-label="Frame 4,855. Eighteen thousand goldfins form a compass above the migrating whales" data-media="webp" href="cinema/Book/004855-print.webp"><img alt="Frame 4,855. Eighteen thousand goldfins form a compass above the migrating whales" decoding="async" height="560" loading="lazy" src="cinema/Book/004855-print.webp" width="1232"/></a>
+<a aria-haspopup="dialog" class="photo" data-label="Frame 4,856. A star of fired enamel and brass in the ribbing of the keeper’s hat" data-media="png" href="journal/stills/pin.png"><img alt="Frame 4,856. A star of fired enamel and brass in the ribbing of the keeper’s hat" decoding="async" height="560" loading="lazy" src="journal/stills/pin.png" width="1232"/></a>
+</p><button aria-haspopup="dialog" data-first="cinema/Book/004855-print.webp" data-left="Frame 4,855" data-next="journal/stills/pin.png" data-right="Frame 4,856" data-wipe="004855-print" type="button">Compare  ·  Frame 4,855  /  Frame 4,856</button>
+<p><em>Two consecutive frames. <a class="interactive" href="cinema/Camera%20Book.html#49" rel="noopener" target="_blank">The last wide shot</a> and <a class="interactive" href="cinema/Camera%20Book.html#50" rel="noopener" target="_blank">the first close-up</a>.</em></p>
+<p>I started with the close-up. Through the macro lens I could measure the angle made by each ring of brass, each stroke on the curved enamel, each point of the star. I took those angles back up into the sky. The fish would have to arrive at different heights to draw the same picture for that other lens.</p>
+<p><strong>18,832 goldfins</strong> leave the clouds in three colours. The groups turn together. Each fish has a position, a bank angle, a wingbeat and a little space around it. The last twelve notes of the harp draw in four marks apiece, until all forty-eight marks have found their places around the rim.</p>
+<p>The light was its own problem. At that height one pixel can contain a near, luminous wing and a piece of town a long way below it. One distance for both and the light either drowns in the cloud or cuts a hole in the weather. I kept a second reading for the metal, so the light could travel through the right amount of air.</p>
+<p><a download="inlay.py" href="source/film/inlay.py">The brass pattern</a>　·　<a download="rose.py" href="source/film/reels/rose.py">The choreography</a>　·　<a download="finish.py" href="source/post/finish.py">The two light paths</a>　·　<a download="bearings.py" href="source/tools/bearings.py">Compare the two lenses</a></p>
+<h2 id="after/from-the-pit" tabindex="-1">From the pit</h2>
+<p class="spread single"><a class="interactive photo" href="cinema/From%20the%20Pit.html" rel="noopener" target="_blank"><img alt="The eleven rows of the orchestra underneath the picture, with the melody passing between players" decoding="async" height="1005" loading="lazy" src="journal/pages/pit.png" width="1220"/></a></p>
+<p>The <a class="interactive" href="cinema/From%20the%20Pit.html" rel="noopener" target="_blank">listening desk</a> is my favourite way to go back through the score. There are fifteen passages. Each line comes from the recording session. There’s even a fader for the sound that comes back from the room.</p>
+<div aria-label="From the pit" class="paper-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Passage</th>
+<th style="text-align:left">What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><a class="interactive" href="cinema/From%20the%20Pit.html#9" rel="noopener" target="_blank">On watch · 9</a></td>
+<td style="text-align:left">Choose <strong>Voices only</strong>. Listen for how far off to the right the first reply is.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a class="interactive" href="cinema/From%20the%20Pit.html#41" rel="noopener" target="_blank">Full steam · 41</a></td>
+<td style="text-align:left">Solo <strong>Keys &amp; harp</strong> with <strong>Short strings</strong>. Add <strong>Percussion</strong> as the speed picks up.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a class="interactive" href="cinema/From%20the%20Pit.html#73" rel="noopener" target="_blank">The answer · 73</a></td>
+<td style="text-align:left">Solo <strong>Atlas</strong>. Let the low voice finish a phrase, then bring the strings back in.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a class="interactive" href="cinema/From%20the%20Pit.html#113" rel="noopener" target="_blank">Good night · 113</a></td>
+<td style="text-align:left">Try the three voices alone, then listen to just <strong>Lantern room</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="after/good-night" tabindex="-1">Good night</h2>
+<p class="spread single"><a aria-haspopup="dialog" class="photo" data-label="At the end of the watch Pip looks out into the night beyond the pedals" data-media="webp" href="cinema/Book/004925-print.webp"><img alt="At the end of the watch Pip looks out into the night beyond the pedals" decoding="async" height="560" loading="lazy" src="cinema/Book/004925-print.webp" width="1232"/></a></p>
+<p>The last time Pip plays, the notes are C, A, G. The reply is F. Atlas starts it, Purl joins about twenty-two milliseconds later, two octaves higher, and the little bell keeps ringing after both voices have gone.</p>
+<p>Pip still has the same job in the morning.</p>
+<p>Now somebody knows when to call.</p>
+<p><a aria-haspopup="dialog" data-label="Fathoms High" data-media="mp4" href="cinema/Fathoms%20High.mp4">Watch again</a>　·　<a href="#diary">Back to the journal</a></p>
+</div></div></article>
+<article hidden data-folio="notes" aria-label="Shooting notes" tabindex="-1"><div class="paper"><aside><div class="rail"><p>On this page</p><nav aria-label="On this page"><a href="#notes/conductors-cut">Conductor’s cut</a></nav><a class="back" href="#notes">Back to top ↑</a></div></aside><div class="copy"><p class="kicker">Fathoms High   /   Shooting notes</p><h1>Fathoms High</h1>
+<p>A watch-call goes up a sixth and down a step. Where the answering note ought to be there is a lighthouse keeper waiting for it.</p>
+<p>The film plays without dialogue. A hand-sewn puffin belongs to the world of dials, lacquered wood and brass. The calf belongs to the world of fired cobalt, opalescent fins and moving starlight. The eight-pointed mark occurs as a small pin, a valve, a compass rose and a living constellation. Preserve the melody of the first three notes and make the last sound feel inevitable.</p>
+<h2 id="notes/conductors-cut" tabindex="-1">Conductor’s cut</h2>
+<p>Time is in six-quaver bars. The authoritative lengths live in tide.py. The ensemble's attack times and performance tags are in the local audio session. Frame 0 is the first exposure in both the master and Blender. Each shot has its own camera and enough handles for centred motion blur.</p>
+<div aria-label="Conductor’s cut" class="paper-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Bars</th>
+<th>Action</th>
+<th>Sound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–4</td>
+<td>The gauge breathes, a floating harbour at last light, the white and oxide tower</td>
+<td>Cold metal, bowed glass, the bell</td>
+</tr>
+<tr>
+<td>5–8</td>
+<td>Pip crosses the gallery and takes position on the pedals</td>
+<td>Waddling bassoon, two against three</td>
+</tr>
+<tr>
+<td>9–12</td>
+<td>The watch call, empty air, a long listen</td>
+<td>Three notes on the large bell</td>
+</tr>
+<tr>
+<td>13–16</td>
+<td>A reply, a double take, a disturbance in the clouds</td>
+<td>Every interval answered an octave up</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>First look at the calf. The pair trade phrases</td>
+<td>Clarinet and breath, harp, brushed light</td>
+</tr>
+<tr>
+<td>25–32</td>
+<td>A game. A sneeze dislodges the cap</td>
+<td>A turn in three, two marimba bounces</td>
+</tr>
+<tr>
+<td>33–40</td>
+<td>The visitor searches the horizon. No reply. Pip notices the star</td>
+<td>Bare strings, minor sixths, a chime</td>
+</tr>
+<tr>
+<td>41–48</td>
+<td>Pip engages the big stop. Follow the movement into the machine</td>
+<td>Interlocking pinions accelerate</td>
+</tr>
+<tr>
+<td>49–56</td>
+<td>The gallery blooms into an immense instrument</td>
+<td>Four banks of bells take the leap in A flat</td>
+</tr>
+<tr>
+<td>57–64</td>
+<td>The call races through the town and out into the night</td>
+<td>Running strings, a brass crest, a cut to air</td>
+</tr>
+<tr>
+<td>65–72</td>
+<td>The dark remains. Pip leans in. They share the smallest possible call</td>
+<td>Felt and breath, then silence</td>
+</tr>
+<tr>
+<td>73–80</td>
+<td>The missing note. A light opens in the night</td>
+<td>Long E flat, the slow answering voice</td>
+</tr>
+<tr>
+<td>81–96</td>
+<td>Reunion and a rolling flight in the current</td>
+<td>First and second subjects for the full orchestra</td>
+</tr>
+<tr>
+<td>97–104</td>
+<td>A last visit and something left with the keeper</td>
+<td>Piano and suspended glass</td>
+</tr>
+<tr>
+<td>105–112</td>
+<td>The returning tide</td>
+<td>The song lifted a whole tone</td>
+</tr>
+<tr>
+<td>113–116</td>
+<td>One last watch. The answer in three registers</td>
+<td>Come home</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ocean is air. Keep the gallery on the left and the calf arriving from the right until their dance crosses the axis. Avoid moving a camera when the eyes are doing the work. Let the widest frames breathe. The first big reveal belongs to the bells. Save the scale of the migration until after the silence.</p>
+</div></div></article>
+<article hidden data-folio="studio" aria-label="Production" tabindex="-1"><div class="paper"><aside><div class="rail"><p>On this page</p><nav aria-label="On this page"><a href="#studio/what-travels-with-the-film">What travels with the film</a><a href="#studio/watching-on-the-web">Watching on the web</a><a href="#studio/take-one-shot-apart">Take one shot apart</a><a href="#studio/three-clocks">Three clocks</a><a href="#studio/rebuild-on-windows">Rebuild on Windows</a><a href="#studio/what-a-fresh-build-reproduced">What a fresh build reproduced</a><a href="#studio/the-issued-prints">The issued prints</a></nav><a class="back" href="#studio">Back to top ↑</a></div></aside><div class="copy"><p class="kicker">Fathoms High   /   Production</p><h1>Behind the gallery</h1>
+<p><em>Production notes for the December 2026 cut. Some of the file and scene names reveal the ending.</em></p>
+<h2 id="studio/what-travels-with-the-film" tabindex="-1">What travels with the film</h2>
+<p>The <a class="interactive" href="cinema/Whistler%27s%20Reach.html" rel="noopener" target="_blank">programme</a> has a web edition and a self-contained local edition. To use the local one, extract the repository and open <strong>Whistler’s Reach.html</strong> inside <strong>cinema</strong>. A recent desktop browser with H.264, AAC, Web Audio and FLAC support can play everything straight from disk. I tested the local files in Chromium with the network disabled. To move the screening to another machine, copy <strong>all of <code>cinema</code></strong>.</p>
+<div aria-label="What travels with the film" class="paper-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Place</th>
+<th style="text-align:left">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><a href="#diary">Fathoms High.html</a></td>
+<td style="text-align:left">The offline production book. Keep it at the top of the extracted folder beside the original Markdown and media.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="cinema">cinema</a></td>
+<td style="text-align:left">The four films, captions, playbill, music, camera book and interactive listening rooms. <a href="cinema/SHA256SUMS">SHA256SUMS</a> covers every file in this edition except itself.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="journal">journal</a></td>
+<td style="text-align:left">The brief, early renders, original tapes, nine dailies, listening notebook, samples from the books, three portable Blender shots, the afterword and the 24-second invitation.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="source">source</a></td>
+<td style="text-align:left">The work used to write the scores, build and animate the sets, expose and finish the picture, mix the sound and bind the books.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="audio">audio</a></td>
+<td style="text-align:left">The feature <a download="performance.csv" href="audio/performance.csv">performance</a>, <a download="cues.json" href="audio/cues.json">synchronisation cues</a>, <a download="Fathoms High.mid" href="audio/Fathoms%20High.mid">MIDI</a>, both films’ sound cue sheets, mix levels and the written piano part.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="assets">assets</a></td>
+<td style="text-align:left">Original studio lighting, project icon and the exact orchestral library inventory.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rebuilding the film produces several large directories. The following working files are kept outside Git.</p>
+<div aria-label="What travels with the film" class="paper-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Local directory</th>
+<th style="text-align:left">What to keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>screening</code></td>
+<td style="text-align:left">First-generation viewing copy, books and music. The feature in <code>cinema</code> is a second encode from the same 16-bit pictures with the same AAC stream.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>masters</code></td>
+<td style="text-align:left">The two complete cuts as intraframe FFV1, full-range RGB at 16 bits per channel, with 24-bit stereo PCM in Matroska. These preserve the colour prints and the mix.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>scenes</code></td>
+<td style="text-align:left">59 individual Blender scenes, two native Video Sequencer edits and a workroom edition of the camera book. Each individual set carries its own light maps and animation.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>work/picture</code></td>
+<td style="text-align:left">The original camera passes in <code>plates</code>, finished 16-bit PNGs in <code>frames</code> and exposure records in <code>prints</code>. The edits reference the PNGs.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>audio</code></td>
+<td style="text-align:left">Floating-point session stems, 24-bit stereo recordings, sampled 3D sound paths and effects tracks. The edits reference the WAV files.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>assets/music</code> and <code>assets/wheels</code></td>
+<td style="text-align:left">The verified source recordings and an offline copy of the pinned Windows Python packages.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="studio/watching-on-the-web" tabindex="-1">Watching on the web</h2>
+<p>In the web edition, the film page, book cover and screening room open the <a class="external" href="https://youtu.be/zfyq3cvfGwA" rel="noopener noreferrer" target="_blank">YouTube edition</a> on request. <strong>Play MP4</strong> uses the <a aria-haspopup="dialog" data-label="Fathoms High" data-media="mp4" href="cinema/Fathoms%20High.mp4">repository print</a> with 69 English sound captions. The camera book and the orchestra read their local media directly so they can seek to exact exposures. The <a href="source/web">web build and checks</a> explain how to reproduce the twelve pages.</p>
+<p>For the short invitation, keep the original feature and <em>Pavilion</em> frames, the orchestral recordings and the feature effects mix. Run <code>python source/tools/three_notes.py</code> in the production environment to write the cut, stereo WAV and WebVTT to <code>masters/Launch</code>. Run <code>python source/tools/thumbnail.py</code> with the original cover plate to print the 1280 × 720 artwork. The selected files in <code>journal/Screening</code> are recorded in <a download="Record.csv" href="journal/Record.csv">the inventory</a>.</p>
+<h2 id="studio/take-one-shot-apart" tabindex="-1">Take one shot apart</h2>
+<p>Open <a download="Copycat.blend" href="journal/Blender/Copycat.blend">Copycat</a>, <a download="The works.blend" href="journal/Blender/The%20works.blend">The works</a> or <a download="Dot.blend" href="journal/Blender/Dot.blend">Dot</a> in Blender 5.2 LTS. These three animated sets include the audible tracks for their own frame ranges. Press <strong>Space</strong> for playback and <strong>Numpad 0</strong> for the camera. Use the Sequencer to isolate individual sounds. The files play without enabling Python scripts.</p>
+<p>The camera looks out over a transparent stage. The atmosphere and final colour belong to a second pass. A render from Blender alone shows the lit set. <a class="interactive" href="journal/Five%20pages.html" rel="noopener" target="_blank">Five pages</a> illustrates the separation. For the film version use the pipeline below.</p>
+<h2 id="studio/three-clocks" tabindex="-1">Three clocks</h2>
+<p>The unit shared by picture and sound is an exposure. The first frame is inclusive and the end is exclusive. <strong>24 exposures equal one second. One exposure equals 2,000 stereo sample frames at 48 kHz.</strong> The players can enter between exposures. The tracks in the recording session keep those fractional positions.</p>
+<div aria-label="Three clocks" class="paper-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Roll</th>
+<th style="text-align:left">Blender takes</th>
+<th style="text-align:left">Global exposures</th>
+<th style="text-align:right">Running time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Fathoms High</td>
+<td style="text-align:left">01–51</td>
+<td style="text-align:left">0–5103</td>
+<td style="text-align:right">212⅔ s</td>
+</tr>
+<tr>
+<td style="text-align:left">Wingbeat</td>
+<td style="text-align:left">90</td>
+<td style="text-align:left">6000–6143</td>
+<td style="text-align:right">6 s</td>
+</tr>
+<tr>
+<td style="text-align:left">Special Delivery</td>
+<td style="text-align:left">91–95</td>
+<td style="text-align:left">6200–6913</td>
+<td style="text-align:right">29¾ s</td>
+</tr>
+<tr>
+<td style="text-align:left">Playbill and cover studies</td>
+<td style="text-align:left">96</td>
+<td style="text-align:left">7000–7004</td>
+<td style="text-align:right">5 stills</td>
+</tr>
+<tr>
+<td style="text-align:left">Bless You!</td>
+<td style="text-align:left">97</td>
+<td style="text-align:left">7100–7196</td>
+<td style="text-align:right">97 positions at one instant</td>
+</tr>
+<tr>
+<td style="text-align:left">Pavilion</td>
+<td style="text-align:left">Sky only</td>
+<td style="text-align:left">4302–4517 on its own roll</td>
+<td style="text-align:right">9 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a download="tide.py" href="source/tide.py">conductor’s track</a> gives each 6/8 bar a length in frames. <a download="editorial.py" href="source/editorial.py">The cut</a> takes its shot boundaries from that track. <a download="delivery.py" href="source/delivery.py">Special Delivery</a> has a separate clock. Its sound file begins at global frame 6200. <a download="wingbeat.py" href="source/sound/wingbeat.py">Wingbeat</a> has a four-bar score. <a download="pavilion.py" href="source/tools/pavilion.py">Pavilion</a> borrows four bars of the main clock and has its own camera and arrangement.</p>
+<h2 id="studio/rebuild-on-windows" tabindex="-1">Rebuild on Windows</h2>
+<p>Use a fresh copy to reconstruct the original cut. The tested toolchain is Windows 11, Blender 5.2 LTS, CPython 3.13.5 x64 and FFmpeg / FFprobe 8.1.1. Cycles uses available OptiX devices. Set <code>FATHOMS_GPU</code> to part of a device name to limit which GPUs it uses. <a download="air.py" href="source/post/air.py">The volume renderer</a> uses an OpenGL 4.3 compute context. FFmpeg needs libx264 and the optional quality comparison uses libvmaf. The printed piano part uses Times New Roman and its italic face from Windows.</p>
+<p>Allow about <strong>90 GiB of free space</strong> for a new full-size build including room for the archive check. I kept the prints, source passes, sound sessions and lossless copies separately. Check the GPU, memory and disk before each long run. A full shoot takes hours.</p>
+<h3 id="studio/1-set-up-the-studio" tabindex="-1">1. Set up the studio</h3>
+<p>Run these PowerShell commands from the project root. This shell keeps the two Python installations separate. The Blender scripts run inside Blender.</p>
+<pre tabindex="0"><code class="language-powershell">$env:FATHOMS_BLENDER = Join-Path $env:ProgramFiles 'Blender Foundation\Blender 5.2\blender.exe'
+$blender = $env:FATHOMS_BLENDER
+uv venv --python 3.13.5 .venv
+$py = (Resolve-Path '.venv\Scripts\python.exe').Path
+uv pip install --python $py --require-hashes -r requirements.lock
+&amp; $py -m playwright install chromium
+&amp; $py source/tools/library.py
+</code></pre>
+<p>Set <code>FATHOMS_BLENDER</code> to your executable if you installed Blender elsewhere. For a custom colour configuration set <code>FATHOMS_OCIO</code> to its <code>config.ocio</code> file. The <a download="requirements.lock" href="requirements.lock">lock file</a> fixes the Windows wheels. Playwright is used for checks. The <a download="library.py" href="source/tools/library.py">library tool</a> verifies the Git blob digest for each recording and retrieves missing or altered entries from the pinned public sources. The bank is about 2.12 GB. <a href="#references/the-players">The players</a> gives the two CC0 credits and revisions. After setup all production steps run locally.</p>
+<h3 id="studio/2-establish-the-musical-timing" tabindex="-1">2. Establish the musical timing</h3>
+<pre tabindex="0"><code class="language-powershell">&amp; $py source/score/record.py
+&amp; $py source/score/dispatch.py
+&amp; $py source/sound/wingbeat.py
+&amp; $py source/tools/pavilion.py
+</code></pre>
+<p>The <a download="record.py" href="source/score/record.py">orchestral session</a> records ten dry stereo groups plus the lantern room. It also writes 3,072 performed entries, the MIDI arrangement and 953 cues for the animators. The MIDI is a portable arrangement. The <a download="orchestra.py" href="source/score/orchestra.py">acoustic sampler</a>, <a download="calls.py" href="source/score/calls.py">character voices</a>, articulations, pitch bends and room determine the finished timbres. For a picture-only experiment, the committed cue sheet is ready to use. After changing notes, <code>record.py --cues</code> rewrites timing data without recording the orchestra.</p>
+<p>The first four audio sketches are historical takes. <a download="notebook.py" href="source/tools/notebook.py">The notebook</a> binds the preserved 24-bit tapes. Playing <a download="sketches.py" href="source/score/sketches.py">the first three readings</a> and <a download="duet.py" href="source/score/duet.py">the first duet</a> through the finished instruments puts new performances in <code>work/readings</code>.</p>
+<h3 id="studio/3-build-the-set-and-photograph-it" tabindex="-1">3. Build the set and photograph it</h3>
+<p>For one proof without changing a saved shot, use the following. The full production script and volume renderer are used for this test.</p>
+<pre tabindex="0"><code class="language-powershell">nvidia-smi
+Get-PSDrive C
+&amp; $py source/studio.py 13 --scratch --output proofing --frames 1027 --size 616 --samples 24
+</code></pre>
+<p>The result is <code>work/proofing/frames/001027.png</code>. For the original viewing format, use the production budgets in <a download="editorial.py" href="source/editorial.py">editorial.py</a>.</p>
+<pre tabindex="0"><code class="language-powershell">&amp; $py source/studio.py '1-51,90-97' --build --output picture
+</code></pre>
+<p><strong><code>--build</code> replaces the named Blender files.</strong> <code>--scenes-only</code> also rebuilds them, skipping all exposures. Omit both options to work from the saved, editable shots. Store experiments in another batch name.</p>
+<p>Creating an empty file called <code>work/HOLD</code> stops the shot runner at an exposure boundary. Once ready, remove the hold and use <code>--resume</code> on the same saved shots and batch with the same settings. Resume assumes the set and its animation have not changed. If the first build stopped halfway through shot 13, for example, resume the saved shots with <code>&amp; $py source/studio.py 1-13 --resume --output picture</code>. Then run <code>&amp; $py source/studio.py '14-51,90-97' --build --output picture</code> to make the remaining scenes.</p>
+<p>Each <a href="source/film/reels">shooting script</a> stages a native scene. The <a download="stage.py" href="source/film/stage.py">camera</a> records lens, iris, focus, pose, shutter and atmosphere. Cycles exposes multilayer OpenEXRs. The feature uses adaptive sampling with a ceiling of 364 to 516 paths per pixel depending on the lens and subject. The <a download="printing.py" href="source/post/printing.py">printer</a> matches the camera to the <a download="tide.glsl" href="source/post/tide.glsl">moving atmosphere</a>, combines <a download="finish.py" href="source/post/finish.py">set and light passes</a> and makes the <a download="grade.py" href="source/post/grade.py">colour print</a>. After changing just the look, <code>--grade-only --reprint</code> works from existing passes.</p>
+<pre tabindex="0"><code class="language-powershell">&amp; $py source/studio.py 13 --output alternate --strip 5
+&amp; $py source/studio.py 13 --output alternate --strip 5 --grade-only --reprint
+</code></pre>
+<p>Keep the same selection when reprinting a strip. With no selection the runner checks that the entire shot is present.</p>
+<p>For a later resolution change, keep the aspect at 11:5 and use <code>--size</code> with a width of at least 88 pixels divisible by 22. Work from the saved scenes, choose a <strong>new</strong> batch and check a strip of frames before a full run. The same size option exists for <code>pavilion.py</code>. The books, artwork, repository edition and projection checks target the 1232 × 560 edition. Preserve that edition separately. No 4K run is part of this build.</p>
+<h3 id="studio/4-position-the-sound" tabindex="-1">4. Position the sound</h3>
+<pre tabindex="0"><code class="language-powershell">&amp; $blender -b --factory-startup -t 12 --python-exit-code 1 -P source/tools/spot.py -- '2,6,9-19,25,27-49,91-95'
+&amp; $py source/sound/soundtrack.py
+&amp; $py source/sound/postage.py
+</code></pre>
+<p><a download="spot.py" href="source/tools/spot.py">Spotting</a> reopens the actual animation and samples the listener, heads, wings, tails, fish, bells and other moving sound sources. The main film has eleven effects tracks alongside the orchestra. The two <a download="mix.json" href="audio/foley/mix.json">mix</a> <a download="mix.json" href="audio/Special%20Delivery/foley/mix.json">sheets</a> give the track gains, final trims and timing. Repeat this step after changing animation or retiming. Rebuild the music first if its clock has changed.</p>
+<h3 id="studio/5-make-the-viewing-room-and-the-editable-cuts" tabindex="-1">5. Make the viewing room and the editable cuts</h3>
+<pre tabindex="0"><code class="language-powershell">&amp; $py source/tools/deliver.py all
+&amp; $py source/tools/leaves.py
+&amp; $py source/tools/notebook.py
+&amp; $py source/tools/open_sets.py
+foreach ($cut in 'all','postal') {
+    &amp; $blender -b --factory-startup -t 12 --python-exit-code 1 -P source/tools/assembly.py -- $cut
+    &amp; $blender -b --factory-startup -t 12 --python-exit-code 1 -P source/tools/assembly.py -- $cut --check
+    &amp; $py source/tools/conform.py $cut
+}
+</code></pre>
+<p><a download="deliver.py" href="source/tools/deliver.py">Delivery</a> builds the 1232 × 560 Rec.709 H.264 copies with 320 kb/s AAC stereo, captions, interactive scores, 24-bit FLAC recordings, the two editions of the camera book and the house programme. Named sections can be printed independently. The order for a complete run is <code>feature postal wingbeat pavilion music book programme</code>. <code>music</code> also builds the portable excerpt of the <a download="pit.py" href="source/tools/pit.py">listening desk</a>. The following three commands refresh the camera sampler, the historic listening notebook and the three sets on the workbench.</p>
+<p>The editor saves <code>scenes/00_Fathoms_High.blend</code> and <code>scenes/89_Special_Delivery.blend</code>. The video strips reference <code>work/picture/frames</code> with one strip per shot. The sound strips reference <code>audio</code>. Move these folders together. Rebuilding the edit replaces edits to its strips. The check reopens the edit, inspects its references, renders one frame from every shot and compares the mixdown to the stereo master.</p>
+<h3 id="studio/6-inspect-a-print" tabindex="-1">6. Inspect a print</h3>
+<pre tabindex="0"><code class="language-powershell">&amp; $blender -b --factory-startup -t 12 --python-exit-code 1 -P source/tools/register.py -- '1-51,90-97'
+&amp; $py source/tools/motion.py picture '1-51,90-95'
+&amp; $py source/tools/projection.py
+&amp; $py source/tools/exhibition.py
+&amp; $py source/tools/camera_check.py
+&amp; $py source/tools/camera_check.py --book 'screening/Camera Book.html'
+&amp; $py source/tools/camera_check.py --book 'journal/Five pages.html'
+&amp; $py source/tools/pit_check.py --listen
+</code></pre>
+<p><a download="register.py" href="source/tools/register.py">Registration</a> checks the saved camera against its exposure records, including the shutter endpoints. <a download="motion.py" href="source/tools/motion.py">Motion analysis</a> flags exposures for visual inspection. A turning lamp or a rapidly moving foreground object can produce a large change. Review the neighbouring pictures before treating a reading as a fault. <a download="projection.py" href="source/tools/projection.py">Projection</a> decodes the prints and tests the video timestamps, colour tags, resolution, sound levels and channel offsets. The remaining checks use local headless playback. The desk’s long test listens in real time and checks the stereo sum against the album.</p>
+<p>For a short sound-on review, the following uses the actual performance time of the chosen shots. The final number in an exposure range is exclusive.</p>
+<pre tabindex="0"><code class="language-powershell">&amp; $py source/tools/screen.py picture 12-13 'work/greeting.mp4' --audio 'audio/Fathoms High - soundtrack.wav'
+</code></pre>
+<h3 id="studio/7-bind-the-album-and-preserve-the-archival-masters" tabindex="-1">7. Bind the album and preserve the archival masters</h3>
+<pre tabindex="0"><code class="language-powershell">&amp; $py source/tools/deliver.py masters
+&amp; $py source/tools/edition.py
+&amp; $py source/tools/diary.py
+&amp; $py source/tools/diary.py --check
+&amp; $py source/tools/reading_check.py
+&amp; $py source/tools/exhibition.py --root cinema
+&amp; $py source/tools/camera_check.py --book 'cinema/Camera Book.html'
+&amp; $py source/tools/pit_check.py --root cinema
+</code></pre>
+<p>The archive transfer decodes the result and compares SHA-256 digests of the complete packed RGB and PCM streams before accepting a master. The album printer budgets the feature across two video passes and transfers the original AAC without re-encoding it. Each shot begins at a random access point for the books. All other programme files transfer byte for byte. <code>edition.py film</code>, <code>quality</code> and <code>bind</code> can be run separately in that order.</p>
+<p>The <a download="diary.py" href="source/tools/diary.py">book printer</a> reads the two README files, brief, afterword, reference shelf, shooting notes and this guide. After an editorial change run it again at the root of the project. It checks the programme and historical inventories, then takes nine contact prints from the preserved previews and binds the reading copy. Use <code>--check</code> to compare without writing. The <a download="reading_check.py" href="source/tools/reading_check.py">reader test</a> exercises playback, captions, comparisons, keyboard navigation and small screens from a local file.</p>
+<p>To verify an extracted album on Windows without installing the production software, use PowerShell in the project root.</p>
+<pre tabindex="0"><code class="language-powershell">Get-Content -LiteralPath 'cinema/SHA256SUMS' | ForEach-Object {
+    $digest, $entry = $_ -split '  ', 2
+    $file = Join-Path 'cinema' $entry
+    if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $digest) {
+        throw "Changed file $entry"
+    }
+}
+</code></pre>
+<p>The original high-resolution light maps are packed into the saved shots and kept in <a href="assets/light">assets/light</a> for rebuilding. Preserve them. <a download="domes.py" href="source/post/domes.py">New dome studies</a> go into <code>work/light</code>. Different GPU drivers, render builds and encoders can change pixels or file hashes. The inventory above verifies the issued files.</p>
+<h2 id="studio/what-a-fresh-build-reproduced" tabindex="-1">What a fresh build reproduced</h2>
+<p>On the morning of 14 December I extracted the production sources into a separate directory, created an isolated Python environment and used the pinned recordings from the local cache. I rebuilt the 59 sets, the music, the moving sound sources and both mixes. I kept the original exposures on hand for comparison.</p>
+<ul>
+<li>The camera, lens, focus and shutter records for <strong>6,064 exposures</strong> agreed within the floating-point tolerances in <a download="register.py" href="source/tools/register.py">register.py</a>. That includes the five cover studies and the 97 angles of the sneeze.</li>
+<li>The five-frame strip from <em>Copycat</em> used frames 979, 997, 1016, 1034 and 1052. Across all the RGB values, the root mean square difference was 0.042 on a scale of 0 to 255. Rounded to eight bits, the largest difference was one level. This was a repeat photograph of five frames. The rest of the camera test compared scene data.</li>
+<li>The five stereo music recordings and the two full soundtracks matched sample for sample at 24 bits. The feature mix has 10,208,000 stereo sample frames and <em>Special Delivery</em> has 1,428,000.</li>
+</ul>
+<p>For exact recovery of the finished picture, use the lossless masters. For changes to light, timing or performance, return to the individual shots.</p>
+<h2 id="studio/the-issued-prints" tabindex="-1">The issued prints</h2>
+<div aria-label="The issued prints" class="paper-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Feature check</th>
+<th style="text-align:right">Local screening</th>
+<th style="text-align:right">Repository edition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Frames at 24 fps</td>
+<td style="text-align:right">5,104</td>
+<td style="text-align:right">5,104</td>
+</tr>
+<tr>
+<td style="text-align:left">File size in bytes</td>
+<td style="text-align:right">275,296,181</td>
+<td style="text-align:right">100,108,613</td>
+</tr>
+<tr>
+<td style="text-align:left">Median luma PSNR against the encoder input</td>
+<td style="text-align:right">47.43 dB</td>
+<td style="text-align:right">43.22 dB</td>
+</tr>
+<tr>
+<td style="text-align:left">Integrated loudness</td>
+<td style="text-align:right">−17.31 LUFS</td>
+<td style="text-align:right">−17.31 LUFS</td>
+</tr>
+<tr>
+<td style="text-align:left">Estimated true peak</td>
+<td style="text-align:right">−1.72 dBTP</td>
+<td style="text-align:right">−1.72 dBTP</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both editions use the same AAC packets. I compared both channels to the studio mix at three places in the film. The measured offset was zero samples at each place. The repository edition scored 99.05 mean VMAF over 5,104 frames against the Rec.709 encoder input. I reviewed the movement and music separately as well.</p>
+<p>The two reopened Blender edits have one picture strip per shot. Across the 56 frames I checked, the maximum difference from the RGB prints was one level out of 65,535. Both archival transfers passed full-stream comparisons of decoded RGB and 24-bit PCM. The <a href="cinema/SHA256SUMS">programme inventory</a> is for the repository edition.</p>
+<p><a href="#diary">Back to the journal</a>　·　<a class="interactive" href="cinema/Whistler%27s%20Reach.html" rel="noopener" target="_blank">Open the programme</a></p>
+</div></div></article></main>
+<footer>
+<a href="#diary"><img src="assets/icon.svg" alt="">Fathoms High　·　A film by Astra</a>
+<a href="cinema/Whistler%27s%20Reach.html" target="_blank" rel="noopener">Whistler’s Reach ↗</a>
+</footer>
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="tools">
+    <h2 id="caption"></h2>
+    <button id="cc" type="button" hidden aria-label="Sound captions" aria-pressed="false">CC</button>
+    <a id="direct" href="#" target="_blank" rel="noopener">Open file ↗</a>
+    <button id="close" type="button" aria-label="Close viewer">×</button>
+  </div>
+  <div id="stage"></div>
+  <label id="balance" hidden>
+    <span id="left"></span><input id="axis" value="50" min="0" max="100" type="range" aria-label="Compare the two exposures"><span id="right"></span>
+  </label>
+</dialog>
+<dialog id="decision" aria-labelledby="warning">
+  <h2 id="warning">After the film</h2>
+  <p>The following pages give away the ending. You can watch the film here before opening them.</p>
+  <div><a id="watch" href="cinema/Fathoms%20High.mp4" data-media="mp4" data-label="Fathoms High">Watch the film</a>
+  <button type="button" id="unseal">Read on</button></div>
+</dialog>
+<script>
+'use strict';
+const q=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const pages=new Map(all('[data-folio]').map(a=>[a.dataset.folio,a]));
+const nav=q('#sections'), menu=q('#menu'), decision=q('#decision');
+const viewer=q('#viewer'), stage=q('#stage'), caption=q('#caption'),cc=q('#cc'),direct=q('#direct');
+const axis=q('#axis'),balance=q('#balance');
+const captions={"Fathoms High":[[0.125,2.25,"[Metal ticks in the wind]"],[2.5,5.25,"[A bell rings over soft strings]"],[5.416667,8.416667,"[Harp ripples into a shimmer]"],[8.833333,12.125,"[A bassoon bounces along\nto the patter of feet]"],[12.583333,15.083333,"[Wood creaks. Strings pluck.]"],[15.208333,16.375,"[Ratchet whirs]"],[16.416667,20.083333,"[A brass horn calls]\n[B flat, up to G, down to F]"],[21.083333,23.5,"[Two soft piano notes]"],[24.25,26.625,"[A distant whistle copies the call]"],[26.75,28.375,"[Bassoon stutters]"],[29.291667,31.5,"[Bubbles gurgle. Strings rise.]"],[31.541667,34.458333,"[Clarinet carries the tune\ndown to E flat]"],[34.625,37.708333,"[Purl, the calf, whistles back]"],[38.25,41.208333,"[Soft shuffling and a little creak]"],[41.75,44.916667,"[The tune rocks back and forth]"],[45.583333,48.666667,"[Purl chuckles in short whistles]"],[48.916667,51.625,"[Flute and bassoon give chase]"],[51.791667,53.583333,"[Air draws in]"],[53.625,55.166667,"[A squeaky sneeze!]"],[55.25,57.75,"[A clunk, then a soft thud]"],[58.375,61.583333,"[Purl whistles a question]"],[62.083333,63.625,"[Faint wind]"],[63.833333,66.625,"[The question comes again, softer]"],[66.791667,70.333333,"[Low strings hang in the air]"],[71.083333,73.125,"[Tiny squeak. A click.]"],[73.333333,75.833333,"[Quick, plucked notes]"],[76.083333,78.541667,"[A spring snaps into gear]"],[78.625,81.166667,"[Pins tick faster and faster]"],[81.333333,83.791667,"[Bellows wheeze under the strings]"],[83.875,87.375,"[A bank of horns takes up\nthe three-note call]"],[87.958333,90.916667,"[Pedals clack in rhythm]"],[91.208333,94.875,"[Purl sings above the brass]"],[95.375,97.375,"[Wind rushes past]"],[97.666667,99.916667,"[Tiny bells pass overhead]"],[100.0,103.291667,"[The horns call higher each time]"],[104.125,106.666667,"[One last note rings out]"],[108.75,110.791667,"[Only the wind]"],[111.25,113.583333,"[A hesitant piano phrase]"],[113.833333,115.333333,"[Purl sighs]"],[115.416667,118.291667,"[Feathers brush. Wood creaks.]"],[118.333333,120.166667,"[A soft chime]"],[120.416667,123.541667,"[Almost a whisper now]\n[B flat, G, F]"],[126.041667,129.416667,"[A deep voice answers on E flat]"],[129.958333,131.125,"[Purl chirps]"],[131.166667,135.25,"[The low voice sings all four notes]"],[135.583333,140.208333,"[Strings swell beneath a long,\nresonant hum]"],[140.666667,143.5,"[Purl whistles up the scale]"],[143.583333,146.041667,"[Cymbal crash. Soaring strings.]"],[146.208333,149.75,"[The high voice flies over\na sweep of violins]"],[150.0,153.5,"[A soft roar gathers underneath]"],[153.875,156.5,"[Tiny wings whir]"],[156.875,160.041667,"[The deep voice rolls down the scale]"],[160.166667,163.25,"[Purl answers high above]"],[163.5,166.25,"[Wind and strings race together]"],[166.5,169.791667,"[Brass and bells come tumbling in]"],[170.833333,174.041667,"[The orchestra falls away to piano]"],[174.166667,176.75,"[Two tender whistles]"],[177.125,179.208333,"[A bubble quivers]"],[179.333333,181.666667,"[A bright ping rings on]"],[182.083333,185.166667,"[A rustle. A quiet breath.]"],[185.458333,188.041667,"[Harp and strings climb]"],[188.25,190.833333,"[The call returns a tone higher]"],[190.916667,194.458333,"[Purl sings over the full orchestra]"],[195.125,198.625,"[A deeper harmony joins in]"],[198.833333,202.166667,"[Brass swells. A shower of bells.]"],[202.333333,204.333333,"[A chime dies away]"],[204.5,206.875,"[One last call from the tower]"],[207.333333,210.416667,"[High and low voices answer together]"],[210.583333,212.5,"[The wind fades]"]],"Special Delivery":[[0.208333,1.916667,"[Two tram bells ring]"],[2.083333,5.25,"[Wheels turn to a skipping tune]"],[5.416667,7.375,"[Wheels slow. Two more dings.]"],[7.5,9.125,"[Paper rustles]"],[9.166667,11.333333,"[A questioning squeak repeats]"],[11.5,12.916667,"[A tiny chime]"],[13.041667,15.5,"[Pleats snap open and flutter]"],[15.666667,18.791667,"[Flute and clarinet catch the wind]"],[20.666667,21.875,"[A quick chirrup]"],[21.958333,24.375,"[A flurry of wings, then piano]"],[25.333333,26.375,"[Wax cracks]"],[26.416667,29.125,"[Paper slides. Bells ring.]"]],"Wingbeat":[[0.0,2.791667,"[Little gears click to a quick tune]"],[2.875,5.583333,"[Brass wings beat under bright bells]"]],"Pavilion":[[0.0,3.375,"[Piano and harp trade notes]"],[3.625,7.541667,"[Harp rises above soft strings]"],[7.541667,8.833333,"[A bright bell rings]"]],"Three Notes":[[0.0,1.75,"[Wood creaks. Strings pluck.]"],[1.833333,3.0,"[Ratchet whirs]"],[3.041667,6.708333,"[A brass horn calls\nB flat, up to G, down to F]"],[6.875,8.25,"[Two soft piano notes]"],[8.333333,10.041667,"[A whistle copies the call]"],[10.125,12.083333,"[Bubbles gurgle. Strings rise.]"],[12.166667,15.291667,"[A clarinet finishes the tune]"],[15.625,18.333333,"[Soft shuffling and a little creak]"],[18.416667,21.333333,"[Horn and ocarina sing together]"],[21.416667,23.875,"[A shimmer of harp and bells]"]]};
+let active,sections=[],previous='',unsealed=false,pending='',audioTrack=null,ccOn=false,glass=null;
+history.scrollRestoration='manual';
+function menuState(open){menu.setAttribute('aria-expanded',String(open))}
+menu.addEventListener('click',()=>menuState(menu.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){menuState(false);menu.focus()}
+});
+document.addEventListener('focusin',e=>{if(e.target!==menu && !nav.contains(e.target))menuState(false)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('header'))menuState(false)});
+function currentIndex(){
+  const top=q('header').offsetHeight+100;
+  let marker='';
+  for(const [h] of sections)if(h.getBoundingClientRect().top<=top)marker=h.id;
+  if(sections.length && scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2)
+    marker=sections.at(-1)[0].id;
+  if(marker===previous)return;
+  for(const [h,a] of sections){
+    if(h.id===marker){
+      a.setAttribute('aria-current','location');
+      const rail=a.closest('.rail'),r=rail.getBoundingClientRect(),box=a.getBoundingClientRect();
+      if(box.bottom>r.bottom)rail.scrollTop+=box.bottom-r.bottom+18;
+      if(box.top<r.top)rail.scrollTop-=r.top-box.top+18;
+    }
+    else a.removeAttribute('aria-current');
+  }
+  previous=marker;
+}
+window.addEventListener('scroll',currentIndex,{passive:true});
+window.addEventListener('resize',currentIndex);
+function turn(focus,y){
+  const [route,sub]=location.hash.slice(1).split('/');
+  const title=pages.has(route)?route:'diary';
+  active=pages.get(title);
+  for(const pane of pages.values())pane.hidden=pane!==active;
+  for(const link of all('a',nav)){
+    if(link.hash==='#'+(title==='notes'?'after':title))link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  sections=all('aside nav a',active).map(a=>[document.getElementById(decodeURIComponent(a.hash.slice(1))),a]);
+  previous='_';
+  const target=sub&&document.getElementById(title+'/'+sub);
+  const anchor=target&&active.contains(target)?target:active;
+  if(focus)anchor.focus({preventScroll:true});
+  if(Number.isFinite(y))window.scrollTo(0,y);
+  else if(anchor===active)window.scrollTo(0,0);
+  else anchor.scrollIntoView({block:'start'});
+  document.title='Fathoms High · '+active.getAttribute('aria-label');
+  currentIndex();
+}
+function visit(hash){
+  if(!unsealed && /^#(after|notes)(\/|$)/.test(hash)){
+    pending=hash;
+    decision.showModal();
+    return;
+  }
+  if(hash!==location.hash){
+    history.replaceState({readY:scrollY},'');
+    history.pushState(null,'',hash);
+  }
+  turn(true);
+}
+q('#unseal').addEventListener('click',()=>{unsealed=true;decision.close();visit(pending)});
+q('.skip').addEventListener('click',e=>{e.preventDefault();active.focus({preventScroll:true});window.scrollTo(0,0)});
+window.addEventListener('popstate',e=>{if(viewer.open)viewer.close();if(decision.open)decision.close();turn(true,e.state?.readY)});
+if(/^#(after|notes)(\/|$)/.test(location.hash)){
+  pending=location.hash;
+  history.replaceState(null,'','#diary');
+  turn(false);
+  decision.showModal();
+}else turn(false,history.state?.readY);
+
+function photograph(src,alt){
+  const pic=document.createElement('img');
+  pic.alt=alt;
+  pic.src=src;
+  return pic;
+}
+function tvState(){
+  if(audioTrack){
+    ccOn=audioTrack.mode==='showing';
+    cc.setAttribute('aria-pressed',String(ccOn));
+  }
+}
+cc.addEventListener('click',()=>{
+  if(!audioTrack)return;
+  audioTrack.mode=audioTrack.mode==='showing'?'hidden':'showing';
+  tvState();
+});
+function openMedia(a){
+  if(decision.open)decision.close();
+  const kind=a.dataset.media;
+  const label=a.dataset.label;
+  caption.textContent=label;
+  direct.href=a.href;
+  direct.hidden=false;
+  balance.hidden=true;
+  cc.hidden=true;
+  let medium=null;
+  if(kind==='mp4'||kind==='flac'){
+    medium=document.createElement(kind==='mp4'?'video':'audio');
+    medium.controls=true;
+    medium.playsInline=true;
+    medium.setAttribute('aria-label',label);
+    const isScore=kind==='flac' && a.getAttribute('href').startsWith('cinema/');
+    if(isScore){
+      const art=photograph('cinema/Artwork/Album.png','Fathoms High · Original Music');
+      art.className='sleeve';
+      stage.append(art);
+    }
+    medium.addEventListener('error',()=>{
+      if(!stage.contains(medium))return;
+      const advice=document.createElement('p');
+      advice.textContent='This player could not open the recording. Use Open file to play it in a separate window.';
+      stage.append(advice);
+    });
+    medium.src=a.href;
+    stage.append(medium);
+    if(kind==='mp4' && captions[label] && typeof VTTCue==='function'){
+      audioTrack=medium.addTextTrack('captions','English','en');
+      for(const [from,to,text] of captions[label])audioTrack.addCue(new VTTCue(from,to,text));
+      audioTrack.mode=ccOn?'showing':'hidden';
+      cc.hidden=false;tvState();
+      medium.textTracks.addEventListener('change',tvState);
+    }
+    if(kind==='mp4' && label==='Fathoms High')medium.addEventListener('ended',()=>{unsealed=true});
+  }else{
+    stage.append(photograph(a.href,q('img',a)?.alt||label));
+  }
+  viewer.showModal();
+  if(medium)medium.play().catch(()=>{ /* The native play control remains available. */ });
+}
+function splitAt(n){
+  axis.value=String(Math.round(Math.min(100,Math.max(0,n))));
+  if(glass)glass.style.setProperty('--split',axis.value+'%');
+  axis.setAttribute('aria-valuetext',axis.value+'% '+q('#left').textContent+', '+(100-Number(axis.value))+'% '+q('#right').textContent);
+}
+axis.addEventListener('input',()=>splitAt(Number(axis.value)));
+function compare(a){
+  cc.hidden=true;
+  direct.hidden=true;
+  balance.hidden=false;
+  caption.textContent='Drag across the picture';
+  const {left,right,first,next}=a.dataset;
+  q('#left').textContent=left;q('#right').textContent=right;
+  glass=document.createElement('div');
+  glass.className='wipe';
+  glass.append(photograph(first,left),photograph(next,right));
+  function position(e){
+    const box=glass.getBoundingClientRect();
+    splitAt(100*(e.clientX-box.left)/box.width);
+  }
+  glass.addEventListener('dragstart',e=>e.preventDefault());
+  glass.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    glass.setPointerCapture(e.pointerId);
+    position(e);
+  });
+  glass.addEventListener('pointermove',e=>{if(glass.hasPointerCapture(e.pointerId))position(e)});
+  stage.append(glass);
+  splitAt(50);
+  viewer.showModal();
+  axis.focus();
+}
+q('#close').addEventListener('click',()=>viewer.close());
+for(const box of [viewer,decision])box.addEventListener('click',event=>{
+  if(event.target!==box)return;
+  const b=box.getBoundingClientRect();
+  if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)box.close();
+});
+viewer.addEventListener('close',()=>{
+  const m=q('video,audio',stage);
+  if(m){
+    m.pause();
+    m.textTracks.removeEventListener('change',tvState);
+    m.removeAttribute('src');
+    m.load();
+  }
+  audioTrack=null;
+  glass=null;
+  stage.replaceChildren();
+});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a,button[data-wipe]');
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  menuState(false);
+  if(a.hasAttribute('data-wipe')){compare(a);return}
+  if(a.dataset.media){e.preventDefault();openMedia(a);return}
+  if(a.getAttribute('href')?.startsWith('#')){e.preventDefault();visit(a.hash)}
+});
+</script>
+</body>
+</html>

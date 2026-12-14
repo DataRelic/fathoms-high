@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Three ways to ask · Fathoms High</title>
+<style>
+:root{--paper:#fff6de;--wash:#f7ecd1;--ink:#162c39;--faded:#4c5b5e;--red:#a23323;--gold:#a7691c;--line:#b8975a;
+  --blue:#1b6280;--sun:#ffcf74;--serif:Georgia,Georgia Pro,serif;color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif;background:#0a1726}
+*{box-sizing:border-box}
+body,p,h1,h2{margin:0}
+main{max-width:980px;margin:auto;background:var(--paper);position:relative;padding:clamp(16px,3.45vw,43px);
+  background-image:linear-gradient(104deg,#e9ae4814,transparent 36%,#ffffff2b 69%,#d8b5741a)}
+h1{font:normal clamp(1.78rem,4.48vw,3.06rem)/1.1 var(--serif);letter-spacing:-.025em}
+p{font:normal clamp(1rem,1.95vw,1.26rem)/1.37 var(--serif);text-wrap:pretty}
+button,input{appearance:none;font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;border:none;background:none;padding:0;margin:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:disabled{cursor:default}
+svg{display:block}
+header,.cap,.row,.strip,.keys,.transport,.foot,.badge,.story{display:flex;align-items:center}
+.cap{color:var(--red);padding-bottom:clamp(8px,1.5vw,16px);border-bottom:1px solid var(--line);justify-content:space-between;gap:10px}
+.cap b{font-weight:600;text-transform:uppercase;font-size:.71rem;letter-spacing:.135em}
+.cap>span svg{width:clamp(122px,19.6vw,187px);height:auto}
+header{justify-content:space-between;margin:clamp(12px,2vw,23px) 0 clamp(16px,2.25vw,26px)}
+header p{margin-top:.38em;max-width:32em;color:var(--faded)}
+header .drawing{flex:0 0 clamp(82px,14.4vw,133px);transform:translate(-4%,1%)}
+.drawing svg{width:100%;height:auto}
+.rows{position:relative}
+.row{position:relative;width:100%;text-align:left;min-height:70px;gap:10px;
+  background:transparent;border-top:1px solid #c8ab75aa;isolation:isolate;transition:background .18s}
+.row:last-of-type{border-bottom:1px solid #c8ab75aa}
+.row:first-child{border-top:1px solid #c8ab75}
+.row:hover{background:#f5e4bb}
+.row[aria-pressed=true]{background:#f1e1b8}
+.row:focus-visible{z-index:2}
+.row[aria-pressed=true] .instrument{color:var(--red)}
+.row .instrument{text-align:left;display:flex;align-items:center;gap:.69rem;width:clamp(112px,19vw,172px);flex:none;padding-left:1.92%}
+.instrument b{font:normal clamp(1.03rem,2.42vw,1.4rem)/1.28 var(--serif);display:block}
+.instrument small{display:block;font:normal .77rem/1.48 "Segoe UI",sans-serif;color:var(--faded)}
+.letter{flex:none;width:24px;height:24px;border:1px solid #b69356;color:#7b571f;border-radius:50%;
+  display:grid;place-items:center;font:normal italic 15px/1 var(--serif)}
+.row[aria-pressed=true] .letter{border-color:var(--red);background:var(--red);color:white}
+.score{position:relative;flex:1;min-width:0;margin:0 1.7% 0 0}
+.score svg{width:100%;height:clamp(64px,8.9vw,89px);overflow:visible}
+.score .link{fill:none;stroke:currentColor;opacity:.34;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.score .beat{stroke:#ab8e603e;stroke-width:1;vector-effect:non-scaling-stroke}
+.score .mark{fill:currentColor}
+.row .score{color:#335766}
+.row[aria-pressed=true] .score{color:#922f1d}
+.row[aria-pressed=true] .lit{fill:var(--blue);stroke:#fffbef;stroke-width:1.35;vector-effect:non-scaling-stroke}
+#needle{display:none;position:absolute;top:0;bottom:0;width:1px;background:var(--gold);pointer-events:none;z-index:1}
+#needle:before,#needle:after{content:"";display:block;position:absolute;top:-1px;left:-4px;border:5px solid transparent;border-top:7px solid var(--red)}
+#needle:after{top:auto;bottom:-1px;transform:rotate(180deg)}
+.transport{display:flex;gap:.71rem;padding:.75rem 0 .72rem;position:relative}
+.touch{width:38px;height:38px;color:var(--ink);border-radius:50%;display:grid;place-items:center;flex:none}
+.touch:hover{background:#ebdbb6}
+#play{color:#fff4dc;background:var(--ink);width:44px;height:44px}
+#play:hover{background:var(--red)}
+.touch svg{width:21px;height:21px}
+#play[aria-pressed=true] .go,#play[aria-pressed=false] .stop{display:none}
+#progress{display:block;height:36px;flex:1;min-width:30px;background:linear-gradient(to right,var(--red) var(--pos,0%),#c5ac7a var(--pos,0%)) left center/100% 3px no-repeat}
+#progress::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--red);border:2px solid var(--paper);border-radius:50%;box-shadow:0 0 0 1px var(--red)}
+#progress::-moz-range-thumb{width:11px;height:11px;background:var(--red);border:2px solid var(--paper);border-radius:50%;box-shadow:0 0 0 1px var(--red)}
+#clock{font:normal .91rem Consolas,monospace;font-variant-numeric:tabular-nums}
+#cycle[aria-pressed=true]{background:var(--red);color:white}
+#status{color:var(--red);font-weight:600}
+.story{gap:12px;color:var(--faded);min-height:3.4em;font-size:.91rem}
+.story svg{flex:none;color:var(--gold)}
+.story span{max-width:50em}
+.story b{color:var(--ink)}
+.foot{gap:1em;justify-content:space-between;padding-top:1.05em;margin-top:.9em;border-top:3px double var(--line)}
+#duet{border:1px solid #9b622f;min-height:44px;display:flex;align-items:center;gap:.7em;padding:.72em 1.12em;
+  color:var(--red);font-size:.94rem;line-height:1.25;font-weight:620;border-radius:4px}
+#duet:hover,#duet[aria-pressed=true]{background:var(--red);color:var(--paper);border-color:var(--red)}
+#duet svg{width:12px;height:13px}
+.foot small{font:italic .98rem/1.2 var(--serif);color:var(--faded)}
+@media(max-width:600px){
+ header .drawing{flex-basis:72px}
+ .cap b{letter-spacing:.082em;font-size:.64rem}
+ .instrument .letter{display:none}
+ .row .instrument{width:86px}
+ .foot small{display:none}
+ .foot{justify-content:center}
+ .transport{gap:.46rem}
+ .story{min-height:4.4em}
+ .row .instrument b{font-size:1.06rem}
+ .row .instrument small{font-size:.74rem}
+ #clock{font-size:.8rem}
+}
+@media(max-width:440px){
+ header .drawing{display:none}
+ .cap>span svg{width:110px}
+ .cap b{font-size:.56rem}
+ .row{display:block;min-height:81px;padding:6px 3px 3px}
+ .row .instrument{display:flex;width:100%;justify-content:space-between;padding:0 4px}
+ .score{display:block;margin:0 4px}
+ .score svg{height:52px}
+ .transport{gap:.24rem}
+ .touch{width:34px;height:38px}
+ .touch svg{width:19px}
+ .story{font-size:.855rem;min-height:5.1em}
+ .foot{margin:.4em 0 0;padding-top:.75em}
+ .foot #duet{justify-content:center;width:100%}
+ #clock{font-size:.74rem}
+ .cap{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="cap"><span role="img" aria-label="Fathoms High">@@DEVICE@@</span><b>Music sketches &nbsp; · &nbsp; 13 Dec 2026</b></div>
+  <header>
+    <div>
+      <h1>Three ways to ask</h1>
+      <p>Eight bars, three possible tunes. Switch instruments while the music plays to hear where the melodies part company.</p>
+    </div>
+    <div class="drawing">@@PIP@@</div>
+  </header>
+  <div class="rows" role="group" aria-label="Sketches">
+    <button class="row" data-row="0" aria-keyshortcuts="1" aria-label="Sketch one, clarinet"></button>
+    <button class="row" data-row="1" aria-keyshortcuts="2" aria-label="Sketch two, horn"></button>
+    <button class="row" data-row="2" aria-keyshortcuts="3" aria-label="Sketch three, ocarina"></button>
+    <div id="needle"></div>
+  </div>
+  <div class="transport" role="group" aria-label="Listening controls">
+    <button class="touch" id="play" aria-pressed="false" title="Play or pause (Space)" aria-label="Play or pause">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        <path class="go" d="M6 3v18l15-9Z"/><path class="stop" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+      </svg>
+    </button>
+    <button class="touch" id="rewind" aria-label="Start again" title="Start again">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5h2.6v14H4zM19 5 8 12l11 7Z"/></svg>
+    </button>
+    <input type="range" min="0" max="1" step=".001" value="0" id="progress" aria-label="Time">
+    <output id="clock"></output>
+    <button class="touch" id="cycle" aria-label="Repeat" aria-pressed="false" title="Repeat">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 14v1a4 4 0 0 1-4 4H4m4-4-4 4 4 4M4 10V9a4 4 0 0 1 4-4h12m-4 4 4-4-4-4"/>
+      </svg>
+    </button>
+  </div>
+  <div id="status" role="alert"></div>
+  <div class="story">@@STAR@@<span id="words" aria-live="polite"></span></div>
+  <div class="foot">
+    <button id="duet" aria-pressed="false" aria-keyshortcuts="4">
+      <svg viewBox="0 0 12 14" aria-hidden="true" fill="currentColor"><path d="M1 1v12l11-6Z"/></svg>
+      <span>Hear the first duet &nbsp; · &nbsp; 0:22</span>
+    </button>
+    <small>22:43 &nbsp; The first tunes &emsp; 22:45 &nbsp; A reply</small>
+  </div>
+</main>
+<script>
+'use strict';
+const parts=@@PARTS@@;
+const $=s=>document.getElementById(s);
+const rows=Array.from(document.querySelectorAll('.row')), bar=$('progress'),needle=$('needle');
+const captions=[
+  '<b>Clarinet.</b> B flat rises to G and settles on F. In this version the answer comes straight back down the stairs.',
+  '<b>Horn.</b> The same first three notes. In the second bar a rest makes room for somebody else to sing. This was the one I kept.',
+  '<b>Ocarina.</b> A small step down before the leap. The instrument plays an octave above the line drawn here.'
+];
+let pick=0,context,buffers,voice,running=false,cycle=false,mark=0,zero=0,revision=0,drawId,lit,origin=0,width=1;
+const press=(b,v)=>b.setAttribute('aria-pressed',String(v));
+const limit=(v,k)=>Math.min(k,Math.max(0,v));
+const stamp=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
+function strip(r,i){
+  const p=parts[i];
+  const x=u=>u*15+5, y=m=>78-(m-55)*3.05;
+  const lines=Array.from({length:9},(_,j)=>'<path class="beat" d="M'+(j*90)+' 6v78"/>').join('');
+  const path=p.melody.map(([u,m,n],j)=>(j?'L':'M')+x(u)+' '+y(m)).join('');
+  const notes=p.melody.map(([u,m,n],j)=>'<rect class="mark" data-item="'+j+'" x="'+(x(u)-2.4)+'" y="'+(y(m)-3.2)+'" width="'+(n*15-6)+'" height="6.4" rx="3.2"/>').join('');
+  r.innerHTML='<span class="instrument"><span class="letter">'+('ABC'[i])+'</span><span><b>'+p.name+'</b><small>0:'+String(Math.round(p.seconds)).padStart(2,'0')+' &nbsp; · &nbsp; 6/8</small></span></span>'+
+    '<span class="score" aria-hidden="true"><svg viewBox="0 0 720 90" preserveAspectRatio="none">'+lines+'<path class="link" d="'+path+'"/>'+notes+'</svg></span>';
+  r.onclick=()=>{if(pick===i){toggle();return}change(i)};
+}
+rows.forEach(strip);
+function measure(){
+  const l=rows[0].querySelector('.score').getBoundingClientRect();
+  origin=l.x-needle.parentElement.getBoundingClientRect().x;
+  width=l.width;
+  if(!running)draw();
+}
+function power(){
+  if(!context){
+    context=new AudioContext({sampleRate:48000});
+    buffers=Promise.all(parts.map(tape=>{
+      const bytes=Uint8Array.from(atob(tape.audio),c=>c.charCodeAt(0));
+      return context.decodeAudioData(bytes.buffer).then(b=>{
+        if(Math.abs(b.duration-tape.seconds)>.002||b.numberOfChannels!==2)throw Error('Invalid recording');
+        return b;
+      });
+    }));
+  }
+  const awake=context.resume();
+  return Promise.all([awake,buffers]).then(([,a])=>a);
+}
+function position(){
+  const p=parts[pick];
+  return limit(voice?context.currentTime-zero:mark,p.seconds);
+}
+function release(){
+  if(!voice)return;
+  const prev=voice;
+  voice=null;
+  const t=context.currentTime;
+  prev.onended=null;
+  prev.gain.gain.cancelScheduledValues(t);
+  prev.gain.gain.setValueAtTime(prev.gain.gain.value,t);
+  prev.gain.gain.linearRampToValueAtTime(0,t+.037);
+  prev.stop(t+.042);
+}
+function stop(){
+  mark=position();
+  revision++;
+  release();
+  running=false;
+  draw();
+}
+async function play(from=mark){
+  const id=++revision;
+  release();
+  mark=from>=parts[pick].seconds-.004?0:from;
+  running=true;
+  draw();
+  try{
+    const choices=await power();
+    if(revision!==id)return;
+    const v=context.createBufferSource();
+    v.buffer=choices[pick];
+    const g=context.createGain();
+    v.gain=g;
+    v.connect(g).connect(context.destination);
+    voice=v;
+    const now=context.currentTime;
+    zero=now-mark;
+    g.gain.setValueAtTime(0,now);
+    g.gain.linearRampToValueAtTime(1,now+.032);
+    v.onended=()=>{
+      if(v!==voice)return;
+      voice=null; mark=0; running=false;
+      if(cycle)play(0); else draw();
+    };
+    v.start(now,mark);
+    draw();
+  }catch(e){
+    if(id===revision){stop();$('status').textContent='This player needs Web Audio with stereo FLAC support.'}
+  }
+}
+function toggle(){running?stop():play()}
+function change(i){
+  const last=parts[pick],next=parts[i];
+  const q=(position()-last.lead)/last.q;
+  const offset=(pick===3||i===3||q<=0||q>=48)?0:next.lead+q*next.q;
+  pick=i;
+  play(offset);
+}
+function seek(t){
+  if(running)play(t);
+  else{mark=t;draw()}
+}
+function draw(){
+  cancelAnimationFrame(drawId);
+  const t=position(),p=parts[pick],u=(t-p.lead)/p.q;
+  const part=pick===3?1:pick;
+  rows.forEach((b,i)=>press(b,i===part));
+  press($('play'),running);
+  press($('duet'),pick===3);
+  const c=$('duet').querySelector('span');
+  const cue=pick===3?(running?'Pause the duet':(t>0?'Resume the duet':'Replay the duet')):'Hear the first duet';
+  if(!c.textContent.startsWith(cue))c.textContent=cue+'  ·  0:22';
+  const show=u>=0&&u<48;
+  needle.style.display=show?'block':'none';
+  needle.style.left=(origin+limit(u/48,1)*width)+'px';
+  const j=parts[part].melody.findIndex(([a,m,d])=>u>=a&&u<a+d);
+  const key=j>=0?rows[part].querySelector('[data-item="'+j+'"]'):null;
+  if(lit!==key){
+    if(lit)lit.classList.remove('lit');
+    if(key)key.classList.add('lit');
+    lit=key;
+  }
+  let copy=captions[pick];
+  if(pick===3){
+    const who=u<0?p.exchange.filter(e=>t>=e[0]).at(-1)[1]:p.players[Math.min(7,Math.floor(u/6))];
+    copy='<b>First duet &nbsp; · &nbsp; '+who+'.</b> '+(u<0?'The lighthouse calls. Listen for the answer an octave higher.':'The horn sketch passes from one voice to the next. Follow the middle line.');
+  }
+  if($('words').dataset.copy!==copy){$('words').innerHTML=copy;$('words').dataset.copy=copy}
+  bar.max=p.seconds;bar.value=t;
+  bar.style.setProperty('--pos',100*t/p.seconds+'%');
+  bar.setAttribute('aria-valuetext',stamp(t)+' of '+stamp(Math.round(p.seconds)));
+  $('clock').textContent=stamp(t)+' / '+stamp(Math.round(p.seconds));
+  if(running)drawId=requestAnimationFrame(draw);
+}
+bar.oninput=()=>seek(bar.valueAsNumber);
+$('play').onclick=toggle;
+$('rewind').onclick=()=>seek(0);
+$('duet').onclick=()=>pick===3?toggle():change(3);
+$('cycle').onclick=()=>{cycle=!cycle;press($('cycle'),cycle)};
+document.addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+  if(['1','2','3','4'].includes(e.key))[...rows,$('duet')][Number(e.key)-1].click();
+});
+new ResizeObserver(measure).observe(rows[0]);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+measure();
+</script>
+</body>
+</html>

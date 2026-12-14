@@ -1,0 +1,15 @@
+{
+  "song": "Special Delivery - score.wav",
+  "fx": {
+    "West line": 2.84,
+    "Dot": 1.23,
+    "The post": 2.38,
+    "Admission": 1.65,
+    "Updraft": 2.1
+  },
+  "track": "Special Delivery - soundtrack.wav",
+  "final_gain_db": 0.10201986316344838,
+  "fps": 24,
+  "sample_rate": 48000,
+  "seconds": 29.75
+}
