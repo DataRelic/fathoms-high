@@ -48,7 +48,11 @@ def screening(page,route,requests):
     ticket=page.locator({'/':'.poster a','/watch/':'#fh-ticket','/screening-room/':'.play'}[route])
     check(ticket.get_attribute('href')==(YOUTUBE if watch else '/watch/'),'ticket address')
     check(page.locator('#fh-youtube').get_attribute('href')==YOUTUBE,'direct link')
-    check(not requests and not page.locator('iframe,#fh-stage video').count(),'unrequested playback')
+    # Hosting services may add their own frames. Check the film stage here and
+    # keep observing every outgoing request, including embeds elsewhere on the page.
+    players='#fh-stage :is(iframe,video)'
+    closed=f"!document.querySelector('dialog[open],{players}')"
+    check(not requests and not page.locator(players).count(),'unrequested playback')
     with page.expect_request(EMBED):
         ticket.click()
     frame=page.locator('#fh-stage iframe')
@@ -61,7 +65,7 @@ def screening(page,route,requests):
               rect['x']+rect['width']<=w+.5 and rect['y']+rect['height']<=h+.5,('frame layout',w,rect))
     if not watch:
         page.locator('#fh-close').click()
-        page.wait_for_function("!document.querySelector('dialog[open],iframe')")
+        page.wait_for_function(closed)
         check(ticket.evaluate('a=>document.activeElement===a'),'return to ticket')
         with page.expect_request(EMBED):
             ticket.press('Enter')
@@ -75,7 +79,7 @@ def screening(page,route,requests):
     check(movie.evaluate("v=>v.textTracks[0].cues.length")==len(reading_check.timeline()['Fathoms High']),'Captions')
     if not watch:
         page.keyboard.press('Escape')
-        page.wait_for_function("!document.querySelector('dialog[open],iframe,#fh-stage video')")
+        page.wait_for_function(closed)
         check(page.locator('#fh-switch').evaluate('a=>a.href')==urljoin(page.url,'/cinema/Fathoms%20High.mp4'),
               'reset playback choice')
         check(ticket.evaluate('a=>document.activeElement===a'),'return to ticket after MP4')
@@ -85,7 +89,7 @@ def screening(page,route,requests):
                 page.locator('#watch').click()
             check(page.locator('dialog[open]').count()==1 and frame.is_visible(),'afterword screening')
             page.locator('#fh-close').click()
-            page.wait_for_function("!document.querySelector('dialog[open],iframe') && !unsealed")
+            page.wait_for_function(closed+" && !unsealed")
         print('Film ticket, embed request, captioned print and focus passed',flush=True)
         return
     for t in (169.3, 16.7, 201.1, 1.4):

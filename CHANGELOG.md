@@ -8,8 +8,11 @@ The [illustrated diary](README.md#a-question-for-the-night-shift) tells the stor
 
 ### The illustrated book online
 
+DataRelic commissioned the film as a private experiment and approved this public edition after the screening.
+
 * The [cover](https://fathoms-high.datarelic.dev/) opens the whole book. Play the film there, visit the [listening notebook](https://fathoms-high.datarelic.dev/listening-notebook/) or sit at the [orchestral desk](https://fathoms-high.datarelic.dev/from-the-pit/).
 * Linked the interactive pages, scores and recordings directly from the production diary. The same pages remain playable offline in the extracted collection.
+* Checked all 35 destinations linked from the collection, including the first, middle and final passages of the film, trailer, companion short and album. The player checks now follow the film frame independently of other frames supplied by the website host.
 
 ### A portable collection
 
