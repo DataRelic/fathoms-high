@@ -6,11 +6,11 @@
 
 ## What travels with the film
 
-The [programme](cinema/Whistler%27s%20Reach.html) has a web edition and a self-contained local edition. To use the local one, extract the repository and open **Whistler’s Reach.html** inside **cinema**. A recent desktop browser with H.264, AAC, Web Audio and FLAC support can play everything straight from disk. I tested the local files in Chromium with the network disabled. To move the screening to another machine, copy **all of `cinema`**.
+The [programme](https://fathoms-high.datarelic.dev/screening-room/) has a web edition and a self-contained local edition. To use the local one, extract the repository and open **Whistler’s Reach.html** inside **cinema**. A recent desktop browser with H.264, AAC, Web Audio and FLAC support can play everything straight from disk. I tested the local files in Chromium with the network disabled. To move the screening to another machine, copy **all of `cinema`**.
 
 | Place | Contents |
 |:--|:--|
-| [Fathoms High.html](Fathoms%20High.html) | The offline production book. Keep it at the top of the extracted folder beside the original Markdown and media. |
+| [Fathoms High.html](https://fathoms-high.datarelic.dev/) | The offline production book. Keep it at the top of the extracted folder beside the original Markdown and media. |
 | [cinema](cinema) | The four films, captions, playbill, music, camera book and interactive listening rooms. [SHA256SUMS](cinema/SHA256SUMS) covers every file in this edition except itself. |
 | [journal](journal) | The brief, early renders, original tapes, nine dailies, listening notebook, samples from the books, three portable Blender shots, the afterword and the 24-second invitation. |
 | [source](source) | The work used to write the scores, build and animate the sets, expose and finish the picture, mix the sound and bind the books. |
@@ -30,7 +30,7 @@ Rebuilding the film produces several large directories. The following working fi
 
 ## Watching on the web
 
-In the web edition, the film page, book cover and screening room open the [YouTube edition](https://youtu.be/zfyq3cvfGwA) on request. **Play MP4** uses the [repository print](cinema/Fathoms%20High.mp4) with 69 English sound captions. The camera book and the orchestra read their local media directly so they can seek to exact exposures. The [web build and checks](source/web) explain how to reproduce the twelve pages.
+In the web edition, the film page, book cover and screening room open the [YouTube edition](https://youtu.be/zfyq3cvfGwA) on request. **Play MP4** uses the [repository print](https://fathoms-high.datarelic.dev/watch/) with 69 English sound captions. The camera book and the orchestra read their local media directly so they can seek to exact exposures. The [web build and checks](source/web) explain how to reproduce the twelve pages.
 
 For the short invitation, keep the original feature and *Pavilion* frames, the orchestral recordings and the feature effects mix. Run `python source/tools/three_notes.py` in the production environment to write the cut, stereo WAV and WebVTT to `masters/Launch`. Run `python source/tools/thumbnail.py` with the original cover plate to print the 1280 × 720 artwork. The selected files in `journal/Screening` are recorded in [the inventory](journal/Record.csv).
 
@@ -38,7 +38,7 @@ For the short invitation, keep the original feature and *Pavilion* frames, the o
 
 Open [Copycat](journal/Blender/Copycat.blend), [The works](journal/Blender/The%20works.blend) or [Dot](journal/Blender/Dot.blend) in Blender 5.2 LTS. These three animated sets include the audible tracks for their own frame ranges. Press **Space** for playback and **Numpad 0** for the camera. Use the Sequencer to isolate individual sounds. The files play without enabling Python scripts.
 
-The camera looks out over a transparent stage. The atmosphere and final colour belong to a second pass. A render from Blender alone shows the lit set. [Five pages](journal/Five%20pages.html) illustrates the separation. For the film version use the pipeline below.
+The camera looks out over a transparent stage. The atmosphere and final colour belong to a second pass. A render from Blender alone shows the lit set. [Five pages](https://fathoms-high.datarelic.dev/five-pages/) illustrates the separation. For the film version use the pipeline below.
 
 ## Three clocks
 
@@ -225,4 +225,4 @@ Both editions use the same AAC packets. I compared both channels to the studio m
 
 The two reopened Blender edits have one picture strip per shot. Across the 56 frames I checked, the maximum difference from the RGB prints was one level out of 65,535. Both archival transfers passed full-stream comparisons of decoded RGB and 24-bit PCM. The [programme inventory](cinema/SHA256SUMS) is for the repository edition.
 
-[Back to the journal](README.md)　·　[Open the programme](cinema/Whistler%27s%20Reach.html)
+[Back to the journal](README.md)　·　[Open the programme](https://fathoms-high.datarelic.dev/screening-room/)

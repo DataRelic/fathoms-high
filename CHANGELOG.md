@@ -6,9 +6,14 @@ The [illustrated diary](README.md#a-question-for-the-night-shift) tells the stor
 
 ## 14 December 2026 · Screening edition
 
+### The illustrated book online
+
+* The [cover](https://fathoms-high.datarelic.dev/) opens the whole book. Play the film there, visit the [listening notebook](https://fathoms-high.datarelic.dev/listening-notebook/) or sit at the [orchestral desk](https://fathoms-high.datarelic.dev/from-the-pit/).
+* Linked the interactive pages, scores and recordings directly from the production diary. The same pages remain playable offline in the extracted collection.
+
 ### A portable collection
 
-* The GitHub cover opens the film on YouTube. The downloaded book plays the film from disk and links to its own copies of the studies, scores and captions.
+* The downloaded book plays the film from disk and links to its own copies of the studies, scores and captions.
 * The web builder accepts a site address at build time. The same project files can be served from any compatible static host.
 * Repacked all three Blender studies with relative light map paths. Reopened the files in Blender and compared each stereo mix with its original.
 

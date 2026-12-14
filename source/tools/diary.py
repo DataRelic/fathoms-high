@@ -20,7 +20,7 @@ from PIL import Image
 
 from captions import timeline
 from screen import ROOT
-from web.routes import FILM, YOUTUBE, book_member
+from web.routes import FILM, book_member
 
 
 BOOK=ROOT/'Fathoms High.html'
@@ -184,10 +184,9 @@ def folio(route,targets,heads):
     path=member(name)
     doc=BeautifulSoup(MD.render(path.read_text(encoding='utf8')),'html.parser')
     if route=='diary':
-        # GitHub opens the upload. A downloaded book must work offline.
+        # The GitHub cover opens the book. Inside the book it plays the film.
         poster=doc.find('h1').find_previous_sibling('p').a
-        if poster['href']==YOUTUBE:
-            poster['href']=quote(FILM)
+        poster['href']=quote(FILM)
     route_links(doc,path,targets)
     h=doc.find('h1')
     if not h:

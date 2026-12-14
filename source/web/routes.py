@@ -105,4 +105,5 @@ if __name__ == '__main__':
     parser.add_argument('--origin', type=site_origin, help='Link to an online edition. Omit for portable paths.')
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
-    sync(args.origin, args.write)
+    # A check follows the edition on disk. Only an explicit write changes its links.
+    sync(args.origin if args.write or args.origin else book_site(), args.write)

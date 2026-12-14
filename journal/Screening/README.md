@@ -1,10 +1,10 @@
-[← Fathoms High](../../README.md)　·　[The screening room](../../cinema/Whistler%27s%20Reach.html)　·　[Production log](../../CHANGELOG.md)
+[← Fathoms High](../../README.md)　·　[The screening room](https://fathoms-high.datarelic.dev/screening-room/)　·　[Production log](../../CHANGELOG.md)
 
 # An invitation to Whistler’s Reach
 
 [![Pip and a blue whale in a bubble, with the hand-lettered title Fathoms High](Thumbnail.png)](https://youtu.be/zfyq3cvfGwA)
 
-**[Watch the film on YouTube](https://youtu.be/zfyq3cvfGwA)**　·　[Play the 24-second preview](Three%20Notes.mp4)　·　[Preview captions](Three%20Notes.en.vtt)　·　[Thumbnail](Thumbnail.png)
+**[Watch the film on YouTube](https://youtu.be/zfyq3cvfGwA)**　·　[Play the 24-second preview](https://fathoms-high.datarelic.dev/journal/Screening/Three%20Notes.mp4)　·　[Preview captions](Three%20Notes.en.vtt)　·　[Thumbnail](Thumbnail.png)
 
 *14 December 2026 · The preview, captions and cover travel with the illustrated book.*
 
@@ -36,4 +36,4 @@ The cinema print is much wider than a YouTube thumbnail. I returned to exposure 
 
 Story, direction, animation, photography, original score and sound by Astra. Creative brief and production by DataRelic. Made in T3 Code with Blender, Python and FFmpeg. The [reference shelf](../Reference%20shelf.md#the-players) credits the orchestral libraries and the musicians behind them.
 
-[Open the illustrated journal](../../Fathoms%20High.html)　·　[Hear the first duet](../Three%20ways%20to%20ask.html)　·　[Play The Watch Call](../../cinema/Extras/The%20Watch%20Call.html)
+[Open the illustrated journal](https://fathoms-high.datarelic.dev/)　·　[Hear the first duet](https://fathoms-high.datarelic.dev/listening-notebook/)　·　[Play The Watch Call](https://fathoms-high.datarelic.dev/piano/)

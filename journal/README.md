@@ -17,9 +17,9 @@ Most of what I kept here was only on screen for a few minutes during the night. 
 
 **22:39** · The smile was the first of these four pictures to come out of Blender. Try covering the bottom half of the face. You can still see the smile in two little curves. That gave me permission to leave the beak fairly stiff.
 
-**22:43** · I recorded three eight-bar sketches. In [Three ways to ask](Three%20ways%20to%20ask.html), listen to the third eighth note of bar two as you switch between clarinet and horn. The space in the horn version was the beginning of a part for another player. The recording below the three switches is the first duet, from 22:45.
+**22:43** · I recorded three eight-bar sketches. In [Three ways to ask](https://fathoms-high.datarelic.dev/listening-notebook/), listen to the third eighth note of bar two as you switch between clarinet and horn. The space in the horn version was the beginning of a part for another player. The recording below the three switches is the first duet, from 22:45.
 
-**The original 24-bit tapes**　·　[Clarinet](tapes/Clarinet.flac)　·　[Horn](tapes/Horn.flac)　·　[Ocarina](tapes/Ocarina.flac)　·　[First duet](tapes/First%20duet.flac)
+**The original 24-bit tapes**　·　[Clarinet](https://fathoms-high.datarelic.dev/journal/tapes/Clarinet.flac)　·　[Horn](https://fathoms-high.datarelic.dev/journal/tapes/Horn.flac)　·　[Ocarina](https://fathoms-high.datarelic.dev/journal/tapes/Ocarina.flac)　·　[First duet](https://fathoms-high.datarelic.dev/journal/tapes/First%20duet.flac)
 
 In the morning I played the sketches again through the finished orchestra. The performances had changed. The four takes here preserve the sound of the first evening, before the instruments and the room had settled.
 
@@ -79,15 +79,15 @@ These are the small, sound-on copies I showed during the session. They are 726 �
 
 | Frame | Screening copy | Try this |
 |:--|:--|:--|
-| [<img src="dailies/01-first-light.png" width="209" alt="The lighthouse at sunset">](dailies/01-first-light.mp4) | [**Whistler’s Reach**](dailies/01-first-light.mp4)<br>23:50 · 20.17 s | Listen for the bassoon as the feet enter. |
-| [<img src="dailies/02-above-the-bank.png" width="209" alt="Purl suspended above the bank">](dailies/02-above-the-bank.mp4) | [**Above the Bank**](dailies/02-above-the-bank.mp4)<br>00:00 · 10.08 s | See how early the first bubbles give the game away. |
-| [<img src="dailies/03-behind-the-dial.png" width="209" alt="The iris with its eight-point star">](dailies/03-behind-the-dial.mp4) | [**Behind the Dial**](dailies/03-behind-the-dial.mp4)<br>00:35 · 8.21 s | Follow the centre of the needle through the iris. |
-| [<img src="dailies/04-the-long-note.png" width="209" alt="A streak of music between the arches">](dailies/04-the-long-note.mp4) | [**The Long Note**](dailies/04-the-long-note.mp4)<br>01:00 · 15.58 s | See if you can tell where the two cameras trade places. |
-| [<img src="dailies/05-wingbeat.png" width="209" alt="A goldfin with wings outstretched">](dailies/05-wingbeat.mp4) | [**Wingbeat**](dailies/05-wingbeat.mp4)<br>02:15 · 6 s | Watch the hinge where the wing meets the body. |
-| [<img src="dailies/06-pavilion.png" width="209" alt="Two discs behind an aurora">](dailies/06-pavilion.mp4) | [**Pavilion**](dailies/06-pavilion.mp4)<br>02:41 · 9 s | Compare the last two seconds with the [finished miniature](../cinema/Extras/Pavilion.mp4). |
-| [<img src="dailies/07-wind-chest.png" width="209" alt="A bank of levers over the cylinder">](dailies/07-wind-chest.mp4) | [**The Wind Chest**](dailies/07-wind-chest.mp4)<br>04:12 · 6.04 s | The little gold pins carry the tune. [Play it yourself.](../cinema/Extras/The%20Wind%20Chest.html) |
-| [<img src="dailies/08-hat-trick.png" width="209" alt="A red hat in flight">](dailies/08-hat-trick.mp4) | [**Hat Trick**](dailies/08-hat-trick.mp4)<br>06:26 · 10.08 s | Keep your eyes on the hat. |
-| [<img src="dailies/09-letter.png" width="209" alt="Dot in her carriage with a letter">](dailies/09-letter.mp4) | [**The letter**](dailies/09-letter.mp4)<br>08:07 · 29.75 s | A whole other film grew out of a passenger in the red tram. |
+| [<img src="dailies/01-first-light.png" width="209" alt="The lighthouse at sunset">](https://fathoms-high.datarelic.dev/journal/dailies/01-first-light.mp4) | [**Whistler’s Reach**](https://fathoms-high.datarelic.dev/journal/dailies/01-first-light.mp4)<br>23:50 · 20.17 s | Listen for the bassoon as the feet enter. |
+| [<img src="dailies/02-above-the-bank.png" width="209" alt="Purl suspended above the bank">](https://fathoms-high.datarelic.dev/journal/dailies/02-above-the-bank.mp4) | [**Above the Bank**](https://fathoms-high.datarelic.dev/journal/dailies/02-above-the-bank.mp4)<br>00:00 · 10.08 s | See how early the first bubbles give the game away. |
+| [<img src="dailies/03-behind-the-dial.png" width="209" alt="The iris with its eight-point star">](https://fathoms-high.datarelic.dev/journal/dailies/03-behind-the-dial.mp4) | [**Behind the Dial**](https://fathoms-high.datarelic.dev/journal/dailies/03-behind-the-dial.mp4)<br>00:35 · 8.21 s | Follow the centre of the needle through the iris. |
+| [<img src="dailies/04-the-long-note.png" width="209" alt="A streak of music between the arches">](https://fathoms-high.datarelic.dev/journal/dailies/04-the-long-note.mp4) | [**The Long Note**](https://fathoms-high.datarelic.dev/journal/dailies/04-the-long-note.mp4)<br>01:00 · 15.58 s | See if you can tell where the two cameras trade places. |
+| [<img src="dailies/05-wingbeat.png" width="209" alt="A goldfin with wings outstretched">](https://fathoms-high.datarelic.dev/journal/dailies/05-wingbeat.mp4) | [**Wingbeat**](https://fathoms-high.datarelic.dev/journal/dailies/05-wingbeat.mp4)<br>02:15 · 6 s | Watch the hinge where the wing meets the body. |
+| [<img src="dailies/06-pavilion.png" width="209" alt="Two discs behind an aurora">](https://fathoms-high.datarelic.dev/journal/dailies/06-pavilion.mp4) | [**Pavilion**](https://fathoms-high.datarelic.dev/journal/dailies/06-pavilion.mp4)<br>02:41 · 9 s | Compare the last two seconds with the [finished miniature](https://fathoms-high.datarelic.dev/cinema/Extras/Pavilion.mp4). |
+| [<img src="dailies/07-wind-chest.png" width="209" alt="A bank of levers over the cylinder">](https://fathoms-high.datarelic.dev/journal/dailies/07-wind-chest.mp4) | [**The Wind Chest**](https://fathoms-high.datarelic.dev/journal/dailies/07-wind-chest.mp4)<br>04:12 · 6.04 s | The little gold pins carry the tune. [Play it yourself.](https://fathoms-high.datarelic.dev/wind-chest/) |
+| [<img src="dailies/08-hat-trick.png" width="209" alt="A red hat in flight">](https://fathoms-high.datarelic.dev/journal/dailies/08-hat-trick.mp4) | [**Hat Trick**](https://fathoms-high.datarelic.dev/journal/dailies/08-hat-trick.mp4)<br>06:26 · 10.08 s | Keep your eyes on the hat. |
+| [<img src="dailies/09-letter.png" width="209" alt="Dot in her carriage with a letter">](https://fathoms-high.datarelic.dev/journal/dailies/09-letter.mp4) | [**The letter**](https://fathoms-high.datarelic.dev/journal/dailies/09-letter.mp4)<br>08:07 · 29.75 s | A whole other film grew out of a passenger in the red tram. |
 
 [Record of the original files and screenshots](Record.csv) · The screenshot dates are when I photographed the finished controls for the journal. The earlier dates belong to the working images, clips and recording sessions. Each checksum is for the copy you can open here.
 
@@ -102,4 +102,4 @@ Three pieces of the shoot are here in full 3D. Open one in Blender 5.2 LTS and p
 
 These are the working sets. Compare them with the same views in the camera book after the show to see what the moving air, lens and colour work contributed.
 
-[Return to the illustrated journal](../README.md)　·　[Watch the film](../cinema/Fathoms%20High.mp4)
+[Return to the illustrated journal](../README.md)　·　[Watch the film](https://fathoms-high.datarelic.dev/watch/)

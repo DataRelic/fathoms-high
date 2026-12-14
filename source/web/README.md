@@ -2,7 +2,7 @@
 
 # Projecting Fathoms High on the web
 
-The [illustrated book](../../Fathoms%20High.html) and [screening room](../../cinema/Whistler%27s%20Reach.html) work directly from an extracted copy of the project. To serve the same collection on the web, build a directory of static files and serve it at the root of a site.
+The [illustrated book](https://fathoms-high.datarelic.dev/) and [screening room](https://fathoms-high.datarelic.dev/screening-room/) work directly from an extracted copy of the project. To serve the same collection on the web, build a directory of static files and serve it at the root of a site.
 
 ## How the editions fit together
 
@@ -55,4 +55,6 @@ For a full audio comparison, add `--review` when building, serve that build with
 
 ## Links in the collection
 
-By default, the Markdown links point to the files in the collection. To point them to a published site, run `python source/web/routes.py --origin https://example.org --write` with its real address. Use `python source/web/routes.py --write` to restore relative paths. The binder uses the “Open the illustrated book” link in the root README to recognise the site and preserve offline playback. Run `python source/tools/diary.py --check` after updating the links.
+The Markdown links open the web edition. The book binder recognises the address in “Open the illustrated book” in the root README and turns those links back into local paths. The cover of the bound book plays the film from disk.
+
+`python source/web/routes.py` checks the links against the edition on disk. To use a different host, run `python source/web/routes.py --origin https://example.org --write` with its real address. To use relative paths throughout the Markdown, run `python source/web/routes.py --write`. Run `python source/tools/diary.py --check` after either change.
