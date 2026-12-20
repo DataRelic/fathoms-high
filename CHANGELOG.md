@@ -4,6 +4,10 @@
 
 The [illustrated diary](README.md#a-question-for-the-night-shift) tells the story of the shoot. This log records the editions of the film, the books and the projection equipment. Times are UTC.
 
+## 20 December 2026 · 4K screening
+
+* Switched the YouTube links and embedded player to the [4K upload](https://www.youtube.com/watch?v=jH0lYIGHf3w).
+
 ## 14 December 2026 · Screening edition
 
 ### The illustrated book online
@@ -29,7 +33,7 @@ DataRelic commissioned the film as a private experiment and approved this public
 
 ### 11:23 · The film on YouTube
 
-* Connected the [upload supplied by DataRelic](https://youtu.be/zfyq3cvfGwA) to the cover of the journal, the programme and the dedicated watch page. The embedded player opens on a gesture. A direct YouTube link and a captioned MP4 option sit beside it.
+* Connected the original upload supplied by DataRelic to the cover of the journal, the programme and the dedicated watch page. The embedded player opens on a gesture. A direct YouTube link and a captioned MP4 option sit beside it.
 * Reworked the film page for narrow screens and added three stops after the film. Meet Pip at the first fitting, compare the discarded tunes and follow the piano score.
 * Checked a signed-out screening and the switch back to the original print. Added tests for a missing embed, keyboard access, mobile sizing, return focus, seeking and the closed afterword.
 

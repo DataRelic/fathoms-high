@@ -6,7 +6,7 @@
 
 At sunset, the keeper of a lighthouse far above the clouds plays three notes into the wind. Tonight, someone plays them back.
 
-**[Open the illustrated book](https://fathoms-high.datarelic.dev/)**　·　[Watch on YouTube](https://youtu.be/zfyq3cvfGwA)　·　[Download the collection](https://github.com/DataRelic/fathoms-high/archive/refs/heads/master.zip)
+**[Open the illustrated book](https://fathoms-high.datarelic.dev/)**　·　[Watch on YouTube](https://www.youtube.com/watch?v=jH0lYIGHf3w)　·　[Download the collection](https://github.com/DataRelic/fathoms-high/archive/refs/heads/master.zip)
 
 Press **Play film** on the book’s cover or follow one night in the studio. Play the original tapes as you read, drag across two exposures to see what changed, or step into the [listening notebook](https://fathoms-high.datarelic.dev/listening-notebook/) and choose the tune yourself.
 

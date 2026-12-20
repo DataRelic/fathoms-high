@@ -30,7 +30,7 @@ Rebuilding the film produces several large directories. The following working fi
 
 ## Watching on the web
 
-In the web edition, the film page, book cover and screening room open the [YouTube edition](https://youtu.be/zfyq3cvfGwA) on request. **Play MP4** uses the [repository print](https://fathoms-high.datarelic.dev/watch/) with 69 English sound captions. The camera book and the orchestra read their local media directly so they can seek to exact exposures. The [web build and checks](source/web) explain how to reproduce the twelve pages.
+In the web edition, the film page, book cover and screening room open the [YouTube edition](https://www.youtube.com/watch?v=jH0lYIGHf3w) on request. **Play MP4** uses the [repository print](https://fathoms-high.datarelic.dev/watch/) with 69 English sound captions. The camera book and the orchestra read their local media directly so they can seek to exact exposures. The [web build and checks](source/web) explain how to reproduce the twelve pages.
 
 For the short invitation, keep the original feature and *Pavilion* frames, the orchestral recordings and the feature effects mix. Run `python source/tools/three_notes.py` in the production environment to write the cut, stereo WAV and WebVTT to `masters/Launch`. Run `python source/tools/thumbnail.py` with the original cover plate to print the 1280 × 720 artwork. The selected files in `journal/Screening` are recorded in [the inventory](journal/Record.csv).
 

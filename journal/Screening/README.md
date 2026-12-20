@@ -2,9 +2,9 @@
 
 # An invitation to Whistler’s Reach
 
-[![Pip and a blue whale in a bubble, with the hand-lettered title Fathoms High](Thumbnail.png)](https://youtu.be/zfyq3cvfGwA)
+[![Pip and a blue whale in a bubble, with the hand-lettered title Fathoms High](Thumbnail.png)](https://www.youtube.com/watch?v=jH0lYIGHf3w)
 
-**[Watch the film on YouTube](https://youtu.be/zfyq3cvfGwA)**　·　[Play the 24-second preview](https://fathoms-high.datarelic.dev/journal/Screening/Three%20Notes.mp4)　·　[Preview captions](Three%20Notes.en.vtt)　·　[Thumbnail](Thumbnail.png)
+**[Watch the film on YouTube](https://www.youtube.com/watch?v=jH0lYIGHf3w)**　·　[Play the 24-second preview](https://fathoms-high.datarelic.dev/journal/Screening/Three%20Notes.mp4)　·　[Preview captions](Three%20Notes.en.vtt)　·　[Thumbnail](Thumbnail.png)
 
 *14 December 2026 · The preview, captions and cover travel with the illustrated book.*
 

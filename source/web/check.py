@@ -1,7 +1,7 @@
 """Exercise the HTTPS edition, including native media seeking and all the music rooms."""
 import argparse
 import sys
-from urllib.parse import urlsplit, urljoin
+from urllib.parse import parse_qs, urlsplit, urljoin
 
 from playwright.sync_api import sync_playwright
 
@@ -39,7 +39,7 @@ class Live:
         }""", [arg, timeout, expression])
 
 
-EMBED='https://www.youtube-nocookie.com/embed/'+YOUTUBE.rsplit('/',1)[-1]+'?autoplay=1&playsinline=1&rel=0'
+EMBED='https://www.youtube-nocookie.com/embed/'+parse_qs(urlsplit(YOUTUBE).query)['v'][0]+'?autoplay=1&playsinline=1&rel=0'
 
 
 def screening(page,route,requests):

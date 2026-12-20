@@ -7,7 +7,7 @@
   const swap = document.getElementById('fh-switch');
   const local = document.getElementById('fh-print').content.querySelector('video');
   const ticket = document.getElementById('fh-ticket');
-  const id = new URL(youtube.href).pathname.slice(1);
+  const id = new URL(youtube.href).searchParams.get('v');
 
   function clear() {
     const movie = stage.querySelector('video');

@@ -18,7 +18,7 @@ The [illustrated book](https://fathoms-high.datarelic.dev/) and [screening room]
 | `/listening-notebook/` | Three candidate melodies and the first duet |
 | `/piano/`, `/wind-chest/`, `/bless-you/` and `/small-steps/` | The four playable studies |
 
-**The feature** opens in the same [player](feature.js) on the journal, programme and watch page. The local poster loads first. Choosing Play loads the [YouTube film](https://youtu.be/zfyq3cvfGwA) in a privacy-enhanced iframe and sends the site origin as the referrer. Closing or switching removes that player. **Play MP4** opens the repository print with English WebVTT. Switching restarts the film. The reader can open the afterword explicitly after watching.
+**The feature** opens in the same [player](feature.js) on the journal, programme and watch page. The local poster loads first. Choosing Play loads the [YouTube film](https://www.youtube.com/watch?v=jH0lYIGHf3w) in a privacy-enhanced iframe and sends the site origin as the referrer. Closing or switching removes that player. **Play MP4** opens the repository print with English WebVTT. Switching restarts the film. The reader can open the afterword explicitly after watching.
 
 **Music and timing.** [Media preparation](media.py) pulls embedded recordings into files named by content. Camera loops, the other films and the orchestra use their original sources. HTTP byte ranges support seeking. The desk requests the current passage and prepares the next one. Each group’s original FLAC bytes are decoded separately, with a sample count and format check.
 

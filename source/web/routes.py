@@ -7,7 +7,7 @@ import re
 from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
-YOUTUBE = 'https://youtu.be/zfyq3cvfGwA'
+YOUTUBE = 'https://www.youtube.com/watch?v=jH0lYIGHf3w'
 BOOK = 'Fathoms High.html'
 FILM = 'cinema/Fathoms High.mp4'
 THEATRE = "cinema/Whistler's Reach.html"

@@ -1,4 +1,4 @@
-[← Fathoms High](../README.md)　·　[Watch on YouTube](https://youtu.be/zfyq3cvfGwA)　·　[The invitation](The%20brief.md)　·　[Reference shelf](Reference%20shelf.md)
+[← Fathoms High](../README.md)　·　[Watch on YouTube](https://www.youtube.com/watch?v=jH0lYIGHf3w)　·　[The invitation](The%20brief.md)　·　[Reference shelf](Reference%20shelf.md)
 
 # On the workbench
 
